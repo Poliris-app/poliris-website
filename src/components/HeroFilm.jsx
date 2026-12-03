@@ -225,6 +225,30 @@ function steadyCamera(player) {
   }
 }
 
+// The soundtrack (2.2 MB) waits in an inert <template> in live/index.html so
+// the muted film costs visitors nothing. The first time sound is turned on,
+// it goes into the composition: the runtime in the film's frame picks it up
+// and keeps it in sync, and the player in this page adopts it too (it watches
+// for added media) in case it has to play the sound itself.
+function loadSoundtrack(player) {
+  const doc = player?.iframeElement?.contentDocument;
+  const root = doc?.getElementById('root');
+  const tpl = doc?.getElementById('mix-template');
+  if (!root || !tpl || doc.getElementById('mix')) return;
+  root.prepend(doc.importNode(tpl.content, true));
+  // It starts mid-film while still downloading, and the runtime only corrects
+  // drift past about a second, so a buffering pause would leave the voice
+  // ~0.75 s ahead of the picture. Each time it starts or resumes, snap it to
+  // the film's clock.
+  const mix = doc.getElementById('mix');
+  const align = () => {
+    const t = player.currentTime;
+    if (Number.isFinite(t) && Math.abs(mix.currentTime - t) > 0.1) mix.currentTime = t;
+  };
+  mix.addEventListener('playing', align);
+  mix.addEventListener('canplaythrough', align);
+}
+
 const cueTime = (stamp) =>
   stamp.split(':').reverse().reduce((t, part, i) => t + Number(part) * 60 ** i, 0);
 
@@ -501,6 +525,9 @@ export default function HeroFilm() {
     const player = playerRef.current;
     if (player.muted !== muted) player.muted = muted;
     if (!ramping.current && !player.paused && player.volume !== volume) player.volume = volume;
+    // Sound on: make sure this player's film has its soundtrack. Covers the
+    // new player a language switch brings in, once its frame has loaded.
+    if (!muted) loadSoundtrack(player);
   });
 
   // Switching language swaps in a new player, which starts at 0:00. Both
@@ -625,6 +652,7 @@ export default function HeroFilm() {
   // scrub bar is there if they want the start.
   function unmute(target, fade) {
     const player = playerRef.current;
+    loadSoundtrack(player);
     player.muted = false;
     setMuted(false);
     userPaused.current = false;
