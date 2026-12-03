@@ -31,8 +31,14 @@ export const ORG_FACTS = {
   vatID: 'FR24130526890',
   // Support address published throughout the docs (support, FAQ chapters).
   email: 'contact@poliris.io',
-  // Only verified, live profiles (LinkedIn, G2, Crunchbase...). Never guess.
-  sameAs: [],
+  // Only verified, live profiles. Never guess.
+  // Never add poliris.fr / SeLoger "Poliris" profiles: different company.
+  // Checked 2026-12-03.
+  sameAs: [
+    'https://www.linkedin.com/company/polirisio/',
+    'https://toolradar.com/tools/poliris',
+    'https://comparateur-ia.com/outils-ia/poliris/',
+  ],
 };
 
 // Pages that present the product itself.
