@@ -108,7 +108,7 @@ function HeroWebsiteCapture({ placeholder, ctaLabel, errorText, dark }) {
                     onClick={() => handleSelectSuggestion(s.domain)}
                     className="hero-website-form__suggestion"
                   >
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={s.logoUrl || `https://www.google.com/s2/favicons?domain=${encodeURIComponent(s.domain)}&sz=64`}
                       alt={s.domain}
                       aria-hidden="true"
@@ -150,7 +150,7 @@ function AiBand() {
       <div className="ai-band__track">
         {/* The second copy only closes the scroll loop: no alt, hidden from assistive tech. */}
         {doubled.map((l, i) => (
-          <img key={i} src={l.src} alt={i < LOGOS.length ? l.alt : ''} {...(i < LOGOS.length ? {} : { 'aria-hidden': 'true' })} className="ai-band__logo" width="3600" height="777" />
+          <img loading="lazy" decoding="async" key={i} src={l.src} alt={i < LOGOS.length ? l.alt : ''} {...(i < LOGOS.length ? {} : { 'aria-hidden': 'true' })} className="ai-band__logo" width="3600" height="777" />
         ))}
       </div>
     </section>

@@ -57,7 +57,7 @@ const LOGO_SRC = `${import.meta.env.BASE_URL}Logo-Poliris-1.png`;
 // `light` inverts the logo to white, for the blue Poliris table header.
 function Logo({ height, light }) {
   return (
-    <img
+    <img loading="lazy" decoding="async"
       className={`bpc-logo${light ? ' bpc-logo--light' : ''}`}
       src={LOGO_SRC}
       alt="Poliris"
