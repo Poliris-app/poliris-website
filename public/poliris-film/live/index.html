@@ -100,8 +100,16 @@
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="122.6">
+<!-- The soundtrack (2.2 MB) stays out of the composition until the visitor
+     turns sound on: the film plays muted, and downloading it upfront cost
+     every visitor 2.2 MB for nothing. A <template> is inert (nothing loads).
+     HeroFilm.jsx inserts this <audio> into #root on the first unmute; the
+     runtime then picks it up and keeps it in sync with the film. It can't sit
+     in #root without a src: the runtime waits for it and the film stalls. -->
+<template id="mix-template">
   <audio id="mix" src="../film/assets/audio/mix.m4a" data-start="0" data-duration="122.6" data-track-index="9" data-volume="1"></audio>
+</template>
+<div id="root" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="122.6">
   <div id="bg"></div>
   <div id="secs"></div>
   <div id="labs"></div>
@@ -119,7 +127,7 @@
   var LITE = q.get("lite") === "1";
   if (FR) {
     document.documentElement.lang = "fr";
-    document.getElementById("mix").setAttribute("src", "../film-fr/assets/audio/mix.m4a");
+    document.getElementById("mix-template").content.getElementById("mix").setAttribute("src", "../film-fr/assets/audio/mix.m4a");
   }
   var CL = window.CLOCK;
   function at(ch, dt) { return Math.round((CL[ch] + (dt || 0)) * 1000) / 1000; }
