@@ -1,8 +1,4 @@
 User-agent: *
 Allow: /
 
-Disallow: /wp-content/
-Disallow: /wp-includes/
-Disallow: /wp-admin/
-
 Sitemap: https://poliris.io/sitemap.xml

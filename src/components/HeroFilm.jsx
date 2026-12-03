@@ -721,6 +721,7 @@ export default function HeroFilm() {
                 alt={f.label}
                 width="1920"
                 height="1080"
+                fetchPriority="high"
               />
 
               {/* The film is an iframe, so a tap on it is swallowed by the

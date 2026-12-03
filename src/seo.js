@@ -92,12 +92,12 @@ const META = {
     faqs: {
       title: 'Poliris FAQs: AI Visibility, GEO & Pricing Questions',
       description:
-        "Common questions about Poliris, Kate and managing your brand's visibility in AI.",
+        'Answers to common questions about Poliris: getting started, GEO and technical audits, the Poli agent and content, team admin, billing and integrations.',
     },
     glossary: {
       title: 'AI Search & GEO Glossary: Key Terms Explained | Poliris',
       description:
-        'Key terms in AI search and Generative Engine Optimisation (GEO), clearly explained.',
+        "AI search and GEO terms in plain English: AEO, AI Overviews, citations, entities, RAG, structured data, zero-click search and Poliris's own vocabulary.",
     },
     demo: {
       title: 'Book a Live Demo of the AI Visibility Platform | Poliris',
@@ -163,12 +163,12 @@ const META = {
     faqs: {
       title: 'FAQ Poliris : visibilité IA, GEO et tarifs',
       description:
-        'Questions courantes sur Poliris, Kate et la gestion de la visibilité de votre marque dans l\'IA.',
+        'Réponses aux questions fréquentes sur Poliris : premiers pas, audits GEO et technique, agent Poli et contenu, équipe, facturation, intégrations.',
     },
     glossary: {
       title: 'Glossaire de la recherche IA et du GEO | Poliris',
       description:
-        'Les termes clés de la recherche IA et du Generative Engine Optimisation (GEO), expliqués simplement.',
+        'Les termes de la recherche IA et du GEO expliqués simplement : AEO, AI Overviews, citations, entités, RAG, données structurées et vocabulaire de Poliris.',
     },
     demo: {
       title: 'Demander une démo de Poliris, plateforme GEO',

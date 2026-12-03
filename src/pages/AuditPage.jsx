@@ -74,7 +74,7 @@ export default function AuditPage() {
             </div>
           ) : (
             <div style={{ flex: 1, minHeight: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <img
+              <img loading="lazy" decoding="async"
                 src={`${import.meta.env.BASE_URL}Logo-Poliris-1.png`}
                 alt="Poliris"
                 style={{ height: 28, opacity: 0.5 }}

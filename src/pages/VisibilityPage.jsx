@@ -371,7 +371,7 @@ export default function VisibilityPage() {
                         <div className="sit-source-top">
                           {row.logo ? (
                             <span className="fav">
-                              <img src={`${import.meta.env.BASE_URL}Source%20Intelligence/${encodeURIComponent(row.logo)}`} alt={row.domain} width="22" height="22" />
+                              <img loading="lazy" decoding="async" src={`${import.meta.env.BASE_URL}Source%20Intelligence/${encodeURIComponent(row.logo)}`} alt={row.domain} width="22" height="22" />
                             </span>
                           ) : (
                             <span className="fav fav--letter" style={{ background: row.letterBg || '#6c6c7c' }}>
@@ -425,7 +425,7 @@ export default function VisibilityPage() {
                   <div className="vis-agent-body">
                     <div className="agent-pill">
                       <span className="sp">
-                        <img src={`${import.meta.env.BASE_URL}Illustrations/nora.webp`} alt="Nora" width="1254" height="1254" />
+                        <img loading="lazy" decoding="async" src={`${import.meta.env.BASE_URL}Illustrations/nora.webp`} alt="Nora" width="1254" height="1254" />
                       </span>
                       {t('visibility.nora.agentPill')}
                     </div>
@@ -460,7 +460,7 @@ export default function VisibilityPage() {
                       <div className="chat-hdr-v2">
                         <div className="chat-hdr-left">
                           <span className="av av--nora-v2">
-                            <img src={`${import.meta.env.BASE_URL}Illustrations/nora.webp`} alt="Nora" width="1254" height="1254" />
+                            <img loading="lazy" decoding="async" src={`${import.meta.env.BASE_URL}Illustrations/nora.webp`} alt="Nora" width="1254" height="1254" />
                           </span>
                           <div className="chat-hdr-info">
                             <span className="chat-hdr-name">Nora</span>
@@ -484,7 +484,7 @@ export default function VisibilityPage() {
                             ) : (
                               <>
                                 <span className="av av--nora-v2 av--sm">
-                                  <img src={`${import.meta.env.BASE_URL}Illustrations/nora.webp`} alt="Nora" width="1254" height="1254" />
+                                  <img loading="lazy" decoding="async" src={`${import.meta.env.BASE_URL}Illustrations/nora.webp`} alt="Nora" width="1254" height="1254" />
                                 </span>
                                 <div className="bub bot" dangerouslySetInnerHTML={{ __html: bub.text }} />
                               </>

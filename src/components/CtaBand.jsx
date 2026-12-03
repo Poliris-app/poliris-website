@@ -86,7 +86,7 @@ export default function CtaBand({
         <div className="cta-model-track">
           {strip.flatMap((copy) => MODELS.map((m) => (
             <span key={`${copy}-${m.name}`} className="cta-model-item" {...(copy ? { 'aria-hidden': 'true' } : {})}>
-              {m.logo && <img src={`${import.meta.env.BASE_URL}${m.logo}`} alt={copy ? '' : m.name} className="cta-model-logo" width="18" height="18" />}
+              {m.logo && <img loading="lazy" decoding="async" src={`${import.meta.env.BASE_URL}${m.logo}`} alt={copy ? '' : m.name} className="cta-model-logo" width="18" height="18" />}
               <span>{m.name}</span>
             </span>
           )))}

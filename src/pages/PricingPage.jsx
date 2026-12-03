@@ -459,7 +459,7 @@ function CreditCalculator({ c, plans, agencyLabel, onRecommend, lang }) {
                               onClick={() => { setWebsite(s.domain); setSuggestionsSuppressed(true); setSiteFocused(false); }}
                               className="hero-website-form__suggestion"
                             >
-                              <img
+                              <img loading="lazy" decoding="async"
                                 src={s.logoUrl || `https://www.google.com/s2/favicons?domain=${encodeURIComponent(s.domain)}&sz=64`}
                                 alt=""
                                 aria-hidden="true"
@@ -618,7 +618,7 @@ function CreditCalculator({ c, plans, agencyLabel, onRecommend, lang }) {
                     disabled={locked}
                     onClick={() => toggleModel(m.id)}
                   >
-                    <img src={`${import.meta.env.BASE_URL}${m.logo}`} alt="" aria-hidden="true" width="16" height="16" />
+                    <img loading="lazy" decoding="async" src={`${import.meta.env.BASE_URL}${m.logo}`} alt="" aria-hidden="true" width="16" height="16" />
                     {m.label}
                   </button>
                 );

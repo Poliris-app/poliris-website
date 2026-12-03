@@ -37,7 +37,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer__inner">
         <a href={`/${lang}/`} className="footer__logo">
-          <img src={`${import.meta.env.BASE_URL}Logo-Poliris-1.png`} alt="Poliris" width="218" height="54" />
+          <img loading="lazy" decoding="async" src={`${import.meta.env.BASE_URL}Logo-Poliris-1.png`} alt="Poliris" width="218" height="54" />
         </a>
         <nav className="footer__nav">
           {links.map((label, i) => (
@@ -54,7 +54,7 @@ export default function Footer() {
               the exact href/img, and never add rel="nofollow". Display size
               is set in CSS (.cia-badge img). */}
           <a href="https://comparateur-ia.com/outils-ia/poliris/" className="cia-badge">
-            <img
+            <img loading="lazy" decoding="async"
               src="https://comparateur-ia.com/wp-content/uploads/2026/08/badge-verifie-comparateur-ia.svg"
               alt="Vérifié par Comparateur-IA"
               width="180"
@@ -65,7 +65,7 @@ export default function Footer() {
               Toolradar gave it, never rel="nofollow". Display size is set in
               CSS (.toolradar-badge img). */}
           <a href="https://toolradar.com/tools/poliris" target="_blank" rel="noopener" className="toolradar-badge">
-            <img
+            <img loading="lazy" decoding="async"
               src="https://toolradar.com/api/badge/poliris?type=review&style=light&v=5"
               alt="Poliris on Toolradar"
               width="280"
