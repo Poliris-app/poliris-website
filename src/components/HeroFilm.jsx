@@ -184,11 +184,14 @@ const STEADY_CSS = `
 `;
 function steadyDoc(doc) {
   const view = doc?.defaultView;
-  if (!view || doc.getElementById('hfilm-steady')) return;
+  // A section frame caught mid-load has neither <head> nor a root element
+  // yet; skip it now, its 'load' listener (steadyCamera) applies this later.
+  const host = doc?.head || doc?.documentElement;
+  if (!view || !host || doc.getElementById('hfilm-steady')) return;
   const style = doc.createElement('style');
   style.id = 'hfilm-steady';
   style.textContent = STEADY_CSS;
-  (doc.head || doc.documentElement).appendChild(style);
+  host.appendChild(style);
   const k = Math.min(3, Math.max(2, 1.5 * (view.devicePixelRatio || 1)));
   doc.documentElement.style.setProperty('--hfilm-k', k);
   doc.documentElement.style.setProperty('--hfilm-s', (0.8 / k).toFixed(5));
