@@ -6,10 +6,13 @@ import { useLang } from '../contexts/LangContext';
    row per figure, label and the film's blue tick on the left, what it counts
    in the middle, the number on the right. No card — the rules do the work,
    and the rows echo the tables in the product shot above.
-   The numbers count up when the block comes into view. With the RPC set,
-   they come live from the platform (polled, ticking up between polls);
-   without it, or if the call fails, the fallback below is
-   shown. Off poliris.io with no RPC set, small increments are simulated so
+   The prerendered HTML carries the figures fetched at build time
+   (scripts/fetch-kpi-snapshot.mjs), with their date, so crawlers and AI
+   fetchers that don't run JavaScript read current numbers. In the browser
+   the numbers are never reset to 0: when the block comes into view they
+   glide from the built value to the live one (RPC, polled, ticking up
+   between polls). Without the RPC, or if the call fails, the built
+   snapshot stays. Off poliris.io with no RPC set, small increments are simulated so
    the ticking can be reviewed — never on the real site.
    ================================================================ */
 // Prod: VITE_SUPABASE_URL=https://fnltrvsggbusktwxoauj.supabase.co and the
@@ -31,8 +34,11 @@ const EASE_POWER = 2.5;
 // Which row each figure sits in, so it counts on its row's beat.
 const ROW_OF = { brands: 0, countries: 0, offers: 0, ai_answers: 1, technical_checks: 2, pages_crawled: 2 };
 
-// Exact values on 27 Oct 2026, shown if the live call fails
-const FALLBACK = { brands: 261, countries: 32, offers: 946, ai_answers: 8858, technical_checks: 4041945, pages_crawled: 47048 };
+// Figures at build time: the generated snapshot when the build reached the
+// RPC, else the committed one. Shown until (and if) the live call answers.
+const SNAPSHOTS = import.meta.glob('../content/kpi-snapshot*.json', { eager: true, import: 'default' });
+const SNAPSHOT = SNAPSHOTS['../content/kpi-snapshot.generated.json'] ?? SNAPSHOTS['../content/kpi-snapshot.json'];
+const FALLBACK = SNAPSHOT.values;
 
 // The blue tick of the film's finished steps, in its round badge.
 const CHECK = (
@@ -57,16 +63,18 @@ export default function KpiStats() {
   const rootRef = useRef(null);
   const locale = lang === 'fr' ? 'fr-FR' : 'en-US';
   const fmt = (k) => FALLBACK[k].toLocaleString(locale);
+  // The snapshot's date, in the page language, for the "as of" line.
+  const asOf = new Date(`${SNAPSHOT.date}T00:00:00Z`).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   // The counting writes the numbers straight into their spans, as the
   // original block did: a 30s tick on six numbers stays out of React.
   //
-  // Entrance: the section is "armed" (rows hidden, numbers at 0) as soon as
-  // JS runs, and plays when the sheet scrolls into view: the rows rise one
-  // after the other (CSS, .pl-stats--armed / .is-in), and each row's numbers
-  // count up on the same beat. The live figures are asked for on mount, so
-  // they are usually in by then; if they come late, the count glides on to
-  // them instead of starting again. Without JS the server-rendered fallback
-  // numbers simply show; with reduced motion they land without counting.
+  // Entrance: the section is "armed" (rows hidden) as soon as JS runs, and
+  // plays when the sheet scrolls into view: the rows rise one after the
+  // other (CSS, .pl-stats--armed / .is-in), and each row's numbers glide
+  // from the built figure to the live one on the same beat. The numbers are
+  // never set to 0, so a renderer that captures the page mid-entrance still
+  // reads real figures. Without JS the built numbers simply show; with
+  // reduced motion they land without counting.
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return undefined;
@@ -150,7 +158,7 @@ export default function KpiStats() {
     }
 
     root.classList.add('pl-stats--armed');
-    Object.keys(els).forEach((k) => paint(k, 0));
+    Object.keys(els).forEach((k) => { shown[k] = FALLBACK[k]; });
 
     function play() {
       root.classList.add('is-in');
@@ -165,7 +173,7 @@ export default function KpiStats() {
         firstData.then((live) => {
           if (gone || !live) return;
           // Came after the count started: glide on to the live figures.
-          if (!data) keys(live).forEach((k) => { want[k] = live[k]; if (shown[k] > 0) animateTo(k, 1400, true); });
+          if (!data) keys(live).forEach((k) => { want[k] = live[k]; animateTo(k, 1400, true); });
           startPolling();
         });
       });
@@ -229,6 +237,7 @@ export default function KpiStats() {
             </div>
           ))}
         </dl>
+        <p className="pl-stats__asof">{t('kpiAsOf').replace('{date}', asOf)}</p>
       </div>
     </section>
   );

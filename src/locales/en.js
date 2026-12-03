@@ -61,6 +61,8 @@ export default {
     product: 'The product',
     pricing: 'Pricing',
   },
+  // Date line under the homepage KPI strip (KpiStats.jsx). New key, not in Tolgee.
+  kpiAsOf: 'Platform figures as of {date}, updated live.',
   home: {
     hero: {
       eyebrow: 'Built for the AI era',
