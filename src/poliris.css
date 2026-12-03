@@ -2558,6 +2558,10 @@ button { cursor: pointer; border: none; background: none; }
   border-radius: 7px;
 }
 .dsb2__prod--on { background: color-mix(in oklch, #6366f1 12%, white); }
+/* MEASURE › Keywords selected (the Keywords page's mockup). */
+.dsb2__fold--on { background: color-mix(in oklch, #6366f1 12%, white); border-radius: 6px; }
+.dsb2__fold--on .dsb2__label { font-weight: 600; color: #6366f1; }
+.dsb2__fold--on .dsb2__fold-ico { color: #6366f1; }
 .dsb2__chip {
   width: 16px;
   height: 16px;

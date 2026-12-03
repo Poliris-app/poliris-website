@@ -23,6 +23,7 @@
     { "source": "/visibility(/)?", "destination": "/en/visibility", "permanent": true },
     { "source": "/sentiment(/)?", "destination": "/en/sentiment", "permanent": true },
     { "source": "/technical-audit(/)?", "destination": "/en/technical-audit", "permanent": true },
+    { "source": "/keywords(/)?", "destination": "/en/keywords", "permanent": true },
     { "source": "/content-writing(/)?", "destination": "/en/content-writing", "permanent": true },
     { "source": "/faqs(/)?", "destination": "/en/faqs", "permanent": true },
     { "source": "/glossary(/)?", "destination": "/en/glossary", "permanent": true },
