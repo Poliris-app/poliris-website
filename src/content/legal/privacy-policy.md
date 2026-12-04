@@ -1,6 +1,6 @@
 # Privacy Policy
 
-*Last updated: October 6, 2026*
+*Last updated: December 2, 2026*
 
 This Privacy Policy explains how POLIRIS, a French Société par actions simplifiée (SAS), registered with the Paris Trade and Companies Register under SIREN number 130 526 890, with its registered office at 61 rue de Lyon, 75012 Paris, France, operates Poliris and processes personal data when you:
 
@@ -8,7 +8,7 @@ This Privacy Policy explains how POLIRIS, a French Société par actions simplif
 - use the Poliris platform available at app.poliris.io (the “Service”);
 - install or use the Poliris WordPress plugin (the “Plugin”);
 - use the artificial intelligence features offered by Poliris;
-- connect a third-party service, including Google Analytics or Google Search Console;
+- connect a third-party service, including Google Analytics, Google Search Console, Google Ads or Meta Ads;
 - contact Poliris or interact with us in a business context.
 
 **Company information:**
@@ -128,7 +128,57 @@ Poliris does not use these permissions to modify or delete data in your Google A
 
 The specific use of data received from Google APIs is detailed in Section 7.
 
-### 1.6 Business Prospect Data
+### 1.6 When You Connect Google Ads
+
+You may choose to connect a Google Ads account to a project configured in Poliris.
+
+This connection is optional and is initiated by you using the authorization mechanism provided by Google.
+
+Poliris requests the following permissions:
+
+- `https://www.googleapis.com/auth/adwords`;
+- Google account identity information required for the connection, including `openid` and `email`.
+
+When you connect Google Ads, Poliris may, in particular, access the following data of the selected account:
+
+- accessible accounts and their settings;
+- campaigns, ad groups, ads, keywords and search terms;
+- targeting and budget data;
+- performance metrics, including impressions, clicks, costs and conversions;
+- landing pages and conversion actions.
+
+Poliris does not make any change to your Google Ads account without your prior instruction.
+
+The specific use of data received from Google APIs is detailed in Section 7.
+
+### 1.7 When You Connect Meta Ads
+
+You may choose to connect a Meta ad account (Facebook and Instagram ads) to a project configured in Poliris.
+
+This connection is optional and is initiated by you through Facebook Login for Business, the authorization mechanism provided by Meta Platforms.
+
+Poliris requests a single permission, `ads_read`, which allows it to read, but not modify, the ad accounts you choose to share.
+
+When you connect Meta Ads, Poliris may, in particular, access the following data:
+
+- the name of the Facebook account used for the connection;
+- the ad accounts accessible with that account, with their identifier, name, currency and time zone;
+- campaigns, ad sets and ads, their status, objective and budget;
+- ad creatives, including their text, image or video thumbnail;
+- performance metrics, including spend, impressions, reach, clicks, landing page views, leads, purchases and purchase value;
+- aggregated breakdowns of these metrics by platform, device, age group, gender and country, as provided by Meta.
+
+Poliris does not access the personal data of the people who saw or clicked on your ads: Meta only provides aggregated statistics.
+
+**How this data is used.** This data is used only to display the performance of your Meta campaigns to the members of the Poliris workspace that connected the account, in the Campaigns feature of the Service. Poliris does not create, modify, pause or delete any ad, campaign or audience in your Meta account.
+
+**Storage.** Poliris stores the access token issued by Meta, in encrypted form, the name of the connected Facebook account and the list of accessible ad accounts. Campaign statistics are not stored in our database: they are read from Meta each time they are displayed and kept for a few minutes in server memory to avoid repeated requests.
+
+**Sharing and prohibited uses.** Poliris does not sell data received from Meta, does not share it with third parties other than the technical providers listed in Section 4.1, does not use it for advertising, profiling or to build audiences, and does not use it to train artificial intelligence models.
+
+**Disconnection and deletion of your Meta data.** You may disconnect Meta Ads at any time from the Campaigns page of the Service (Meta Ads connection, then Disconnect). Disconnection immediately deletes the stored access token and the list of ad accounts. You may also remove Poliris from the Business Integrations settings of your Facebook account, which revokes its access on Meta's side. To request the deletion of any other data relating to your Meta connection, email florian.michel@poliris.io; we will process the request within 30 days, subject to any applicable legal retention obligations.
+
+### 1.8 Business Prospect Data
 
 As part of our commercial activities, we may process professional information relating to individuals who may be interested in Poliris.
 
@@ -153,7 +203,7 @@ Where data has not been collected directly from you, we will inform you of its u
 
 Each prospecting communication allows you to easily object to any further solicitation.
 
-### 1.7 What the Plugin Does Not Collect
+### 1.9 What the Plugin Does Not Collect
 
 In its normal operation, the Poliris Plugin is not intended to collect or transmit to Poliris personal data relating to visitors to your own website.
 
@@ -213,6 +263,22 @@ When you choose to enable these integrations, we process the relevant data in or
 
 Connecting to Google remains optional.
 
+### Google Ads Connection
+
+When you choose to connect a Google Ads account, we process the data of that account in order to provide the Campaigns and Advertising features of the Service.
+
+**Legal basis:** performance of the contract, Article 6(1)(b) of the GDPR.
+
+Connecting Google Ads remains optional.
+
+### Meta Ads Connection
+
+When you choose to connect a Meta ad account, we process the data of that account in order to provide the Campaigns feature of the Service.
+
+**Legal basis:** performance of the contract, Article 6(1)(b) of the GDPR.
+
+Connecting Meta Ads remains optional.
+
 ### Security and Abuse Prevention
 
 We may process technical logs, IP addresses and similar information to protect Poliris, prevent abuse, diagnose incidents and ensure the security of the Service.
@@ -240,7 +306,7 @@ In this context, Poliris may transmit to an artificial intelligence provider the
 
 ### Model Training
 
-Poliris does not use its customers’ personal data, conversations or Google data to train its own general-purpose artificial intelligence models.
+Poliris does not use its customers’ personal data, conversations, Google data or Meta data to train its own general-purpose artificial intelligence models.
 
 When we use artificial intelligence providers through their professional offerings or APIs, we prioritize and configure, where applicable, services under which data transmitted through API usage is not used to train the provider’s general-purpose models without specific action or authorization on our part.
 
@@ -357,11 +423,11 @@ You may contact us to obtain further information about the safeguards applicable
 
 ## 7. Data Originating from Google APIs
 
-This section specifically concerns information received from Google Analytics and Google Search Console when you choose to connect these services to Poliris.
+This section specifically concerns information received from Google Analytics, Google Search Console and Google Ads when you choose to connect these services to Poliris.
 
 ### 7.1 Use
 
-We use this data solely to provide the Poliris features associated with the website you have connected.
+We use this data solely to provide the Poliris features associated with the website or the advertising account you have connected.
 
 It may, in particular, be used to:
 
@@ -369,6 +435,7 @@ It may, in particular, be used to:
 - supplement technical audits;
 - supplement keyword audits;
 - generate metrics;
+- analyze the performance of your advertising campaigns and provide recommendations;
 - answer a question concerning your website in Poli AI when you request this functionality.
 
 ### 7.2 Access and Permissions
@@ -376,6 +443,8 @@ It may, in particular, be used to:
 We request only the permissions necessary for the operation of enabled features.
 
 The Google Analytics and Google Search Console access used by Poliris is read-only.
+
+Google Ads access is used to consult the data of the selected account. No change is made to that account without your prior instruction.
 
 ### 7.3 Use in Poli AI
 
@@ -422,9 +491,9 @@ Individuals with access are subject to confidentiality obligations and access re
 
 ### 7.7 Disconnection and Deletion
 
-You may disconnect Google Analytics or Google Search Console using the settings available within Poliris.
+You may disconnect Google Analytics, Google Search Console or Google Ads using the settings available within Poliris.
 
-Disconnecting the integration results in the deletion of the token that allows Poliris to maintain access to the relevant property, in accordance with the operation of the Service.
+Disconnecting the integration results in the deletion of the token that allows Poliris to maintain access to the relevant property or account, in accordance with the operation of the Service.
 
 You may also revoke the authorization granted to Poliris directly through the security settings of your Google account.
 
@@ -474,6 +543,10 @@ Simply deactivating the Plugin should not be considered a substitute for revokin
 Authorizations retained by Poliris are deleted when you disconnect the corresponding integration.
 
 Reporting data already imported follows the retention period of the project or audit to which it is attached.
+
+### Meta Ads Connection
+
+The Meta access token and the list of ad accounts are deleted when you disconnect Meta Ads. The Meta access token also expires automatically after about 60 days unless you reconnect. Campaign statistics are not stored.
 
 ### Billing and Accounting
 

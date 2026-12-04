@@ -469,7 +469,9 @@ function ValueChain() {
    ================================================================ */
 function EngineWindow({ url, bare = false, children }) {
   return (
-    <div className="engine-window">
+    // Sample data in the product demos stays out of search snippets. Not
+    // aria-hidden: some demos have working controls (roadmap toggle, bars).
+    <div className="engine-window" data-nosnippet="">
       {!bare && (
         <div className="engine-window__bar">
           <span className="engine-window__dot" style={{ background: '#ff5f57' }} />
@@ -534,7 +536,7 @@ function PcDot({ brand }) {
       <span className="pc-dot__label">{brand.name}</span>
       <span className={`pc-dot__badge${brand.cover ? ' pc-dot__badge--cover' : ''}`} style={{ background: brand.bg }}>
         {brand.logo
-          ? <img src={`${import.meta.env.BASE_URL}${brand.logo}`} alt={brand.name} width="22" height="22" />
+          ? <img loading="lazy" decoding="async" src={`${import.meta.env.BASE_URL}${brand.logo}`} alt={brand.name} width="22" height="22" />
           : <span style={{ color: brand.bg === '#ffffff' ? '#0d0d0d' : '#fff' }}>{brand.initial}</span>}
       </span>
     </div>
@@ -588,7 +590,7 @@ function PcAnalysis() {
             <div key={r.name} className="pc-an__bar-row">
               <div className="pc-an__bar-head">
                 <span className="pc-an__bar-name">
-                  <img src={`${import.meta.env.BASE_URL}${r.icon}`} alt={r.name} width="13" height="13" />
+                  <img loading="lazy" decoding="async" src={`${import.meta.env.BASE_URL}${r.icon}`} alt={r.name} width="13" height="13" />
                   {r.name}
                 </span>
                 <span className="pc-an__bar-pct">{r.pct}%</span>
@@ -1074,7 +1076,7 @@ function EngineTrustCard() {
                 <div style={{ marginLeft: 'auto', display: 'flex', gap: 6, paddingRight: 3 }}>
                   {bots.map((b) => (
                     <div key={b.name} style={{ position: 'relative', width: 24, height: 24, borderRadius: 7, background: b.bg, border: `1px solid ${b.border}`, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: b.o, transform: `scale(${b.s})` }}>
-                      <img src={b.src} alt={b.name} style={{ width: 14, height: 14, objectFit: 'contain' }} width="14" height="14" />
+                      <img loading="lazy" decoding="async" src={b.src} alt={b.name} style={{ width: 14, height: 14, objectFit: 'contain' }} width="14" height="14" />
                       <span style={{ position: 'absolute', right: -5, bottom: -5, width: 13, height: 13, borderRadius: '50%', background: b.dot, color: '#fff', fontSize: 7.5, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1.5px solid #fff', opacity: b.dotO, transform: `scale(${b.dotS})` }}>{b.mark}</span>
                     </div>
                   ))}
@@ -1125,7 +1127,7 @@ function EngineTrustCard() {
             </svg>
             {icons.map((i, idx) => (
               <div key={idx} style={{ position: 'absolute', left: `${i.x}%`, top: `${i.y}%`, width: 26, height: 26, margin: '-13px 0 0 -13px', transform: `translateX(${i.shake}px)`, borderRadius: 8, background: '#fff', boxShadow: '0 4px 12px rgba(15,23,42,.18)', outline: i.outline, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: i.o }}>
-                <img src={i.src} alt={i.name} style={{ width: 16, height: 16, objectFit: 'contain' }} width="16" height="16" />
+                <img loading="lazy" decoding="async" src={i.src} alt={i.name} style={{ width: 16, height: 16, objectFit: 'contain' }} width="16" height="16" />
               </div>
             ))}
             <div style={{ position: 'absolute', left: '27%', top: `${laneY(68, 27)}%`, transform: `translate(-50%,20px) scale(${blkS})`, opacity: blkO, display: 'flex', alignItems: 'center', gap: 4, padding: '3px 8px', borderRadius: 999, background: '#FEE2E2', color: '#DC2626', fontSize: 9.5, fontWeight: 700, whiteSpace: 'nowrap', boxShadow: '0 2px 8px rgba(15,23,42,.12)' }}>{d.blockedByRobots}</div>
@@ -1226,7 +1228,7 @@ function EngineTrustCard() {
               <div style={{ marginTop: 6, display: 'flex', flexDirection: 'column', gap: 4 }}>
                 {access.map((c) => (
                   <div key={c.name} style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '4px 7px', borderRadius: 8, background: c.bg, border: `1px solid ${c.border}`, opacity: c.o, transform: `translateX(${c.x}px)` }}>
-                    <img src={c.src} alt={c.name} style={{ width: 13, height: 13, objectFit: 'contain' }} width="13" height="13" />
+                    <img loading="lazy" decoding="async" src={c.src} alt={c.name} style={{ width: 13, height: 13, objectFit: 'contain' }} width="13" height="13" />
                     <span style={{ flex: 1, fontSize: 11, fontWeight: 500, color: '#3F3F46' }}>{c.name}</span>
                     <span style={{ fontSize: 8.5, fontWeight: 700, padding: '2px 7px', borderRadius: 999, background: c.sBg, color: c.sColor }}>{c.status}</span>
                   </div>
@@ -1825,7 +1827,7 @@ function CitRow({ row, buyBtnRef, buyClicked, buyZoomed }) {
         <div className="cit-source-top">
           <span className="cit-favicon" style={{ background: `${catColor}1a`, color: catColor }}>
             <span className="cit-favicon__fallback">{row.domain[0].toUpperCase()}</span>
-            <img
+            <img loading="lazy" decoding="async"
               src={`https://www.google.com/s2/favicons?sz=64&domain=${row.domain}`}
               alt={row.domain}
               width="32"
@@ -2609,7 +2611,7 @@ function AgentCard({ agent }) {
     <div className="agent-card reveal">
       <div className="agent-card__top">
         <div className="agent-card__av" style={{ borderColor: agent.color, background: agent.bg }}>
-          <img
+          <img loading="lazy" decoding="async"
             src={AVATARS[agent.name]}
             alt={agent.name}
             width={AVATAR_SIZES[agent.name]?.[0]}
@@ -2692,7 +2694,7 @@ function CompareCard() {
                 <tr>
                   <th scope="col" className="cc__rh">{d.corner}</th>
                   <th scope="col" className="cc__pol">
-                    <img src={`${import.meta.env.BASE_URL}Logo-Poliris-1.png`} alt="Poliris" width="90" height="22" />
+                    <img loading="lazy" decoding="async" src={`${import.meta.env.BASE_URL}Logo-Poliris-1.png`} alt="Poliris" width="90" height="22" />
                   </th>
                   {d.cols.map(([name, kind]) => (
                     <th key={name} scope="col">{name}<small>{kind}</small></th>

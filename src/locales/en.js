@@ -46,6 +46,23 @@ export default {
     termsOfService: 'Terms of Service',
   },
 
+  // Short link to the comparison post, shown above the closing CTA on the
+  // product pages and on pricing (internal links into the blog).
+  comparisonLink: {
+    lead: 'Comparing tools?',
+    link: 'See how Poliris compares with Semrush, Ahrefs, Peec AI and other SEO and GEO tools, feature by feature and price by price',
+  },
+
+  // "Learn more" internal links (RelatedLinks.jsx). New keys, not in Tolgee.
+  relatedLinks: {
+    heading: 'Learn more',
+    docs: 'In the documentation',
+    posts: 'On the blog',
+    product: 'The product',
+    pricing: 'Pricing',
+  },
+  // Date line under the homepage KPI strip (KpiStats.jsx). New key, not in Tolgee.
+  kpiAsOf: 'Platform figures as of {date}, updated live.',
   home: {
     hero: {
       eyebrow: 'Built for the AI era',
@@ -617,12 +634,24 @@ export default {
     stakes: {
       h2Pre: 'Visibility is the',
       h2Hl: 'new traffic',
-      stats: [
-        { n: '60%',  d: 'of B2B buyers now use AI in their research phase' },
-        { n: '3 in 4', d: 'brands have zero visibility into their AI mention data' },
+      // Under a new key (not "stats") so the old, unsourced values held in
+      // Tolgee for visibility.stakes.stats can't overlay these.
+      // Market figures carry their source; the page shows it and the schema
+      // cites it (VisibilityPage.jsx).
+      facts: [
+        {
+          n: '94%', d: 'of B2B buyers use AI in their buying process',
+          source: { name: "Forrester, Buyers' Journey Survey 2025", date: 'Jan 2026', url: 'https://www.forrester.com/blogs/b2b_buyers_make_zero_click_buying_number_one/' },
+        },
+        {
+          n: '73%', d: "of marketers don't consistently track whether their brand appears in AI answers",
+          source: { name: 'Page One Power, survey of 600 marketers', date: 'Mar 2026', url: 'https://www.pageonepower.com/linkarati/brands-are-flying-blind-in-ai-search-and-many-dont-even-know-it' },
+        },
+        // TODO(verify) Poliris results: add method, sample and date from customer data.
         { n: '+3.4×', d: 'average mention lift on Poliris within 90 days' },
         { n: '5×',   d: 'faster decisions when buyers see your brand in AI' },
       ],
+      sourceLabel: 'Source',
     },
     cta: {
       heading: 'See your AI visibility score for free',
@@ -2295,8 +2324,8 @@ export default {
           desc: 'A 7-day free trial with 200 credits. Your results stay available.',
           credits: '200 credits for 7 days',
           cta: 'Start for free',
-          features: ['1 brand, 1 product', '1 market out of 240+ countries', '2 AI models, web interface', '10 prompts per audit', 'Technical audit of your website: 15,000 tests'],
-          tooltips: ["One brand and one product tracked.", "Pick one country or region to track.", "Choose 2 of ChatGPT, Gemini, Perplexity, Claude, Grok, Google AI Mode and Google AI Overview.", "Up to 10 questions tracked per audit run.", "100 pages × 150 tests per page, offered for free."],
+          features: ['1 brand, 1 product', '1 market out of 240+ countries', '2 AI models, web interface', '10 prompts per audit', '100-page technical audit'],
+          tooltips: ["One brand and one product tracked.", "Pick one country or region to track.", "Choose 2 of ChatGPT, Gemini, Perplexity, Claude, Grok, Google AI Mode and Google AI Overview.", "Up to 10 questions tracked per audit run.", 'Poliris audits 100 pages of your site for free during onboarding.'],
         },
         {
           name: 'Starter',
@@ -2375,8 +2404,8 @@ export default {
         { q: 'What happens when credits run out?', a: 'An AI visibility analysis needs at least 100 credits to start, so below that, analyses and scheduled runs stop until your next monthly renewal. To keep going sooner, add credits from the Usage page, from 100 credits for $10, or move to a larger plan: the extra credits are available immediately.' },
         { q: 'Can I buy extra credits?', a: "Yes, on any paid plan, from the Usage page: 100 credits for $10, 250 for $24 or 500 for $47 (the same figures in euros, excl. tax), or any amount from 100 credits. They are added right after payment and never expire, and your plan's credits are used first. Bought credits are not refundable. If you need more every month, a larger plan usually costs less, and the app tells you when it does." },
         { q: 'Does this include all tools?', a: 'Yes. Every plan gives you full access to AI Visibility, Sentiment Analysis, Technical Auditing, and Content tools. No add-ons, no upsells.' },
-        { q: 'Is the Free plan really free?', a: 'Yes. Your first analysis (1 product, 1 market, 2 web AI models, up to 10 prompts) and a technical audit of your website (15,000 tests: 100 pages × 150 tests per page) cost no credits, and your results stay available. To run more, move to a paid plan.' },
-        { q: 'What\'s a market?', a: 'A market, called a trading zone in the app, is the country or region where Poliris tracks your AI visibility. AI answers change from one country to another, so each product is audited per market.' },
+        { q: 'Is the Free plan really free?', a: 'Yes. Your first analysis (1 product, 1 market, 2 web AI models, up to 10 prompts) and a 100-page technical audit cost no credits, and your results stay available. To run more, move to a paid plan.' },
+        { q: 'What\'s a market?', a: 'A market, called a trading zone or trade area in the app, is the country or region where Poliris tracks your AI visibility. AI answers change from one country to another, so each product is audited per market.' },
         { q: 'Can I switch plans?', a: 'Yes, anytime. An upgrade applies at once and the larger credit pool is available immediately. A downgrade applies at the end of the current period. You can also cancel whenever you need.' },
         { q: 'Do credits roll over?', a: "Your plan's credits are refilled at each monthly renewal, and unused plan credits don't carry over. Credits you buy are different: they never expire, and they are used once your plan's credits run out." },
         { q: 'Is there a long-term contract?', a: 'No. Monthly plans are billed month-to-month with no contract. Annual plans lock in a discounted rate for 12 months.' },
@@ -2391,7 +2420,7 @@ export default {
       step1: 'Step 1 · Your agency space',
       packTitle: 'Agency pack',
       perMonth: 'per month, excl. tax',
-      promo: { strong: 'First 6 months free', rest: 'for partner agencies' },
+      promo: { strong: 'First 3 months free', rest: 'for partner agencies' },
       packDesc: 'One flat fee for your whole team, whatever the number of clients.',
       cta: 'Book a call with our partner team',
       ctaNote: 'No self-serve checkout: we open your agency space and set it up with you on the call.',
@@ -2400,7 +2429,7 @@ export default {
         { title: 'White label', desc: 'Your logo, colors and domain, your name on emails. Poliris stays invisible to your clients.' },
         { title: 'Unlimited seats', desc: 'Invite your whole team. The price does not change with headcount.' },
         { title: 'All your clients in one space', desc: 'One agency space, with a separate account for each client.' },
-        { title: 'Free audits and mini CRM', desc: 'Audit any prospect for free, send the result as a video, and follow prospects and clients in one place.' },
+        { title: 'Free audits and mini CRM', desc: 'Audit any prospect for free, send the result, and follow prospects and clients in one place.' },
         { title: 'Your price, your margin', desc: 'You set the price you charge your clients.' },
         { title: 'A partner team', desc: 'A dedicated partner manager, with setup and first audits done with you.' },
       ],

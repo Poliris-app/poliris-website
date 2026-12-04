@@ -4454,6 +4454,7 @@ button { cursor: pointer; border: none; background: none; }
 
 .pl-stats__title { margin: 0; color: var(--pl-fg-1); font: 700 24px/1.3 var(--pl-display); letter-spacing: -.3px; }
 .pl-stats__lead { margin: 6px 0 0; color: var(--pl-fg-4); font-size: 15px; line-height: 1.5; }
+.pl-stats__asof { margin: 18px 0 0; font-size: 13px; line-height: 1.5; color: var(--pl-fg-4); }
 
 /* The film's blue check, in front of each row's label. */
 .pl-stat__badge {
@@ -6270,6 +6271,15 @@ button { cursor: pointer; border: none; background: none; }
 .toolradar-badge { display: inline-flex; flex-shrink: 0; }
 .toolradar-badge img { width: 140px; height: auto; }
 .footer__badges { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; flex-shrink: 0; }
+.footer__social { display: flex; gap: 12px; align-items: center; }
+.footer__social-link { color: inherit; opacity: .7; display: inline-flex; padding: 4px; border-radius: 4px; }
+.footer__social-link:hover,
+.footer__social-link:focus-visible { opacity: 1; }
+/* The row gap (24px) plus the link padding (4px) left LinkedIn 28px from the
+   badges; pull it in so it sits 16px away, the same as badge to badge. */
+@media (min-width: 641px) {
+  .footer__social { margin-right: -12px; }
+}
 
 .footer__legal {
   max-width: 1180px;

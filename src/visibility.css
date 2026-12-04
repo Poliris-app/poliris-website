@@ -724,6 +724,26 @@
 .vis-page .vstakes-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; }
 .vis-page .vstakes .n { font-family: var(--font-display); font-weight: 800; font-size: 42px; color: var(--poliris-blue); line-height: 1; }
 .vis-page .vstakes .d { font-size: 14px; color: var(--fg-4); margin-top: 10px; line-height: 1.5; }
+/* Footnotes: a small marker on the number, the sources in one line below. */
+/* Absolute without offsets: stays right after the number but takes no width,
+   so footnoted and plain numbers stay centred alike. */
+.vis-page .vstakes .n .fn { position: absolute; margin: 2px 0 0 3px; font-size: 14px; font-weight: 600; line-height: 1; letter-spacing: 0; }
+.vis-page .vstakes .n .fn a { color: var(--fg-4); text-decoration: none; }
+.vis-page .vstakes .n .fn a:hover { color: var(--poliris-blue); }
+.vis-page .vstakes-sources {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 28px;
+  margin: 36px 0 0; padding: 20px 0 0; list-style: none;
+  border-top: 1px solid var(--border);
+  font-size: 12px; line-height: 1.5; color: var(--fg-4);
+}
+.vis-page .vstakes-sources li { margin: 0; scroll-margin-top: 120px; }
+.vis-page .vstakes-sources .fn-num { font-weight: 700; font-size: 10px; vertical-align: super; margin-right: 3px; }
+.vis-page .vstakes-sources cite { font-style: normal; }
+.vis-page .vstakes-sources a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.vis-page .vstakes-sources a:hover { color: var(--poliris-blue); }
+@media (max-width: 640px) {
+  .vis-page .vstakes-sources { flex-direction: column; align-items: center; text-align: center; margin-top: 28px; }
+}
 
 /* ============================================================
    CLOSING CTA BAND

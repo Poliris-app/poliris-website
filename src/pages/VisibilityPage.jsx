@@ -6,8 +6,10 @@ import Seo from '../components/Seo';
 import LiveMarketsMap from '../components/LiveMarketsMap';
 import Hero from '../components/Hero';
 import CtaBand from '../components/CtaBand';
+import RelatedLinks from '../components/RelatedLinks';
 import VisibilityDashboard from '../components/VisibilityDashboard';
 import { useLang } from '../contexts/LangContext';
+import { canonicalUrl } from '../seo';
 
 const HL = ({ children }) => <span className="hl">{children}</span>;
 
@@ -84,7 +86,17 @@ function wrapQuestion(text, lineCount = 3) {
 }
 
 export default function VisibilityPage() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
+  // Market figures with a published source: footnoted on the number, listed
+  // under the grid and cited in the page's JSON-LD, so AI answers can quote
+  // them with attribution.
+  const stakeFacts = t('visibility.stakes.facts');
+  const stakeSources = (Array.isArray(stakeFacts) ? stakeFacts : [])
+    .map((f, i) => ({ i, source: f.source }))
+    .filter((x) => x.source?.url);
+  const citations = (Array.isArray(stakeFacts) ? stakeFacts : [])
+    .filter((f) => f.source?.url)
+    .map((f) => ({ '@type': 'CreativeWork', name: f.source.name, url: f.source.url }));
   const PF_TOPICS = t('visibility.productFocus.topics');
   /* Exclusive prefix sum of question counts, so each topic's connector
      lines get a unique, stable pf-line--N (drives the staggered draw-in). */
@@ -113,7 +125,10 @@ export default function VisibilityPage() {
 
   return (
     <div className="vis-page">
-      <Seo page="visibility" />
+      <Seo
+        page="visibility"
+        schema={citations.length ? [{ '@id': `${canonicalUrl(lang, 'visibility')}#webpage`, citation: citations }] : []}
+      />
       <Navbar />
       <main>
 
@@ -359,7 +374,7 @@ export default function VisibilityPage() {
                         <div className="sit-source-top">
                           {row.logo ? (
                             <span className="fav">
-                              <img src={`${import.meta.env.BASE_URL}Source%20Intelligence/${encodeURIComponent(row.logo)}`} alt={row.domain} width="22" height="22" />
+                              <img loading="lazy" decoding="async" src={`${import.meta.env.BASE_URL}Source%20Intelligence/${encodeURIComponent(row.logo)}`} alt={row.domain} width="22" height="22" />
                             </span>
                           ) : (
                             <span className="fav fav--letter" style={{ background: row.letterBg || '#6c6c7c' }}>
@@ -413,7 +428,7 @@ export default function VisibilityPage() {
                   <div className="vis-agent-body">
                     <div className="agent-pill">
                       <span className="sp">
-                        <img src={`${import.meta.env.BASE_URL}Illustrations/nora.webp`} alt="Nora" width="1254" height="1254" />
+                        <img loading="lazy" decoding="async" src={`${import.meta.env.BASE_URL}Illustrations/nora.webp`} alt="Nora" width="1254" height="1254" />
                       </span>
                       {t('visibility.nora.agentPill')}
                     </div>
@@ -448,7 +463,7 @@ export default function VisibilityPage() {
                       <div className="chat-hdr-v2">
                         <div className="chat-hdr-left">
                           <span className="av av--nora-v2">
-                            <img src={`${import.meta.env.BASE_URL}Illustrations/nora.webp`} alt="Nora" width="1254" height="1254" />
+                            <img loading="lazy" decoding="async" src={`${import.meta.env.BASE_URL}Illustrations/nora.webp`} alt="Nora" width="1254" height="1254" />
                           </span>
                           <div className="chat-hdr-info">
                             <span className="chat-hdr-name">Nora</span>
@@ -472,7 +487,7 @@ export default function VisibilityPage() {
                             ) : (
                               <>
                                 <span className="av av--nora-v2 av--sm">
-                                  <img src={`${import.meta.env.BASE_URL}Illustrations/nora.webp`} alt="Nora" width="1254" height="1254" />
+                                  <img loading="lazy" decoding="async" src={`${import.meta.env.BASE_URL}Illustrations/nora.webp`} alt="Nora" width="1254" height="1254" />
                                 </span>
                                 <div className="bub bot" dangerouslySetInnerHTML={{ __html: bub.text }} />
                               </>
@@ -515,17 +530,40 @@ export default function VisibilityPage() {
               <h2>{t('visibility.stakes.h2Pre')} <span className="hl">{t('visibility.stakes.h2Hl')}</span></h2>
             </div>
             <div className="vstakes reveal">
+              {/* Sourced figures get a footnote marker; the sources sit in one
+                  line under the grid, so all four columns keep the same height. */}
               <div className="vstakes-grid">
-                {t('visibility.stakes.stats').map((s, i) => (
-                  <div key={i}>
-                    <div className="n">{s.n}</div>
-                    <div className="d">{s.d}</div>
-                  </div>
-                ))}
+                {stakeFacts.map((s, i) => {
+                  const fn = stakeSources.findIndex((x) => x.i === i) + 1;
+                  return (
+                    <div key={i}>
+                      <div className="n">
+                        {s.n}
+                        {fn > 0 && (
+                          <sup className="fn"><a href={`#vstakes-src-${fn}`} aria-label={`${t('visibility.stakes.sourceLabel')} ${fn}`}>{fn}</a></sup>
+                        )}
+                      </div>
+                      <div className="d">{s.d}</div>
+                    </div>
+                  );
+                })}
               </div>
+              {stakeSources.length > 0 && (
+                <ol className="vstakes-sources">
+                  {stakeSources.map(({ source }, k) => (
+                    <li key={source.url} id={`vstakes-src-${k + 1}`}>
+                      <span className="fn-num" aria-hidden="true">{k + 1}</span>
+                      <cite><a href={source.url} target="_blank" rel="noopener">{source.name}</a></cite>, {source.date}
+                    </li>
+                  ))}
+                </ol>
+              )}
             </div>
           </div>
         </section>
+
+
+        <RelatedLinks page="visibility" variant="band" comparison />
 
         <CtaBand
           heading={t('visibility.cta.heading')}

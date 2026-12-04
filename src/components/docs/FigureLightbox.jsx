@@ -22,7 +22,7 @@ export default function FigureLightbox({ image, onClose, closeLabel }) {
     <div className="docs-lightbox" role="dialog" aria-modal="true" aria-label={image.alt} onClick={onClose}>
       <button type="button" className="docs-lightbox__close" aria-label={closeLabel} onClick={onClose}>×</button>
       <figure className="docs-lightbox__figure" onClick={(e) => e.stopPropagation()}>
-        <img src={image.src} alt={image.alt} />
+        <img loading="lazy" decoding="async" src={image.src} alt={image.alt} />
         {image.alt ? <figcaption>{image.alt}</figcaption> : null}
       </figure>
     </div>,

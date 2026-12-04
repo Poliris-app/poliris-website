@@ -5,6 +5,7 @@ import Footer from '../components/Footer';
 import Seo from '../components/Seo';
 import Hero from '../components/Hero';
 import CtaBand from '../components/CtaBand';
+import RelatedLinks from '../components/RelatedLinks';
 import { useLang } from '../contexts/LangContext';
 import { trackEvent } from '../lib/analytics';
 import { AuditVis } from '../components/ProductCarousel';
@@ -307,7 +308,7 @@ export default function TechnicalAuditPage() {
                         <path d="M12 5v14"/><path d="M5 12h14"/>
                       </svg>
                     ) : (
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={`${import.meta.env.BASE_URL}${tool.logo}`}
                         alt={tool.name}
                         width="32"
@@ -417,7 +418,7 @@ export default function TechnicalAuditPage() {
                 <div>
                   <div className="ta-agent-pill">
                     <span className="ta-av ta-av--tom">
-                      <img src={`${import.meta.env.BASE_URL}Illustrations/tom.webp`} alt="Tom" width="828" height="945" />
+                      <img loading="lazy" decoding="async" src={`${import.meta.env.BASE_URL}Illustrations/tom.webp`} alt="Tom" width="828" height="945" />
                     </span>
                     {p4.agentPill}
                   </div>
@@ -448,7 +449,7 @@ export default function TechnicalAuditPage() {
                     <div className="ta-chat-hdr">
                       <div className="ta-chat-hdr-left">
                         <span className="ta-av ta-av--tom">
-                          <img src={`${import.meta.env.BASE_URL}Illustrations/tom.webp`} alt="Tom" width="828" height="945" />
+                          <img loading="lazy" decoding="async" src={`${import.meta.env.BASE_URL}Illustrations/tom.webp`} alt="Tom" width="828" height="945" />
                         </span>
                         <div className="ta-chat-hdr-info">
                           <span className="ta-chat-hdr-name">Tom</span>
@@ -472,7 +473,7 @@ export default function TechnicalAuditPage() {
                           ) : (
                             <>
                               <span className="ta-av ta-av--tom ta-av--sm">
-                                <img src={`${import.meta.env.BASE_URL}Illustrations/tom.webp`} alt="Tom" width="828" height="945" />
+                                <img loading="lazy" decoding="async" src={`${import.meta.env.BASE_URL}Illustrations/tom.webp`} alt="Tom" width="828" height="945" />
                               </span>
                               <div className="ta-bub tom" dangerouslySetInnerHTML={{ __html: bub.text }} />
                             </>
@@ -528,6 +529,8 @@ export default function TechnicalAuditPage() {
         </section>
 
         {/* ── CTA BAND ─────────────────────────────── */}
+        <RelatedLinks page="technical-audit" variant="band" comparison />
+
         <CtaBand
           heading={cta.heading}
           lead={cta.lead}

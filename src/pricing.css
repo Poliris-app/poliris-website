@@ -1258,14 +1258,16 @@ button.pricing-compare-section-title {
 .pr-pack-item-title { font-family: var(--manrope); font-size: 14.5px; font-weight: 700; line-height: 1.35; color: var(--pr-text); padding-top: 7px; }
 .pr-pack-item-desc { font-size: 13px; line-height: 1.5; color: var(--pr-text-faint); }
 .pr-pack-promo {
-  /* The design's badge shape and type, as a light highlight in our blue. */
+  /* The design's badge shape and type, in the offer green of the plan cards'
+     first-month tag and the "Save 20%" badge (.pr-plan-bonus,
+     .pricing-save-badge): green means an offer on this page. */
   margin: 18px 0 0; align-self: flex-start; display: flex; align-items: center; gap: 8px;
   padding: 10px 14px; border-radius: 12px;
-  background: rgba(0, 98, 255, .08); border: 1px solid rgba(0, 98, 255, .25);
+  background: #e9f9ef; border: 1px solid rgba(34, 197, 94, .3);
   font-size: 14.5px; line-height: 1.4; color: var(--pr-text);
 }
-.pr-pack-promo svg { flex: none; width: 18px; height: 18px; color: var(--pr-blue); }
-.pr-pack-promo strong { font-weight: 700; color: var(--pr-blue); }
+.pr-pack-promo svg { flex: none; width: 18px; height: 18px; color: #16a34a; }
+.pr-pack-promo strong { font-weight: 700; color: #16a34a; }
 @media (max-width: 900px) {
   .pr-pack { grid-template-columns: 1fr; }
   .pr-pack-main, .pr-pack-side { padding: 30px 24px; }

@@ -5,6 +5,7 @@ import Footer from '../components/Footer';
 import Seo from '../components/Seo';
 import Hero from '../components/Hero';
 import CtaBand from '../components/CtaBand';
+import RelatedLinks from '../components/RelatedLinks';
 import { useLang } from '../contexts/LangContext';
 
 const HL = ({ children }) => <span className="hl">{children}</span>;
@@ -452,7 +453,7 @@ function InternalLinkingBoard({ cwLink }) {
           <h2>{cwLink.yourArticle}</h2>
           <div className="ilnk-attribution">
             <span className="ilnk-avatar">
-              <img src={`${import.meta.env.BASE_URL}Illustrations/kate.webp`} alt="Kate" width="756" height="927" />
+              <img loading="lazy" decoding="async" src={`${import.meta.env.BASE_URL}Illustrations/kate.webp`} alt="Kate" width="756" height="927" />
             </span>
             {cwLink.linkedByKate}
           </div>
@@ -746,7 +747,7 @@ export default function ContentWritingPage() {
 
                   <div className="hcenter">
                     <span className="kw-av">
-                      <img src={`${import.meta.env.BASE_URL}Illustrations/kate.webp`} alt="Kate" width="756" height="927" />
+                      <img loading="lazy" decoding="async" src={`${import.meta.env.BASE_URL}Illustrations/kate.webp`} alt="Kate" width="756" height="927" />
                     </span>
                     <div className="hc-n">Kate</div>
                     <div className="hc-s">{t('contentWriting.dataSynergy.kateSub')}</div>
@@ -758,7 +759,7 @@ export default function ContentWritingPage() {
                       {HUB_MATCHED_ICONS[i] ? (
                         <div className="hicon-badge">{HUB_MATCHED_ICONS[i]}</div>
                       ) : (
-                        <img src={`${import.meta.env.BASE_URL}Groupe%20477.svg`} alt={node.title} width="95" height="95" />
+                        <img loading="lazy" decoding="async" src={`${import.meta.env.BASE_URL}Groupe%20477.svg`} alt={node.title} width="95" height="95" />
                       )}
                     </div>
                   ))}
@@ -965,9 +966,9 @@ export default function ContentWritingPage() {
               </div>
 
               <div className="mbw-cms">
-                <span className="mbw-cms-ic"><img src={`${import.meta.env.BASE_URL}wordpress.png`} alt="WordPress" width="512" height="512" /></span>
-                <span className="mbw-cms-ic"><img src={`${import.meta.env.BASE_URL}wix.png`} alt="Wix" width="512" height="512" /></span>
-                <span className="mbw-cms-ic"><img src={`${import.meta.env.BASE_URL}shopify.png`} alt="Shopify" width="512" height="512" /></span>
+                <span className="mbw-cms-ic"><img loading="lazy" decoding="async" src={`${import.meta.env.BASE_URL}wordpress.png`} alt="WordPress" width="512" height="512" /></span>
+                <span className="mbw-cms-ic"><img loading="lazy" decoding="async" src={`${import.meta.env.BASE_URL}wix.png`} alt="Wix" width="512" height="512" /></span>
+                <span className="mbw-cms-ic"><img loading="lazy" decoding="async" src={`${import.meta.env.BASE_URL}shopify.png`} alt="Shopify" width="512" height="512" /></span>
               </div>
 
               <div className="impl-toast">
@@ -1116,6 +1117,8 @@ export default function ContentWritingPage() {
         </section>
 
         {/* ── CTA BAND ──────────────────────────────────────── */}
+        <RelatedLinks page="content-writing" variant="band" comparison />
+
         <CtaBand
           heading={cwCta.heading}
           lead={cwCta.lead}

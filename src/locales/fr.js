@@ -46,6 +46,23 @@ export default {
     termsOfService: "Conditions d'utilisation",
   },
 
+  // Lien court vers l'article comparatif, au-dessus du CTA final des pages
+  // produit et de la page tarifs (maillage interne vers le blog).
+  comparisonLink: {
+    lead: 'Vous comparez les outils ?',
+    link: "Voir Poliris face à Semrush, Ahrefs, Peec AI et d'autres outils SEO et GEO, fonctionnalité par fonctionnalité et prix par prix",
+  },
+
+  // Liens internes « Pour aller plus loin » (RelatedLinks.jsx). Nouvelles clés, hors Tolgee.
+  relatedLinks: {
+    heading: 'Pour aller plus loin',
+    docs: 'Dans la documentation',
+    posts: 'Sur le blog',
+    product: 'Le produit',
+    pricing: 'Tarifs',
+  },
+  // Ligne de date sous les chiffres de l'accueil (KpiStats.jsx). Nouvelle clé, hors Tolgee.
+  kpiAsOf: 'Chiffres de la plateforme au {date}, mis à jour en direct.',
   home: {
     hero: {
       eyebrow: 'Gestion de marque IA, au-delà du monitoring',
@@ -618,12 +635,22 @@ export default {
     stakes: {
       h2Pre: 'La visibilité est',
       h2Hl: 'le nouveau trafic',
-      stats: [
-        { n: '60%', d: 'des acheteurs B2B utilisent désormais l\'IA dans leur phase de recherche' },
-        { n: '3 sur 4', d: 'marques ignorent comment les IA parlent d\'elles' },
+      // Sous une nouvelle clé (pas "stats") pour que les anciennes valeurs
+      // non sourcées gardées dans Tolgee ne s'appliquent pas ici.
+      facts: [
+        {
+          n: '94%', d: "des acheteurs B2B utilisent l'IA dans leur processus d'achat",
+          source: { name: "Forrester, Buyers' Journey Survey 2025", date: 'janv. 2026', url: 'https://www.forrester.com/blogs/b2b_buyers_make_zero_click_buying_number_one/' },
+        },
+        {
+          n: '73%', d: "des marketeurs ne vérifient pas régulièrement si leur marque apparaît dans les réponses des IA",
+          source: { name: 'Page One Power, enquête auprès de 600 marketeurs', date: 'mars 2026', url: 'https://www.pageonepower.com/linkarati/brands-are-flying-blind-in-ai-search-and-many-dont-even-know-it' },
+        },
+        // TODO(verify) Résultats Poliris : ajouter méthode, échantillon et date à partir des données clients.
         { n: '+3,4×', d: 'de mentions en moyenne, avec Poliris, sous 90 jours' },
         { n: '5×',    d: "décisions plus rapides quand les acheteurs voient votre marque sur l'IA" },
       ],
+      sourceLabel: 'Source',
     },
     cta: {
       heading: 'Voyez gratuitement votre score de visibilité IA',
@@ -2284,8 +2311,8 @@ export default {
           desc: "Un essai gratuit de 7 jours avec 200 crédits. Vos résultats restent disponibles.",
           credits: '200 crédits pendant 7 jours',
           cta: 'Commencer gratuitement',
-          features: ['1 marque, 1 produit', '1 marché parmi plus de 240 pays', '2 modèles IA, interface web', '10 prompts par audit', 'Audit technique de votre site : 15 000 tests'],
-          tooltips: ["Une marque et un produit suivis.", "Choisissez un pays ou une région à suivre.", "Choisissez 2 modèles parmi ChatGPT, Gemini, Perplexity, Claude, Grok, Google AI Mode et Google AI Overview.", "Jusqu'à 10 questions suivies par analyse.", "100 pages × 150 tests par page, offerts."],
+          features: ['1 marque, 1 produit', '1 marché parmi plus de 240 pays', '2 modèles IA, interface web', '10 prompts par audit', 'Audit technique de 100 pages'],
+          tooltips: ["Une marque et un produit suivis.", "Choisissez un pays ou une région à suivre.", "Choisissez 2 modèles parmi ChatGPT, Gemini, Perplexity, Claude, Grok, Google AI Mode et Google AI Overview.", "Jusqu'à 10 questions suivies par analyse.", 'Poliris audite gratuitement 100 pages de votre site pendant l\'onboarding.'],
         },
         {
           name: 'Starter',
@@ -2364,7 +2391,7 @@ export default {
         { q: 'Que se passe-t-il quand mes crédits sont épuisés ?', a: "Une analyse de visibilité IA nécessite au moins 100 crédits pour démarrer. En dessous, les analyses et les exécutions planifiées s'arrêtent jusqu'au prochain renouvellement mensuel. Pour continuer plus tôt, ajoutez des crédits depuis la page Utilisation, à partir de 100 crédits pour 10 $, ou passez à un forfait supérieur : les crédits supplémentaires sont disponibles immédiatement." },
         { q: 'Puis-je acheter des crédits supplémentaires ?', a: "Oui, sur tout forfait payant, depuis la page Utilisation : 100 crédits pour 10 $, 250 pour 24 $ ou 500 pour 47 $ (les mêmes montants en euros, HT), ou toute quantité à partir de 100 crédits. Ils sont ajoutés dès le paiement et n'expirent jamais, et les crédits de votre forfait sont utilisés en premier. Les crédits achetés ne sont pas remboursables. Si vous en avez besoin chaque mois, un forfait supérieur revient généralement moins cher, et l'application vous l'indique." },
         { q: 'Est-ce que cela inclut tous les outils ?', a: "Oui. Chaque forfait vous donne un accès complet à Visibilité IA, Analyse de sentiment, Audit technique et aux outils de rédaction. Sans option payante, sans surcoût." },
-        { q: 'Le forfait Free est-il vraiment gratuit ?', a: 'Oui. Votre première analyse (1 produit, 1 marché, 2 modèles IA web, jusqu\'à 10 prompts) et un audit technique de votre site (15 000 tests : 100 pages × 150 tests par page) ne consomment aucun crédit, et vos résultats restent disponibles. Pour en lancer d\'autres, passez à un forfait payant.' },
+        { q: 'Le forfait Free est-il vraiment gratuit ?', a: 'Oui. Votre première analyse (1 produit, 1 marché, 2 modèles IA web, jusqu\'à 10 prompts) et un audit technique de 100 pages ne consomment aucun crédit, et vos résultats restent disponibles. Pour en lancer d\'autres, passez à un forfait payant.' },
         { q: 'Qu\'est-ce qu\'un marché ?', a: 'Un marché, appelé zone commerciale dans l\'application, est le pays ou la région où Poliris suit votre visibilité IA. Les réponses des IA changent d\'un pays à l\'autre : chaque produit est donc audité par marché.' },
         { q: 'Puis-je changer de forfait ?', a: "Oui, à tout moment. Le passage à un forfait supérieur s'applique immédiatement, et la nouvelle enveloppe de crédits est disponible tout de suite. Le passage à un forfait inférieur s'applique à la fin de la période en cours. Vous pouvez aussi résilier quand vous le souhaitez." },
         { q: 'Les crédits sont-ils reportés au mois suivant ?', a: "Les crédits de votre forfait sont rechargés à chaque renouvellement mensuel, et ceux non utilisés ne sont pas reportés. Les crédits que vous achetez sont différents : ils n'expirent jamais, et ils sont utilisés une fois les crédits de votre forfait épuisés." },
@@ -2380,7 +2407,7 @@ export default {
       step1: 'Étape 1 · Votre espace agence',
       packTitle: 'Pack agence',
       perMonth: 'par mois, HT',
-      promo: { strong: '6 premiers mois offerts', rest: 'pour les agences partenaires' },
+      promo: { strong: '3 premiers mois offerts', rest: 'pour les agences partenaires' },
       packDesc: 'Un tarif unique pour toute votre équipe, quel que soit le nombre de clients.',
       cta: 'Réserver un appel avec notre équipe partenaires',
       ctaNote: "Pas de paiement en ligne : nous ouvrons votre espace agence et le configurons avec vous pendant l'appel.",
@@ -2389,7 +2416,7 @@ export default {
         { title: 'Marque blanche', desc: 'Votre logo, vos couleurs et votre domaine, votre nom sur les e-mails. Poliris reste invisible pour vos clients.' },
         { title: 'Utilisateurs illimités', desc: 'Invitez toute votre équipe. Le prix ne change pas avec le nombre de personnes.' },
         { title: 'Tous vos clients au même endroit', desc: 'Un espace agence, avec un compte séparé pour chaque client.' },
-        { title: 'Audits gratuits et mini CRM', desc: "Auditez n'importe quel prospect gratuitement, envoyez le résultat en vidéo et suivez prospects et clients au même endroit." },
+        { title: 'Audits gratuits et mini CRM', desc: 'Auditez n\'importe quel prospect gratuitement, envoyez le résultat et suivez prospects et clients au même endroit.' },
         { title: 'Votre prix, votre marge', desc: 'Vous fixez le prix que vous facturez à vos clients.' },
         { title: 'Une équipe partenaires', desc: 'Un responsable partenaires dédié, avec la configuration et les premiers audits faits avec vous.' },
       ],

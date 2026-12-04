@@ -7,6 +7,7 @@ import Footer from '../../components/Footer';
 import { useLang } from '../../contexts/LangContext';
 import '../../blog-post.css';
 import '../../blog-comparison.css';
+import RelatedLinks from '../../components/RelatedLinks';
 
 // The comparison post is mostly tables, so unlike the other posts its copy
 // lives in data files (polirisComparison.en.js / .fr.js) and this component
@@ -56,7 +57,7 @@ const LOGO_SRC = `${import.meta.env.BASE_URL}Logo-Poliris-1.png`;
 // `light` inverts the logo to white, for the blue Poliris table header.
 function Logo({ height, light }) {
   return (
-    <img
+    <img loading="lazy" decoding="async"
       className={`bpc-logo${light ? ' bpc-logo--light' : ''}`}
       src={LOGO_SRC}
       alt="Poliris"
@@ -448,6 +449,7 @@ export default function PolirisComparisonArticle({ content: c }) {
         type="article"
         title={c.seo.title}
         description={c.seo.description}
+        modified={ui.dateISO}
         schema={c.jsonLd
           .filter((ld) => ld['@type'] === 'FAQPage')
           // eslint-disable-next-line no-unused-vars
@@ -489,8 +491,8 @@ export default function PolirisComparisonArticle({ content: c }) {
 
           <header className="bp-hero">
             <div className="bp-meta">
-              {/* One line of text, as in the source: "Comparison · updated …" */}
-              <span><span className="bp-category">{ui.category}</span> · {ui.updated}</span>
+              {/* One line of text: "Comparison · Poliris Team · updated …". The byline matches the BlogPosting author. */}
+              <span><span className="bp-category">{ui.category}</span> · {ui.author} · {ui.updated}</span>
             </div>
             <h1 className="bp-title">{c.hero.title}</h1>
             {/* First line is the source's tagline (blue italic, no full stop). */}
@@ -505,6 +507,7 @@ export default function PolirisComparisonArticle({ content: c }) {
             </section>
           ))}
 
+          <RelatedLinks page="blog/poliris-comparison" />
         </main>
       </div>
       <Footer />

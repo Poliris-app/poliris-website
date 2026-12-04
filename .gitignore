@@ -38,3 +38,6 @@ dist-standalone
 # Film stills from the HTML-screens experiment: 24 MB, regenerated from the
 # clips by tools/film-html/bin — kept on disk, not in the repo.
 tools/film-html/assets/screens/
+
+# Written by scripts/fetch-kpi-snapshot.mjs at build time
+src/content/kpi-snapshot.generated.json
