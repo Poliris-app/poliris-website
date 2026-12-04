@@ -6,7 +6,6 @@ import Seo from '../components/Seo';
 import LiveMarketsMap from '../components/LiveMarketsMap';
 import Hero from '../components/Hero';
 import CtaBand from '../components/CtaBand';
-import ComparisonLink from '../components/ComparisonLink';
 import RelatedLinks from '../components/RelatedLinks';
 import VisibilityDashboard from '../components/VisibilityDashboard';
 import { useLang } from '../contexts/LangContext';
@@ -88,9 +87,13 @@ function wrapQuestion(text, lineCount = 3) {
 
 export default function VisibilityPage() {
   const { lang, t } = useLang();
-  // Market figures with a published source: shown under each number and
-  // cited in the page's JSON-LD, so AI answers can quote them with attribution.
+  // Market figures with a published source: footnoted on the number, listed
+  // under the grid and cited in the page's JSON-LD, so AI answers can quote
+  // them with attribution.
   const stakeFacts = t('visibility.stakes.facts');
+  const stakeSources = (Array.isArray(stakeFacts) ? stakeFacts : [])
+    .map((f, i) => ({ i, source: f.source }))
+    .filter((x) => x.source?.url);
   const citations = (Array.isArray(stakeFacts) ? stakeFacts : [])
     .filter((f) => f.source?.url)
     .map((f) => ({ '@type': 'CreativeWork', name: f.source.name, url: f.source.url }));
@@ -527,26 +530,40 @@ export default function VisibilityPage() {
               <h2>{t('visibility.stakes.h2Pre')} <span className="hl">{t('visibility.stakes.h2Hl')}</span></h2>
             </div>
             <div className="vstakes reveal">
+              {/* Sourced figures get a footnote marker; the sources sit in one
+                  line under the grid, so all four columns keep the same height. */}
               <div className="vstakes-grid">
-                {stakeFacts.map((s, i) => (
-                  <div key={i}>
-                    <div className="n">{s.n}</div>
-                    <div className="d">{s.d}</div>
-                    {s.source?.url && (
-                      <p className="src">
-                        {t('visibility.stakes.sourceLabel')}:{' '}
-                        <cite><a href={s.source.url} target="_blank" rel="noopener">{s.source.name}</a></cite>, {s.source.date}
-                      </p>
-                    )}
-                  </div>
-                ))}
+                {stakeFacts.map((s, i) => {
+                  const fn = stakeSources.findIndex((x) => x.i === i) + 1;
+                  return (
+                    <div key={i}>
+                      <div className="n">
+                        {s.n}
+                        {fn > 0 && (
+                          <sup className="fn"><a href={`#vstakes-src-${fn}`} aria-label={`${t('visibility.stakes.sourceLabel')} ${fn}`}>{fn}</a></sup>
+                        )}
+                      </div>
+                      <div className="d">{s.d}</div>
+                    </div>
+                  );
+                })}
               </div>
+              {stakeSources.length > 0 && (
+                <ol className="vstakes-sources">
+                  {stakeSources.map(({ source }, k) => (
+                    <li key={source.url} id={`vstakes-src-${k + 1}`}>
+                      <span className="fn-num" aria-hidden="true">{k + 1}</span>
+                      <cite><a href={source.url} target="_blank" rel="noopener">{source.name}</a></cite>, {source.date}
+                    </li>
+                  ))}
+                </ol>
+              )}
             </div>
           </div>
         </section>
 
-        <RelatedLinks page="visibility" />
-        <ComparisonLink />
+
+        <RelatedLinks page="visibility" variant="band" comparison />
 
         <CtaBand
           heading={t('visibility.cta.heading')}

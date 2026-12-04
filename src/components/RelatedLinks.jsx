@@ -17,8 +17,13 @@ const href = (lang, path) => `/${lang}/${path}`;
  * chapters, blog posts and the matching product page (src/content/related.js).
  * Plain links in the prerendered HTML, so crawlers follow them without JS.
  * `page`: a product page key ("visibility") or "blog/<slug>".
+ * `variant`: "inline" (end of a blog post, in the article column) or "band"
+ *   (product pages and pricing: a full-width band of link cards placed after
+ *   the closing CTA, right above the footer, so the CTA follows the page
+ *   content directly).
+ * `comparison`: adds the comparison post as its own column.
  */
-export default function RelatedLinks({ page }) {
+export default function RelatedLinks({ page, variant = 'inline', comparison = false }) {
   const { lang, t } = useLang();
   const entry = RELATED[page];
   if (!entry) return null;
@@ -55,12 +60,21 @@ export default function RelatedLinks({ page }) {
         ? [{ to: href(lang, PAGE_SLUGS[entry.product]), text: productName(entry.product) }]
         : [],
     },
+    // The comparison post as its own column. The link text names the other
+    // tools on purpose: it is the anchor text search engines read for it.
+    {
+      label: t('comparisonLink.lead'),
+      items: comparison
+        ? [{ to: href(lang, 'blog/poliris-comparison'), text: t('comparisonLink.link') }]
+        : [],
+    },
   ].filter((g) => g.items.length);
 
   if (!groups.length) return null;
 
-  return (
-    <section className="related-links" aria-labelledby="related-links-title">
+  const band = variant === 'band';
+  const content = (
+    <>
       <h2 id="related-links-title" className="related-links__title">{t('relatedLinks.heading')}</h2>
       <div className="related-links__groups">
         {groups.map((g) => (
@@ -68,12 +82,31 @@ export default function RelatedLinks({ page }) {
             <p className="related-links__label">{g.label}</p>
             <ul className="related-links__list">
               {g.items.map((it) => (
-                <li key={it.to}><Link to={it.to} className="related-links__a">{it.text}</Link></li>
+                <li key={it.to}>
+                  {band ? (
+                    <Link to={it.to} className="related-links__card" title={it.text}>
+                      <span className="related-links__text">{it.text}</span>
+                      <svg className="related-links__arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+                        <path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </Link>
+                  ) : (
+                    <Link to={it.to} className="related-links__a">{it.text}</Link>
+                  )}
+                </li>
               ))}
             </ul>
           </div>
         ))}
       </div>
+    </>
+  );
+
+  return band ? (
+    <section className="related-links related-links--band" aria-labelledby="related-links-title">
+      <div className="related-links__inner">{content}</div>
     </section>
+  ) : (
+    <section className="related-links" aria-labelledby="related-links-title">{content}</section>
   );
 }

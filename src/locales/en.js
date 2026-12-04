@@ -2420,7 +2420,7 @@ export default {
       step1: 'Step 1 · Your agency space',
       packTitle: 'Agency pack',
       perMonth: 'per month, excl. tax',
-      promo: { strong: 'First 6 months free', rest: 'for partner agencies' },
+      promo: { strong: 'First 3 months free', rest: 'for partner agencies' },
       packDesc: 'One flat fee for your whole team, whatever the number of clients.',
       cta: 'Book a call with our partner team',
       ctaNote: 'No self-serve checkout: we open your agency space and set it up with you on the call.',
