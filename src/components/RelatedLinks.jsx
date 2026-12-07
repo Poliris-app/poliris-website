@@ -8,7 +8,7 @@ import '../related-links.css';
 
 // Product pages in navigation-menu order, so their names come from the menu
 // (nav.productsMenu) exactly as visitors see them.
-const PRODUCT_ORDER = ['visibility', 'sentiment', 'technical-audit', 'content-writing', 'keywords'];
+const PRODUCT_ORDER = ['visibility', 'sentiment', 'technical-audit', 'content-writing', 'keywords', 'ads'];
 
 const href = (lang, path) => `/${lang}/${path}`;
 

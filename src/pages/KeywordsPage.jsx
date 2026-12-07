@@ -6,7 +6,6 @@ import Footer from '../components/Footer';
 import Seo from '../components/Seo';
 import Hero from '../components/Hero';
 import CtaBand from '../components/CtaBand';
-import ComparisonLink from '../components/ComparisonLink';
 import RelatedLinks from '../components/RelatedLinks';
 import {
   KeywordsDashboard,
@@ -306,8 +305,7 @@ export default function KeywordsPage() {
           </div>
         </section>
 
-        <RelatedLinks page="keywords" />
-        <ComparisonLink />
+        <RelatedLinks page="keywords" variant="band" comparison />
 
         <CtaBand
           heading={k('cta.heading')}
