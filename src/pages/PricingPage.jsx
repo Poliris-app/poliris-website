@@ -5,7 +5,6 @@ import Seo from '../components/Seo';
 import { SOFTWARE_ID, planOffers, faqPageNode } from '../lib/schema';
 import PlanCheckoutModal from '../components/PlanCheckoutModal';
 import DashSidebar from '../components/DashSidebar';
-import ComparisonLink from '../components/ComparisonLink';
 import RelatedLinks from '../components/RelatedLinks';
 import { useLang } from '../contexts/LangContext';
 import { hasAccountCookie, currentPlanTierCookie } from '../lib/hasAccountCookie';
@@ -1534,10 +1533,9 @@ export default function PricingPage() {
           </>
         )}
 
-        <RelatedLinks page="pricing" />
-        <ComparisonLink />
       </div>
 
+      <RelatedLinks page="pricing" variant="band" comparison />
       <Footer />
       <PlanCheckoutModal
         open={Boolean(checkoutPlan)}

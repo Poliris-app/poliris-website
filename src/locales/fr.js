@@ -2613,7 +2613,7 @@ export default {
       step1: 'Étape 1 · Votre espace agence',
       packTitle: 'Pack agence',
       perMonth: 'par mois, HT',
-      promo: { strong: '6 premiers mois offerts', rest: 'pour les agences partenaires' },
+      promo: { strong: '3 premiers mois offerts', rest: 'pour les agences partenaires' },
       packDesc: 'Un tarif unique pour toute votre équipe, quel que soit le nombre de clients.',
       cta: 'Réserver un appel avec notre équipe partenaires',
       ctaNote: "Pas de paiement en ligne : nous ouvrons votre espace agence et le configurons avec vous pendant l'appel.",

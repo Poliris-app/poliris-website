@@ -1,7 +1,8 @@
-/* "Learn more" internal links (RelatedLinks.jsx): a quiet block above the
-   closing CTA on product pages and at the end of each blog post. */
-/* Doubled class: product pages style every <section> (e.g. .vis-page section
-   { padding: 60px 0 }), which would otherwise strip the side padding. */
+/* "Learn more" internal links (RelatedLinks.jsx).
+   - band: product pages and pricing, a full-width band of link cards after
+     the closing CTA, right above the footer.
+   - inline (default): the end of each blog post, in the article column. */
+
 .related-links.related-links {
   max-width: 1120px;
   margin: 0 auto;
@@ -44,3 +45,85 @@
 
 /* Inside a blog post the block sits in the article column. */
 .bp-main .related-links.related-links { max-width: none; padding: 40px 0 8px; }
+
+/* ── Band ────────────────────────────────────────────────────────────
+   Doubled classes: product pages style every <section> and its headings
+   (e.g. .vis-page section { padding: 60px 0 }), which would otherwise win. */
+.related-links.related-links--band {
+  max-width: none;
+  margin: 0;
+  padding: 56px 24px 64px;
+  background: #f3f7ff;
+  text-align: left;
+}
+.related-links__inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.related-links--band .related-links__title.related-links__title {
+  margin: 0 0 24px;
+  font-size: 24px;
+  letter-spacing: -0.01em;
+}
+.related-links--band .related-links__groups {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+.related-links--band .related-links__group { min-width: 0; }
+.related-links--band .related-links__label {
+  margin: 0 0 12px;
+  font-size: 12px;
+  letter-spacing: .06em;
+}
+.related-links--band .related-links__list li { margin: 0 0 10px; }
+.related-links--band .related-links__list li:last-child { margin-bottom: 0; }
+
+.related-links__card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid var(--border, #e9ebf1);
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--black, #000);
+  text-decoration: none;
+  transition: border-color .15s ease, color .15s ease;
+}
+/* One line per card so every card has the same height and the columns line
+   up. Long titles end in an ellipsis; the full text stays in the HTML (and
+   in the title attribute), so crawlers and screen readers get all of it. */
+.related-links__text {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.related-links__arrow {
+  flex: none;
+  color: #0062FF;
+  transition: transform .15s ease;
+}
+.related-links__card:hover {
+  border-color: #0062FF;
+  color: #0062FF;
+}
+.related-links__card:hover .related-links__arrow { transform: translateX(2px); }
+.related-links__card:focus-visible {
+  outline: 2px solid #0062FF;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .related-links.related-links--band { padding: 40px 16px 48px; }
+  .related-links--band .related-links__title.related-links__title { font-size: 20px; margin-bottom: 20px; }
+  .related-links--band .related-links__groups { gap: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .related-links__card, .related-links__arrow { transition: none; }
+}

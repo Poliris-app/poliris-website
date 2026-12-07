@@ -5,7 +5,6 @@ import Footer from '../components/Footer';
 import Seo from '../components/Seo';
 import Hero from '../components/Hero';
 import CtaBand from '../components/CtaBand';
-import ComparisonLink from '../components/ComparisonLink';
 import RelatedLinks from '../components/RelatedLinks';
 import { useLang } from '../contexts/LangContext';
 import { trackEvent } from '../lib/analytics';
@@ -530,8 +529,7 @@ export default function TechnicalAuditPage() {
         </section>
 
         {/* ── CTA BAND ─────────────────────────────── */}
-        <RelatedLinks page="technical-audit" />
-        <ComparisonLink />
+        <RelatedLinks page="technical-audit" variant="band" comparison />
 
         <CtaBand
           heading={cta.heading}
