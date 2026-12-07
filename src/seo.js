@@ -173,9 +173,9 @@ const META = {
         'Les recherches de vos clients, votre position et celle des concurrents par pays ou par ville, et quoi faire pour les gagner sur Google et dans les IA.',
     },
     ads: {
-      title: 'Espionnez les pubs Google et Meta de vos concurrents | Poliris',
+      title: 'Les pubs Google et Meta de vos concurrents | Poliris',
       description:
-        'Toutes les annonces de vos concurrents sur Google, Facebook et Instagram : ce qu\'elles disent, depuis quand elles tournent, qui elles touchent, ce qu\'elles coûtent.',
+        'Les pubs de vos concurrents sur Google, Facebook et Instagram : ce qu\'elles disent, depuis quand elles tournent et qui elles touchent.',
     },
     blog: {
       title: 'Blog GEO et SEO IA : stratégies de visibilité | Poliris',
