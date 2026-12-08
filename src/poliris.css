@@ -8454,8 +8454,9 @@ button { cursor: pointer; border: none; background: none; }
 .engine-showcase__col--left   { grid-column: 1; grid-row: 1; }
 .engine-showcase__col--center { grid-column: 2; grid-row: 1; }
 .engine-showcase__col--right  { grid-column: 3; grid-row: 1; }
-/* 05 sits above 04 visually (top-right), but stays after it in the DOM. */
-.engine-showcase__col--right > .engine-card:last-child { order: -1; }
+/* The right column reads bottom to top (the loop runs down the left, under
+   the panel, then up the right), but stays in order in the DOM. */
+.engine-showcase__col--right { flex-direction: column-reverse; }
 /* Side cards split their column's height evenly, so each column's pair
    lines up top and bottom with the media tile + card 05 stack. */
 .engine-showcase__col--left .engine-card,

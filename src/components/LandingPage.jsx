@@ -7,6 +7,10 @@ import CtaBand from './CtaBand';
 import StepLottieIcon from './StepLottieIcon';
 import ContentGenDemo from './ContentGenDemo';
 import KpiStats from './KpiStats';
+import { AgainstCompetitors } from './KeywordsMockups';
+import { AdsPreview } from './AdsMockups';
+import '../keywords.css';
+import '../ads.css';
 // import AuditModal from './AuditModal'; // hidden for now, see below
 import { useLang } from '../contexts/LangContext';
 
@@ -794,7 +798,7 @@ function PositionChartDemo() {
    value below is interpolated from `t` exactly as the reference does,
    so there are no CSS keyframes and nothing to keep in sync; the styles
    are inline for the same reason. Note the loop is longer than it looks
-   — ENGINE_CARD_MS[1] has to clear 15s or the showcase swaps this card
+   — ENGINE_CARD_MS[3] has to clear 15s or the showcase swaps this card
    out mid-animation. ── */
 const ATD_CYCLE = 15000;
 const ATD_ACTS = [[0, 5300], [5300, 10200], [10200, 15000]];
@@ -2116,7 +2120,12 @@ function EngineCitationsCard() {
    ContentGenDemo (./ContentGenDemo.jsx): brief → Kate writes it from the
    product page → published live, one 14.5s loop. */
 
-const ENGINE_VISUALS = { 0: PositionChartDemo, 1: EngineTrustCard, 2: EngineRoadmapCard, 3: ContentGenDemo, 4: EngineCitationsCard };
+// 02 Keywords and 03 Ads show their product pages' screens (KeywordsMockups,
+// AdsMockups), framed like the others.
+function EngineKeywordsCard() {
+  return <div className="kwm engine-kw-preview"><AgainstCompetitors /></div>;
+}
+const ENGINE_VISUALS = { 0: PositionChartDemo, 1: EngineKeywordsCard, 2: AdsPreview, 3: EngineTrustCard, 4: EngineRoadmapCard, 5: ContentGenDemo, 6: EngineCitationsCard };
 
 // The engine cards' hrefs in the locale files are bare ("/visibility"); a
 // bare path only reaches the page through a temporary redirect to the EN
@@ -2199,6 +2208,8 @@ function useEngineDesktop() {
 const ENGINE_ICON_PROPS = { viewBox: '0 0 24 24', width: 20, height: 20, fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' };
 const ENGINE_ICONS = [
   <svg key="rep" {...ENGINE_ICON_PROPS}><path d="M3 3v18h18" /><path d="m7 15 4-4 3 3 5-6" /></svg>,
+  <svg key="kw" {...ENGINE_ICON_PROPS}><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /><path d="m7.5 13 2.5-2.5 2 2 3-3" /></svg>,
+  <svg key="ads" {...ENGINE_ICON_PROPS}><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" /><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" /><path d="M8 6v8" /></svg>,
   <svg key="trust" {...ENGINE_ICON_PROPS}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>,
   <svg key="road" {...ENGINE_ICON_PROPS}><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>,
   <svg key="content" {...ENGINE_ICON_PROPS}><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>,
@@ -2212,7 +2223,7 @@ const ENGINE_ICONS = [
 // 03 and 04 carry a third; the others stay at two because their longest
 // labels ("Smart Content Generation", card 05's FR pair) already fill
 // the row side by side.
-const ENGINE_CARD_TAGS = [[0, 1, 2], [0, 1], [0, 1, 2], [1, 2, 3], [1, 2]];
+const ENGINE_CARD_TAGS = [[0, 1, 2], [0, 1], [0, 1], [0, 1], [0, 1, 2], [1, 2, 3], [1, 2]];
 
 function EngineCardFace({ card, index, learnMore, pressed, highlight, interactive }) {
   const { lang } = useLang();
@@ -2295,7 +2306,7 @@ const ENGINE_FLIP_EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
 // the flip, so it finishes exactly on the switch. Card 02 keeps its full
 // ATD_CYCLE so its fix still lands on "Live" (13.6s in), and card 04 its
 // full 14.5s brief → write → publish loop.
-const ENGINE_CARD_MS = [7000, ATD_CYCLE, 11000, 14500, 10000];
+const ENGINE_CARD_MS = [7000, 7000, 7000, ATD_CYCLE, 11000, 14500, 10000];
 
 // Center-to-center translate + scale that maps box `to` onto box `from`
 // (transform-origin is the element's center), with a fixed perspective so
@@ -2414,10 +2425,10 @@ function EngineShowcase({ cards, learnMore }) {
     />
   );
 
-  // Bento, running around the center panel: 01 top-left, 02 bottom-left,
-  // 03 under the panel, 04 bottom-right, 05 top-right. The right column is
-  // 04 then 05 in the DOM (CSS lifts 05 to the top) so keyboard/reader
-  // order still runs 01 → 05; CSS places each column on the grid.
+  // Bento, running around the center panel: 01-03 down the left (the
+  // three measures), 04-05 under the panel, 06-07 up the right. The right
+  // column is 06 then 07 in the DOM (CSS reverses it) so keyboard/reader
+  // order still runs 01 → 07; CSS places each column on the grid.
   return (
     <div
       className="container engine-showcase"
@@ -2427,7 +2438,7 @@ function EngineShowcase({ cards, learnMore }) {
       onFocus={() => setPaused(true)}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false); }}
     >
-      <div className="engine-showcase__col engine-showcase__col--left">{[0, 1].map(renderCard)}</div>
+      <div className="engine-showcase__col engine-showcase__col--left">{[0, 1, 2].map(renderCard)}</div>
       <div className="engine-showcase__col engine-showcase__col--center">
         <div className="engine-showcase__panel" id="engine-showcase-panel">
           <div className="engine-flip" ref={flipRef}>
@@ -2447,9 +2458,9 @@ function EngineShowcase({ cards, learnMore }) {
             </div>
           </div>
         </div>
-        {renderCard(2)}
+        {[3, 4].map(renderCard)}
       </div>
-      <div className="engine-showcase__col engine-showcase__col--right">{[3, 4].map(renderCard)}</div>
+      <div className="engine-showcase__col engine-showcase__col--right">{[5, 6].map(renderCard)}</div>
       {returning && (
         <div
           className="engine-flip engine-flip--return is-flipping"

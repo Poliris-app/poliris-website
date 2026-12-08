@@ -129,9 +129,9 @@ export default {
     },
     engine: {
       eyebrow: 'The platform',
-      h2Pre: 'Your complete AI optimization engine',
+      h2Pre: 'All your visibility,',
       h2Hl: 'in one platform',
-      lead: 'Everything you need to understand and improve how AI engines see your brand.',
+      lead: 'Your visibility in AI answers and on Google, your competitors\u2019 ads and what to do next, in one place.',
       learnMore: 'Learn More',
       cards: [
         {
@@ -140,6 +140,20 @@ export default {
           tags: ['Global Score', 'Visibility Analysis', 'Sentiment Analysis', 'Competitive Position', 'Prompt Explorer', 'Recommendations'],
           url: 'poliris.io/dashboard/brands/sony',
           href: '/visibility',
+        },
+        {
+          title: 'Keywords',
+          desc: 'See which Google searches you and your competitors show up on, and which ones to win first.',
+          tags: ['Google rankings', 'Against competitors', 'Quick wins', 'By city'],
+          url: 'poliris.io/dashboard/keywords/sony',
+          href: '/keywords',
+        },
+        {
+          title: 'Ads',
+          desc: 'See every ad your competitors run on Google, Facebook and Instagram, what they spend and which ones work.',
+          tags: ['Google and Meta ads', 'Estimated budget', 'Pace over 12 months'],
+          url: 'poliris.io/dashboard/ads/stride',
+          href: '/ads',
         },
         {
           title: 'Site Health Check',

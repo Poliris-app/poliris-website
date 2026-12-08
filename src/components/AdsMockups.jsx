@@ -404,3 +404,16 @@ export function AnalyseBar() {
     </div>
   );
 }
+
+/* ── Home page's platform card: two ads of the wall ─────────────── */
+export function AdsPreview() {
+  const m = useMock();
+  const pick = ['Kinetic', 'Veloz'].map((n) => m.cards.find((c) => c.name === n));
+  return (
+    <div className="kwm adm-preview" data-nosnippet="" aria-hidden="true">
+      <div className="adm-grid adm-grid--two">
+        {pick.map((card) => <AdCard key={card.domain} card={card} />)}
+      </div>
+    </div>
+  );
+}
