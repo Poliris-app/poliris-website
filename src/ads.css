@@ -114,10 +114,10 @@
 .adm-serp-links { display: flex; flex-direction: column; margin-top: 2px; }
 .adm-serp-links span { display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 5px 0; border-top: 1px solid #f0f2f5; }
 .adm-meta-ad { display: flex; flex-direction: column; gap: 8px; }
-.adm-art { position: relative; height: 118px; border-radius: 9px; overflow: hidden; display: grid; place-items: center; }
-.adm-shoe { width: 70%; max-width: 170px; }
-.adm-art-tag { position: absolute; left: 10px; top: 9px; font-weight: 800; font-size: 15px; color: #fff; letter-spacing: -.01em; text-shadow: 0 1px 6px rgba(0, 0, 0, .25); }
-.adm-play { position: absolute; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .9); color: #16191e; }
+.adm-art { position: relative; height: 140px; border-radius: 9px; overflow: hidden; display: grid; place-items: center; background: #e5e7eb; }
+.adm-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.adm-art-tag { position: absolute; z-index: 1; left: 10px; top: 9px; font-weight: 800; font-size: 15px; color: #fff; letter-spacing: -.01em; text-shadow: 0 1px 10px rgba(0, 0, 0, .55); }
+.adm-play { position: absolute; z-index: 1; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .9); color: #16191e; }
 .adm-play svg { margin-left: 2px; }
 .adm-card-stat { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; }
 .adm-card-stat svg { color: var(--kwm-muted); }
