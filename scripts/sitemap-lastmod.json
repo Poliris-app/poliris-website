@@ -135,6 +135,10 @@
     "hash": "2bdfd153514d9ef584d660549f634037bd30d16c4f2e92c0ab485a19a9ffab65",
     "lastmod": "2026-11-23"
   },
+  "https://poliris.io/en/keywords": {
+    "hash": "5add8bfb3d7e2c7cb5d41921f2e50dea501ab18ec7cb98811133b4cd42875852",
+    "lastmod": "2026-12-08"
+  },
   "https://poliris.io/en/mentions-legales": {
     "hash": "9730075e0823f7e06595845651e59bb951ebd4199b62741e7e0cec8037ba6600",
     "lastmod": "2026-07-16"
@@ -160,12 +164,12 @@
     "lastmod": "2026-11-26"
   },
   "https://poliris.io/en/visibility": {
-    "hash": "387b343cc4a3817ee8a7fce6534321497e41485e66b60d0d4eb43cda5e536e54",
-    "lastmod": "2026-11-26"
+    "hash": "a180af87be24750c6c19c34c825086e0b9092156f56dc0ca0672a20f5b6e3b36",
+    "lastmod": "2026-12-08"
   },
   "https://poliris.io/fr/": {
-    "hash": "06073a7685001709b4e3cddaf18f2573f0a59de63b428eb10a2520aa85330ca2",
-    "lastmod": "2026-12-03"
+    "hash": "c14009b465eebd5f1cbd3a1ae5aed95c3b8f49f177bd476eb439b9c26ce5f7cd",
+    "lastmod": "2026-12-08"
   },
   "https://poliris.io/fr/blog": {
     "hash": "ce600f28b7d9c24731ed3ef437ae6cf65e29bd1eab1992d01de792fcfadfb811",
@@ -299,6 +303,10 @@
     "hash": "8d160f72b21df5f0a26e440866908fb1c2edcf9957e18541c47af42daecf2d43",
     "lastmod": "2026-11-23"
   },
+  "https://poliris.io/fr/keywords": {
+    "hash": "208e49d7ca006b837668f0d641e5f564dd110031a5118a27da42fadd43f85eaa",
+    "lastmod": "2026-12-08"
+  },
   "https://poliris.io/fr/mentions-legales": {
     "hash": "c9e9ecdd7e667016d83e53b5b793d32b5cdc028b81cfa36594393cf34677ef44",
     "lastmod": "2026-07-16"
@@ -324,7 +332,7 @@
     "lastmod": "2026-11-26"
   },
   "https://poliris.io/fr/visibility": {
-    "hash": "1b5d4db84083c3d66f9c50478ea5db60dc9150625daa066f9235650b9e6bfc4b",
-    "lastmod": "2026-11-26"
+    "hash": "922654c0e26c64a686eda435d412f83e22999c1de2fb87f7202d5b3b956b12c3",
+    "lastmod": "2026-12-08"
   }
 }

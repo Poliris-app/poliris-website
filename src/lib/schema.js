@@ -42,7 +42,7 @@ export const ORG_FACTS = {
 };
 
 // Pages that present the product itself.
-const SOFTWARE_PAGES = new Set(['home', 'pricing', 'visibility', 'sentiment', 'technical-audit', 'content-writing']);
+const SOFTWARE_PAGES = new Set(['home', 'pricing', 'visibility', 'sentiment', 'technical-audit', 'content-writing', 'keywords']);
 
 const CRUMB_LABELS = {
   en: { home: 'Home', blog: 'Blog', docs: 'Documentation' },

@@ -12,6 +12,7 @@ export const PAGE_SLUGS = {
   sentiment: 'sentiment',
   'technical-audit': 'technical-audit',
   'content-writing': 'content-writing',
+  keywords: 'keywords',
   blog: 'blog',
   faqs: 'faqs',
   glossary: 'glossary',
@@ -84,6 +85,11 @@ const META = {
       description:
         'Generate, score, and publish brand-aware content built for GEO and SEO. Close AI visibility gaps and earn citations in ChatGPT, Perplexity, & Claude.',
     },
+    keywords: {
+      title: 'Keyword Research & Rank Tracking for Google and AI | Poliris',
+      description:
+        'See the searches your customers make, where you and your competitors rank in each country, and what to do next to win them on Google and in AI.',
+    },
     blog: {
       title: 'AI Visibility & GEO Insights, AI SEO Blog | Poliris',
       description:
@@ -154,6 +160,11 @@ const META = {
       title: 'Rédaction IA pour le GEO et le SEO | Poliris',
       description:
         "Générez des pages optimisées pour l'IA et des données structurées pour faire recommander votre marque par les moteurs IA.",
+    },
+    keywords: {
+      title: 'Mots-clés et suivi de positions Google et IA | Poliris',
+      description:
+        'Les recherches de vos clients, votre position et celle des concurrents dans chaque pays, et quoi faire pour les gagner sur Google et dans les IA.',
     },
     blog: {
       title: 'Blog GEO et SEO IA : stratégies de visibilité | Poliris',
