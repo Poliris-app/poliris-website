@@ -2479,9 +2479,15 @@ function EngineShowcase({ cards, learnMore }) {
 }
 
 
+// Display order of the locale's engine cards: Keywords and Ads are the last
+// two in the files (Tolgee overrides the copy by index, so the five older
+// cards keep theirs), shown 02 and 03 here, next to AI Reputation.
+const ENGINE_ORDER = [0, 5, 6, 1, 2, 3, 4];
+
 function PlatformEngine() {
   const { t } = useLang();
   const pe = t('home.engine');
+  const cards = ENGINE_ORDER.map((i) => pe.cards[i]).filter(Boolean);
   const isDesktop = useEngineDesktop();
   const rowRefs = useRef([]);
   // Indices whose title highlight has ever played — once added, a card's
@@ -2535,19 +2541,19 @@ function PlatformEngine() {
       <div className="container">
         <div className="sec-head reveal">
           <Eyebrow>{pe.eyebrow}</Eyebrow>
-          <h2 className="sec-h2">{pe.h2Pre}<br /><HL>{pe.h2Hl}</HL></h2>
-          <p className="sec-lead">{pe.lead}</p>
+          <h2 className="sec-h2">{pe.h2PreAll ?? pe.h2Pre}<br /><HL>{pe.h2Hl}</HL></h2>
+          <p className="sec-lead">{pe.leadAll ?? pe.lead}</p>
         </div>
       </div>
       {isDesktop !== false && (
-        <EngineShowcase cards={pe.cards} learnMore={pe.learnMore} />
+        <EngineShowcase cards={cards} learnMore={pe.learnMore} />
       )}
       {isDesktop !== true && (
         <div className="engine-rows">
           {/* Keyed by index, not card.title — the title changes on EN↔FR
               switch, which would remount the row with fresh DOM the observer
               above never watches, leaving unvisited rows stuck invisible. */}
-          {pe.cards.map((card, i) => (
+          {cards.map((card, i) => (
             <EngineRow
               key={i}
               index={i}

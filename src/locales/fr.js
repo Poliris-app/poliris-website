@@ -130,9 +130,13 @@ export default {
     },
     engine: {
       eyebrow: 'La plateforme',
-      h2Pre: 'Toute votre visibilité,',
+      h2Pre: 'Toute votre optimisation IA,',
+      // The platform section with Keywords and Ads (7 cards). New keys so
+      // Tolgee's copy of h2Pre/lead (5-card wording) doesn't override them.
+      h2PreAll: 'Toute votre visibilité,',
       h2Hl: 'sur une seule plateforme',
-      lead: 'Votre visibilité dans les IA et sur Google, les pubs de vos concurrents et les actions à mener, au même endroit.',
+      lead: 'Comprenez comment les moteurs IA perçoivent votre marque et améliorez cette perception.',
+      leadAll: 'Votre visibilité dans les IA et sur Google, les pubs de vos concurrents et les actions à mener, au même endroit.',
       learnMore: 'En savoir plus',
       cards: [
         {
@@ -141,20 +145,6 @@ export default {
           tags: ['Score global', 'Analyse de visibilité', 'Analyse de sentiment', 'Position concurrentielle', 'Explorateur de prompts', 'Recommandations'],
           url: 'poliris.io/dashboard/brands/sony',
           href: '/visibility',
-        },
-        {
-          title: 'Mots-clés',
-          desc: 'Voyez sur quelles recherches Google vous et vos concurrents apparaissez, et lesquelles gagner en premier.',
-          tags: ['Positions Google', 'Face aux concurrents', 'Gains rapides', 'Par ville'],
-          url: 'poliris.io/dashboard/keywords/sony',
-          href: '/keywords',
-        },
-        {
-          title: 'Publicité',
-          desc: 'Voyez toutes les pubs de vos concurrents sur Google, Facebook et Instagram, ce qu\u2019ils dépensent et celles qui marchent.',
-          tags: ['Pubs Google et Meta', 'Budget estimé', 'Rythme sur 12 mois'],
-          url: 'poliris.io/dashboard/ads/stride',
-          href: '/ads',
         },
         {
           title: 'Confiance IA',
@@ -183,6 +173,20 @@ export default {
           tags: ['Citations & mentions', 'Qualité des backlinks', 'Avis tiers', 'Signaux de confiance', 'Données structurées'],
           url: 'poliris.io/dashboard/citations/sony',
           href: '/demo',
+        },
+        {
+          title: 'Mots-clés',
+          desc: 'Voyez sur quelles recherches Google vous et vos concurrents apparaissez, et lesquelles gagner en premier.',
+          tags: ['Positions Google', 'Face aux concurrents', 'Gains rapides', 'Par ville'],
+          url: 'poliris.io/dashboard/keywords/sony',
+          href: '/keywords',
+        },
+        {
+          title: 'Publicité',
+          desc: 'Voyez toutes les pubs de vos concurrents sur Google, Facebook et Instagram, ce qu\u2019ils dépensent et celles qui marchent.',
+          tags: ['Pubs Google et Meta', 'Budget estimé', 'Rythme sur 12 mois'],
+          url: 'poliris.io/dashboard/ads/stride',
+          href: '/ads',
         },
       ],
       demo: {

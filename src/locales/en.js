@@ -129,9 +129,13 @@ export default {
     },
     engine: {
       eyebrow: 'The platform',
-      h2Pre: 'All your visibility,',
+      h2Pre: 'Your complete AI optimization engine',
+      // The platform section with Keywords and Ads (7 cards). New keys so
+      // Tolgee's copy of h2Pre/lead (5-card wording) doesn't override them.
+      h2PreAll: 'All your visibility,',
       h2Hl: 'in one platform',
-      lead: 'Your visibility in AI answers and on Google, your competitors\u2019 ads and what to do next, in one place.',
+      lead: 'Everything you need to understand and improve how AI engines see your brand.',
+      leadAll: 'Your visibility in AI answers and on Google, your competitors\u2019 ads and what to do next, in one place.',
       learnMore: 'Learn More',
       cards: [
         {
@@ -140,20 +144,6 @@ export default {
           tags: ['Global Score', 'Visibility Analysis', 'Sentiment Analysis', 'Competitive Position', 'Prompt Explorer', 'Recommendations'],
           url: 'poliris.io/dashboard/brands/sony',
           href: '/visibility',
-        },
-        {
-          title: 'Keywords',
-          desc: 'See which Google searches you and your competitors show up on, and which ones to win first.',
-          tags: ['Google rankings', 'Against competitors', 'Quick wins', 'By city'],
-          url: 'poliris.io/dashboard/keywords/sony',
-          href: '/keywords',
-        },
-        {
-          title: 'Ads',
-          desc: 'See every ad your competitors run on Google, Facebook and Instagram, what they spend and which ones work.',
-          tags: ['Google and Meta ads', 'Estimated budget', 'Pace over 12 months'],
-          url: 'poliris.io/dashboard/ads/stride',
-          href: '/ads',
         },
         {
           title: 'Site Health Check',
@@ -182,6 +172,20 @@ export default {
           tags: ['Citations & Mentions', 'Backlink Quality', 'Third-Party Reviews', 'Trust Signals', 'Structured Data'],
           url: 'poliris.io/dashboard/citations/sony',
           href: '/demo',
+        },
+        {
+          title: 'Keywords',
+          desc: 'See which Google searches you and your competitors show up on, and which ones to win first.',
+          tags: ['Google rankings', 'Against competitors', 'Quick wins', 'By city'],
+          url: 'poliris.io/dashboard/keywords/sony',
+          href: '/keywords',
+        },
+        {
+          title: 'Ads',
+          desc: 'See every ad your competitors run on Google, Facebook and Instagram, what they spend and which ones work.',
+          tags: ['Google and Meta ads', 'Estimated budget', 'Pace over 12 months'],
+          url: 'poliris.io/dashboard/ads/stride',
+          href: '/ads',
         },
       ],
       // Deep content for the 5 animated card mockups above (card metadata
