@@ -1100,16 +1100,6 @@ export default {
       h2Hl: 'n’importe quel site ou marque',
       lead: 'Tapez un site ou une marque : Poliris trouve les annonceurs qui se cachent derrière sur Google et lit leurs pubs, dans le pays que vous choisissez ou dans tous les pays à la fois.',
     },
-    stakes: {
-      h2Pre: 'Toutes les pubs de votre marché,',
-      h2Hl: 'au même endroit',
-      facts: [
-        { n: '3', d: 'endroits lus : la recherche Google, Facebook et Instagram' },
-        { n: 'Tous', d: 'les pays, un par un ou le monde entier' },
-        { n: '12 mois', d: 'd’annonces en ligne et nouvelles, concurrent par concurrent' },
-        { n: '1 clic', d: 'pour lire les pubs de n’importe quel site' },
-      ],
-    },
     audience: {
       eyebrow: 'Pour qui',
       h2Pre: 'Pens\u00e9 pour les \u00e9quipes marketing',

@@ -238,25 +238,6 @@ export default function AdsPage() {
           </div>
         </section>
 
-        {/* ======================== STAKES ======================== */}
-        <section style={{ background: 'var(--surface-2)' }}>
-          <div className="wrap">
-            <div className="sec-head mid reveal" style={{ marginBottom: 42 }}>
-              <h2>{a('stakes.h2Pre')} <HL>{a('stakes.h2Hl')}</HL></h2>
-            </div>
-            <div className="vstakes reveal">
-              <div className="vstakes-grid">
-                {a('stakes.facts').map((s) => (
-                  <div key={s.n}>
-                    <div className="n">{s.n}</div>
-                    <div className="d">{s.d}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* ======================== WHO IT'S FOR ======================== */}
         <section>
           <div className="wrap">

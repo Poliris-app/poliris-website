@@ -1106,16 +1106,6 @@ export default {
       h2Hl: 'any site or brand',
       lead: 'Type a site or a brand: Poliris finds the advertisers behind it on Google and reads their ads, in the country you pick or in all countries at once.',
     },
-    stakes: {
-      h2Pre: 'Your whole market\u2019s ads,',
-      h2Hl: 'in one place',
-      facts: [
-        { n: '3', d: 'places read: Google search, Facebook and Instagram' },
-        { n: 'All', d: 'countries, one by one or worldwide' },
-        { n: '12 months', d: 'of live and new ads, competitor by competitor' },
-        { n: '1 click', d: 'to read any site’s ads' },
-      ],
-    },
     audience: {
       eyebrow: 'Who it\u2019s for',
       h2Pre: 'Built for marketing teams',
