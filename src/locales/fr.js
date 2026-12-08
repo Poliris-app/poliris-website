@@ -1039,7 +1039,7 @@ export default {
       eyebrow: 'Poliris Publicité',
       titlePre: 'Voyez toutes les pubs',
       titleHl: 'de vos concurrents',
-      lead: 'Poliris lit les annonces de vos concurrents sur Google, Facebook et Instagram : ce qu’elles disent, depuis quand chacune tourne et, en Europe, combien de personnes elle touche et ce qu’elle leur coûte.',
+      lead: 'Toutes les pubs de vos concurrents sur Google, Facebook et Instagram, ce qu’ils dépensent et celles qui marchent. Pour mettre votre budget là où il rapporte.',
       primaryCta: 'Commencer l’essai gratuit',
       secondaryCta: 'Réserver une démo',
       note: 'Sans carte bancaire',
@@ -1056,7 +1056,7 @@ export default {
       { h3: 'Toutes les pubs, un seul mur', p: 'Les annonces en ligne de vos concurrents sur Google et Meta, telles que les gens les voient.' },
       { h3: 'Chaque pub en détail', p: 'Depuis quand elle tourne, où elle s’affiche et qui elle touche.' },
       { h3: 'Face à vos concurrents', p: 'Qui lance le plus d’annonces, mois par mois, sur un an.' },
-      { h3: 'Le budget derrière', p: 'Ce que dépense chaque concurrent, d’après les vues publiées par Google et Meta.' },
+      { h3: 'Le budget derrière', p: 'Ce que chaque concurrent dépense sur Google et Meta, mois après mois.' },
       { h3: 'N’importe quel site, n’importe quel pays', p: 'Tapez un site ou une marque : ses pubs là où vous vendez, ou dans le monde entier.' },
     ],
     wall: {
@@ -1072,7 +1072,7 @@ export default {
       lead: 'Une pub qui tourne depuis des mois est une pub qui vend. Ouvrez n’importe quelle annonce pour voir depuis quand elle tourne, où elle s’affiche et qui elle touche.',
       points: [
         { tt: 'En ligne depuis', dd: 'Le premier et le dernier jour de diffusion, et si elle tourne encore.' },
-        { tt: 'Qui elle touche', dd: 'En Europe, les personnes touchées par âge et par sexe, telles que Meta les publie.' },
+        { tt: 'Qui elle touche', dd: 'Combien de personnes l’ont vue, par âge et par sexe.' },
         { tt: 'Qui l’a payée', dd: 'Quand une autre marque paie une pub sur la page d’un concurrent, vous la voyez à part.' },
       ],
     },
@@ -1086,7 +1086,7 @@ export default {
       eyebrow: '04 · Budget',
       h2Pre: 'Ce qu’ils dépensent',
       h2Hl: 'pour toucher vos clients',
-      lead: 'En Europe, Google et Meta publient combien de fois chaque annonce a été vue. Poliris en tire un budget mensuel estimé pour chaque concurrent, à côté du vôtre.',
+      lead: 'Voyez combien chaque concurrent met sur Google et Meta chaque mois, à côté de votre propre budget, et repérez qui pousse plus fort que vous.',
     },
     any: {
       eyebrow: '05 · Tout site',
@@ -1095,8 +1095,8 @@ export default {
       lead: 'Tapez un site ou une marque : Poliris trouve les annonceurs qui se cachent derrière sur Google et lit leurs pubs, dans le pays que vous choisissez ou dans tous les pays à la fois.',
     },
     stakes: {
-      h2Pre: 'Fondé sur ce que',
-      h2Hl: 'Google et Meta publient',
+      h2Pre: 'Toutes les pubs de votre marché,',
+      h2Hl: 'au même endroit',
       facts: [
         { n: '3', d: 'endroits lus : la recherche Google, Facebook et Instagram' },
         { n: 'Tous', d: 'les pays, un par un ou le monde entier' },

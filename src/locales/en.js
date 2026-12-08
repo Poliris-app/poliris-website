@@ -1045,7 +1045,7 @@ export default {
       eyebrow: 'Poliris Ads',
       titlePre: 'See every ad',
       titleHl: 'your competitors run',
-      lead: 'Poliris reads your competitors’ ads on Google, Facebook and Instagram: what they say, how long each one has been running and, in Europe, how many people it reaches and what it costs them.',
+      lead: 'Every ad your competitors run on Google, Facebook and Instagram, what they spend and which ones work. Then put your budget where it pays.',
       primaryCta: 'Get your free trial',
       secondaryCta: 'Book a demo',
       note: 'No credit card required',
@@ -1062,7 +1062,7 @@ export default {
       { h3: 'Every ad, one wall', p: 'Your competitors’ live ads on Google and Meta, as people see them.' },
       { h3: 'Each ad in detail', p: 'Since when it runs, where it shows and who it reaches.' },
       { h3: 'Against your competitors', p: 'Who launches the most ads, month by month, over a year.' },
-      { h3: 'The budget behind it', p: 'What each competitor spends, from the views Google and Meta publish.' },
+      { h3: 'The budget behind it', p: 'What each competitor spends on Google and Meta, month after month.' },
       { h3: 'Any site, any country', p: 'Type a site or a brand: its ads where you sell, or worldwide.' },
     ],
     wall: {
@@ -1078,7 +1078,7 @@ export default {
       lead: 'An ad that has been running for months is an ad that sells. Open any ad to see how long it has run, where it shows and who it reaches.',
       points: [
         { tt: 'Running since', dd: 'The first and last day each ad was shown, and whether it still runs.' },
-        { tt: 'Who it reaches', dd: 'In Europe, the people reached by age and gender, as Meta publishes them.' },
+        { tt: 'Who it reaches', dd: 'How many people saw it, by age and gender.' },
         { tt: 'Who paid for it', dd: 'When another brand pays for an ad on a competitor’s page, you see it apart.' },
       ],
     },
@@ -1092,7 +1092,7 @@ export default {
       eyebrow: '04 · Budget',
       h2Pre: 'What they spend',
       h2Hl: 'to reach your customers',
-      lead: 'In Europe, Google and Meta publish how many times each ad was seen. Poliris turns those views into an estimated monthly budget for each competitor, next to yours.',
+      lead: 'See how much each competitor puts into Google and Meta every month, next to your own budget, and spot who is pushing harder than you.',
     },
     any: {
       eyebrow: '05 · Any site',
@@ -1101,8 +1101,8 @@ export default {
       lead: 'Type a site or a brand: Poliris finds the advertisers behind it on Google and reads their ads, in the country you pick or in all countries at once.',
     },
     stakes: {
-      h2Pre: 'Built on what',
-      h2Hl: 'Google and Meta publish',
+      h2Pre: 'Your whole market\u2019s ads,',
+      h2Hl: 'in one place',
       facts: [
         { n: '3', d: 'places read: Google search, Facebook and Instagram' },
         { n: 'All', d: 'countries, one by one or worldwide' },
