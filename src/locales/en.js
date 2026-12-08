@@ -1120,7 +1120,6 @@ export default {
       h2Pre: 'Your questions,',
       h2Hl: 'answered',
       items: [
-        { q: 'Meta’s ad library is free. Why pay?', a: 'It shows one brand at a time, and no Google. Poliris puts all your competitors side by side, on Google and Meta, with how long each ad has run, who it reaches, their estimated budget and their pace over 12 months.' },
         { q: 'Can I trust the numbers?', a: 'The ads, their dates and the people reached come straight from Google and Meta. The budget is an estimate, built from the views published in Europe: a reliable order of magnitude to compare your competitors with each other.' },
         { q: 'Does my competitor advertise where I sell?', a: 'Type its site or brand: Poliris reads its ads in the country you pick, or in all countries at once. Big group or local brand, it works the same.' },
         { q: 'I don’t advertise yet. Is it useful for me?', a: 'Yes: it’s the best time to see what works for your competitors, before you spend your first dollar.' },

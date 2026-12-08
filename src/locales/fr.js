@@ -1114,7 +1114,6 @@ export default {
       h2Pre: 'Vos questions,',
       h2Hl: 'nos réponses',
       items: [
-        { q: 'La bibliothèque publicitaire de Meta est gratuite. Pourquoi payer ?', a: 'Elle montre les pubs d’une seule marque à la fois, et sans Google. Poliris met tous vos concurrents côte à côte, sur Google et Meta, avec depuis quand chaque pub tourne, qui elle touche, leur budget estimé et leur rythme sur 12 mois.' },
         { q: 'Les chiffres sont-ils fiables ?', a: 'Les pubs, leurs dates et les personnes touchées viennent directement de Google et de Meta. Le budget est une estimation, calculée à partir des vues publiées en Europe : un ordre de grandeur fiable pour comparer vos concurrents entre eux.' },
         { q: 'Mon concurrent fait-il de la pub là où je vends ?', a: 'Tapez son site ou sa marque : Poliris lit ses pubs dans le pays de votre choix, ou dans tous les pays à la fois. Grand groupe ou marque locale, ça marche pareil.' },
         { q: 'Je ne fais pas encore de pub. C’est utile pour moi ?', a: 'Oui : c’est le meilleur moment pour voir ce qui marche chez vos concurrents, avant de dépenser votre premier euro.' },
