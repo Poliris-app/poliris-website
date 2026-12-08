@@ -421,8 +421,8 @@ export default {
         { name: 'Nora', role: 'Analyste Visibilité',           desc: 'Suit votre présence dans les réponses des IA, mesure vos performances et identifie les opportunités d\'amélioration.' },
         { name: 'Tom',  role: 'Audit SEO Technique',           desc: 'Analyse votre site, détecte les problèmes qui freinent votre visibilité et recommande les corrections prioritaires.' },
         { name: 'Kate', role: 'Contenu Stratégique',            desc: 'Transforme les opportunités identifiées en contenus optimisés pour renforcer votre visibilité dans les IA.' },
-        { name: 'Ivy',  role: 'Sentiment & Réputation',         desc: 'Analyse la perception de votre marque par les IA et détecte les informations erronées ou défavorables.' },
-        { name: 'Emma', role: 'Intelligence Concurrentielle', desc: 'Identifie vos concurrents, compare leur visibilité à la vôtre et révèle les opportunités de vous démarquer.' },
+        { name: 'Ivy',  role: 'Mots-clés',         desc: 'Trouve les recherches que font vos clients, suit vos positions et montre celles que vos concurrents vous prennent.' },
+        { name: 'Emma', role: 'Liens & Autorité', desc: 'Fait citer et lier votre marque sur des sites de confiance, ceux sur lesquels les IA s’appuient pour décider qui recommander.' },
       ],
     },
     // Cartes KPI avant la section Plateforme. Les chiffres sont dans
