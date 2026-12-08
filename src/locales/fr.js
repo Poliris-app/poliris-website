@@ -845,6 +845,37 @@ export default {
     },
   },
 
+  /* Keywords page, Florian's design (new keys so older Tolgee values don't override them). */
+  kwd: {
+    hero: {
+      eyebrow: 'Poliris Keywords',
+      titlePre: "L'analyse de mots-clés",
+      titleHl: 'pensée pour votre marché',
+      lead: "Identifiez les recherches Google liées à vos produits, suivez vos positions face à vos concurrents et sachez quelles pages corriger en priorité.",
+      primaryCta: 'Obtenez votre essai gratuit',
+      secondaryCta: 'Réserver une démo',
+    },
+    faq: {
+      eyebrow: 'FAQ',
+      h2Pre: 'Vos questions,',
+      h2Hl: 'nos réponses',
+      items: [
+        { q: "J'utilise déjà un outil de mots-clés. Pourquoi changer ?", a: "Parce que vos clients ne cherchent plus seulement sur Google. Poliris part aussi des questions qu'ils posent aux IA, vous compare aux marques que les IA recommandent à côté de vous, et vous corrigez la page depuis la même plateforme. Un seul outil pour Google et pour les IA." },
+        { q: "Je n'ai pas le temps de construire une liste de mots-clés.", a: "Vous n'avez rien à construire. Votre liste est prête dès le départ avec les recherches sur lesquelles votre site se classe déjà, puis Poliris vous propose de nouvelles idées que vous ajoutez en un clic." },
+        { q: "Je ne suis pas expert en SEO. Je saurai quoi faire des chiffres ?", a: "Oui. Chaque mot-clé reçoit un signal clair (Quick win, Gap, Defend) et les actions sont classées selon les visites qu'elles peuvent rapporter. Un clic ouvre le bon module pour rédiger l'article ou corriger la page." },
+        { q: "Mes positions bougent sans arrêt. Les chiffres seront-ils à jour ?", a: "Toute votre liste est mise à jour chaque mois, et vos mots-clés prioritaires sont vérifiés en direct chaque semaine. Un doute sur une recherche ? Vous la vérifiez sur-le-champ." },
+        { q: "Je vends dans plusieurs pays.", a: "Ajoutez chaque pays où vous vendez : vos positions et les volumes de recherche sont suivis pays par pays, dans la même liste." },
+        { q: "Combien ça va me coûter ?", a: "Keywords utilise les crédits Poliris, comme le reste de la plateforme. Les suggestions et l'ajout à votre liste sont gratuits, et le coût de chaque action s'affiche avant que vous la validiez. Vous pouvez commencer par l'essai gratuit." },
+        { q: "Et si je veux arrêter de suivre un mot-clé ?", a: "Vous l'arrêtez en un clic, quand vous voulez. Son historique reste sur la courbe." },
+      ],
+    },
+    cta: {
+      heading: 'Analysez gratuitement vos positions Google',
+      lead: 'Comparez vos positions à celles de vos concurrents, mot-clé par mot-clé et page par page.',
+      primaryCta: 'Obtenez votre essai gratuit',
+      secondaryCta: 'Parler à un expert',
+    },
+  },
   keywords: {
     hero: {
       eyebrow: 'Poliris Mots-clés',
