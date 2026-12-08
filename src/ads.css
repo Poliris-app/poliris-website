@@ -197,4 +197,4 @@
 
 /* The home FAQ, as is: product pages centre revealed blocks, the home
    page's answers read left-aligned. */
-.ads-page .home-faq__list { text-align: left; }
+.ads-page .home-faq__list.reveal, .ads-page .home-faq__list.reveal.in { text-align: left; }
