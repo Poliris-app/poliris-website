@@ -78,7 +78,7 @@ function FaqAccordion({ items }) {
         return (
           <div key={item.q} className={`faq-item${isOpen ? ' open' : ''}`}>
             <button type="button" className="faq-q" onClick={() => setOpen(isOpen ? null : i)} aria-expanded={isOpen}>
-              <span className="faq-num">0{i + 1}</span>
+              <span className="faq-num">{String(i + 1).padStart(2, '0')}</span>
               <span className="faq-qtxt">{item.q}</span>
               <span className="faq-chevron"><Svg size={16}><path d="m6 9 6 6 6-6" /></Svg></span>
             </button>
