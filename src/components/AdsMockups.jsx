@@ -204,13 +204,26 @@ export function AdsDashboard() {
 /* ── One ad as a card on the wall ─────────────────────────────────── */
 // The made-up brands' visuals: free photos from Unsplash (Unsplash license,
 // commercial use), chosen with no real brand in sight.
-const ART_PHOTOS = { Veloz: 'ads/veloz.jpg', Northpeak: 'ads/northpeak.jpg', Tempo: 'ads/tempo.jpg' };
+const ART_PHOTOS = {
+  Veloz: { src: 'ads/veloz.webp', w: 640, h: 960 },
+  Northpeak: { src: 'ads/northpeak.webp', w: 640, h: 384 },
+  Tempo: { src: 'ads/tempo.webp', w: 640, h: 420 },
+};
 
 function Art({ card }) {
   const photo = ART_PHOTOS[card.name];
   return (
     <div className="adm-art">
-      {photo && <img src={`${import.meta.env.BASE_URL}${photo}`} alt="" loading="lazy" decoding="async" />}
+      {photo && (
+        <img
+          src={`${import.meta.env.BASE_URL}${photo.src}`}
+          alt={`${card.name} · ${card.art ?? ''}`.replace(/ · $/, '')}
+          width={photo.w}
+          height={photo.h}
+          loading="lazy"
+          decoding="async"
+        />
+      )}
       {card.art && <span className="adm-art-tag">{card.art}</span>}
       {card.format === 'video' && <span className="adm-play"><Ic n="play" s={16} fill="currentColor" /></span>}
     </div>
