@@ -10,6 +10,37 @@ export default {
     volume: 'Volume',
     seek: 'Seek',
   },
+  /* Keywords page, Florian's design (new keys so older Tolgee values don't override them). */
+  kwd: {
+    hero: {
+      eyebrow: 'Poliris Keywords',
+      titlePre: 'Keyword research',
+      titleHl: 'built for your market',
+      lead: 'Find the Google searches tied to your products, track your rankings against your competitors and know which pages to fix first.',
+      primaryCta: 'Start your free trial',
+      secondaryCta: 'Book a demo',
+    },
+    faq: {
+      eyebrow: 'FAQ',
+      h2Pre: 'Your questions,',
+      h2Hl: 'answered',
+      items: [
+        { q: 'I already use a keyword tool. Why switch?', a: "Because your customers don't only search on Google anymore. Poliris also starts from the questions they ask AI, compares you with the brands AI recommends next to you, and lets you fix the page from the same platform. One tool for Google and for AI." },
+        { q: "I don't have time to build a keyword list.", a: "There's nothing to build. Your list is ready from day one with the searches your site already ranks on, then Poliris suggests new ideas you add in one click." },
+        { q: "I'm not an SEO expert. Will I know what to do with the numbers?", a: 'Yes. Every keyword gets a clear signal (Quick win, Gap, Defend) and actions are ranked by the visits they can bring. One click opens the right module to write the article or fix the page.' },
+        { q: 'My rankings change all the time. Will the numbers be up to date?', a: 'Your whole list is updated every month, and your priority keywords are checked live every week. Unsure about a search? Check it on the spot.' },
+        { q: 'I sell in several countries.', a: 'Add every country you sell in: your rankings and search volumes are tracked country by country, in the same list.' },
+        { q: 'How much will it cost me?', a: 'Keywords runs on Poliris credits, like the rest of the platform. Suggestions and adding keywords to your list are free, and the cost of every action is shown before you confirm it. You can start with the free trial.' },
+        { q: 'What if I want to stop tracking a keyword?', a: 'Stop it in one click, whenever you like. Its history stays on the curve.' },
+      ],
+    },
+    cta: {
+      heading: 'Analyze your Google rankings for free',
+      lead: 'Compare your rankings with your competitors, keyword by keyword and page by page.',
+      primaryCta: 'Start your free trial',
+      secondaryCta: 'Talk to an expert',
+    },
+  },
   nav: {
     products: 'Products',
     resources: 'Resources',
@@ -25,6 +56,7 @@ export default {
       { label: 'AI Sentiment',    description: 'See how AI engines describe your brand' },
       { label: 'Technical Audit', description: 'Identify and fix what blocks AI from reading your site' },
       { label: 'Content Writing', description: 'Generate AI-optimised pages and structured data' },
+      { label: 'Keywords',        description: 'See where you rank on Google and what to win next' },
     ],
     resourcesMenu: [
       { label: 'Blog',          description: 'Insights on AI visibility and GEO strategy' },
