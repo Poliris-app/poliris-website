@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import '../visibility.css';
 import '../keywords.css';
 import '../ads.css';
@@ -17,6 +18,7 @@ import {
   AnalyseBar,
 } from '../components/AdsMockups';
 import { useLang } from '../contexts/LangContext';
+import { faqPageNode } from '../lib/schema';
 
 const HL = ({ children }) => <span className="hl">{children}</span>;
 
@@ -68,28 +70,6 @@ function Platforms({ label }) {
   );
 }
 
-/* The FAQ accordion, as on the Content Writing page. */
-function FaqAccordion({ items }) {
-  const [open, setOpen] = useState(null);
-  return (
-    <div className="ads-faq reveal">
-      {items.map((item, i) => {
-        const isOpen = open === i;
-        return (
-          <div key={item.q} className={`faq-item${isOpen ? ' open' : ''}`}>
-            <button type="button" className="faq-q" onClick={() => setOpen(isOpen ? null : i)} aria-expanded={isOpen}>
-              <span className="faq-num">{String(i + 1).padStart(2, '0')}</span>
-              <span className="faq-qtxt">{item.q}</span>
-              <span className="faq-chevron"><Svg size={16}><path d="m6 9 6 6 6-6" /></Svg></span>
-            </button>
-            <div className="faq-body"><p className="faq-a">{item.a}</p></div>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
 function Svg({ children, size = 20 }) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
@@ -107,8 +87,9 @@ function Head({ copy, mid = false }) {
 }
 
 export default function AdsPage() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const a = (key) => t(`ads.${key}`);
+  const faqSchema = faqPageNode(lang, 'ads', t('ads.faq')?.items);
 
   /* Reveal-on-scroll, as on the other product pages. */
   useEffect(() => {
@@ -129,7 +110,7 @@ export default function AdsPage() {
 
   return (
     <div className="vis-page kw-page ads-page">
-      <Seo page="ads" />
+      <Seo page="ads" schema={[faqSchema]} />
       <Navbar />
       <main>
 
@@ -262,13 +243,26 @@ export default function AdsPage() {
         </section>
 
         {/* ======================== FAQ ======================== */}
-        <section style={{ background: 'var(--surface-2)' }}>
-          <div className="wrap">
-            <div className="sec-head mid reveal">
+        {/* The home page's FAQ, as is (LandingPage HomeFaq): native
+            <details>, same classes, the link to every question. */}
+        <section className="home-faq" id="faq">
+          <div className="container home-faq__inner">
+            <div className="sec-head reveal">
               <div className="eyebrow">{a('faq.eyebrow')}</div>
-              <h2>{a('faq.h2Pre')} <HL>{a('faq.h2Hl')}</HL></h2>
+              <h2 className="sec-h2">{a('faq.h2Pre')} <HL>{a('faq.h2Hl')}</HL></h2>
             </div>
-            <FaqAccordion items={a('faq.items')} />
+            <div className="home-faq__list reveal">
+              {a('faq.items').map((item) => (
+                <details key={item.q} className="home-faq__item">
+                  <summary className="home-faq__q">
+                    <span>{item.q}</span>
+                    <span className="home-faq__icon" aria-hidden="true">+</span>
+                  </summary>
+                  <p className="home-faq__a">{item.a}</p>
+                </details>
+              ))}
+            </div>
+            <Link to={`/${lang}/faqs`} className="home-faq__all">{t('home.faq').allLink} →</Link>
           </div>
         </section>
 

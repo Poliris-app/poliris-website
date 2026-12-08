@@ -43,24 +43,6 @@
 .ads-page .ads-audience-card li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: var(--fg-3, #374151); }
 .ads-page .ads-audience-card li svg { flex: none; margin-top: 3px; color: var(--poliris-blue); }
 
-/* ── FAQ (the Content Writing page's accordion) ──────────── */
-.ads-page .ads-faq { max-width: 760px; margin: 0 auto; border-top: 1.5px solid var(--border); text-align: left; }
-.ads-page .faq-item { border-bottom: 1.5px solid var(--border); position: relative; }
-.ads-page .faq-item::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--poliris-blue); border-radius: 0 2px 2px 0; opacity: 0; transform: scaleY(.4); transition: opacity .25s, transform .25s; }
-.ads-page .faq-item.open::before { opacity: 1; transform: scaleY(1); }
-.ads-page .faq-q { width: 100%; background: none; border: none; cursor: pointer; padding: 24px 8px 24px 20px; display: flex; align-items: center; gap: 16px; text-align: left; }
-.ads-page .faq-q:hover { background: rgba(30, 56, 147, .03); }
-.ads-page .faq-num { font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--poliris-blue); background: rgba(30, 56, 147, .08); border-radius: 6px; padding: 4px 8px; flex: none; }
-.ads-page .faq-item.open .faq-num { background: var(--poliris-blue); color: #fff; }
-.ads-page .faq-qtxt { flex: 1; font-family: var(--font-display); font-weight: 600; font-size: 16px; color: #111; line-height: 1.4; }
-.ads-page .faq-item.open .faq-qtxt, .ads-page .faq-q:hover .faq-qtxt { color: var(--poliris-blue); }
-.ads-page .faq-chevron { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--border); color: var(--fg-4); }
-.ads-page .faq-chevron svg { transition: transform .25s; }
-.ads-page .faq-item.open .faq-chevron { border-color: var(--poliris-blue); color: var(--poliris-blue); }
-.ads-page .faq-item.open .faq-chevron svg { transform: rotate(180deg); }
-.ads-page .faq-body { max-height: 0; overflow: hidden; transition: max-height .32s cubic-bezier(.4, 0, .2, 1); }
-.ads-page .faq-item.open .faq-body { max-height: 260px; }
-.ads-page .faq-a { padding: 0 20px 22px 60px; font-size: 14.5px; color: var(--fg-4); line-height: 1.65; margin: 0; }
 @media (max-width: 760px) { .ads-page .ads-audience { grid-template-columns: 1fr; } }
 
 /* ── Header ─────────────────────────────────────────────── */
@@ -212,3 +194,7 @@
   .adm-budget-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .adm-budget-row .num, .adm-budget-row--head span:nth-child(2), .adm-budget-row--head span:nth-child(3) { display: none; }
 }
+
+/* The home FAQ, as is: product pages centre revealed blocks, the home
+   page's answers read left-aligned. */
+.ads-page .home-faq__list { text-align: left; }
