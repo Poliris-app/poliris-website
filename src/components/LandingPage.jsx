@@ -7,7 +7,7 @@ import CtaBand from './CtaBand';
 import StepLottieIcon from './StepLottieIcon';
 import ContentGenDemo from './ContentGenDemo';
 import KpiStats from './KpiStats';
-import { AgainstCompetitors } from './KeywordsMockups';
+import { KEYWORDS_HOME_CARD } from '../content/keywordsHomeCard';
 import { AdsPreview } from './AdsMockups';
 import '../keywords.css';
 import '../ads.css';
@@ -2120,10 +2120,31 @@ function EngineCitationsCard() {
    ContentGenDemo (./ContentGenDemo.jsx): brief → Kate writes it from the
    product page → published live, one 14.5s loop. */
 
-// 02 Keywords and 03 Ads show their product pages' screens (KeywordsMockups,
-// AdsMockups), framed like the others.
+// 02 Keywords and 03 Ads show their product pages' screens, framed like the
+// others. Keywords: the AI-questions window of the Keywords page, scaled to
+// the panel's width (KW_CARD_W is its width on that page).
+const KW_CARD_W = 652;
 function EngineKeywordsCard() {
-  return <div className="kwm engine-kw-preview"><AgainstCompetitors /></div>;
+  const ref = useRef(null);
+  const [scale, setScale] = useState(0.7);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    const fit = () => setScale(Math.min(1, el.clientWidth / KW_CARD_W));
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div className="engine-kwf" ref={ref}>
+      <div
+        className="engine-kwf__scale"
+        style={{ width: KW_CARD_W, transform: `scale(${scale})` }}
+        dangerouslySetInnerHTML={{ __html: KEYWORDS_HOME_CARD }}
+      />
+    </div>
+  );
 }
 const ENGINE_VISUALS = { 0: PositionChartDemo, 1: EngineKeywordsCard, 2: AdsPreview, 3: EngineTrustCard, 4: EngineRoadmapCard, 5: ContentGenDemo, 6: EngineCitationsCard };
 

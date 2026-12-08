@@ -125,7 +125,9 @@
 .adm-detail-btn { color: #0062ff; border-color: #0062ff; }
 
 /* The home page's platform cards (02 Keywords, 03 Ads). */
-.engine-kw-preview { padding: 18px; background: var(--kwm-bg); }
+.engine-kwf { height: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent); mask-image: linear-gradient(180deg, #000 82%, transparent); }
+.engine-kwf__scale { transform-origin: top left; }
+.engine-kwf .kw-app { font-family: Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; font-variant-numeric: tabular-nums; text-align: left; }
 .adm-preview { padding: 14px; background: var(--kwm-bg); }
 .adm-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .adm-preview .adm-card-foot .adm-detail-btn { display: none; }
