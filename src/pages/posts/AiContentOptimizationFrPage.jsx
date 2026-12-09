@@ -214,7 +214,7 @@ export default function AiContentOptimizationFrPage() {
             <p>Pour approfondir la manière dont les plateformes d'IA mettent en avant les marques dans les résultats de recherche, la <Link to={`/${lang}/visibility`}><em>Visibility Page</em></Link> mérite d'être consultée.</p>
             <div className="bp-note">
               <div className="bp-note-label">💡 CONSEIL D'EXPERT</div>
-              <p>Les marques qui constatent les améliorations de visibilité les plus rapides sont celles qui appliquent dès le départ les principes du Generative Engine Optimization (GEO), en structurant leurs contenus sous forme de réponses directes et facilement citables, plutôt que de simples paragraphes saturés de mots-clés. Les moteurs de recherche d'IA extraient précisément ces fragments pour leurs citations.</p>
+              <p>Les marques qui constatent les améliorations de visibilité les plus rapides sont celles qui appliquent dès le départ les principes du <Link to={`/${lang}/glossary#generative-engine-optimization-geo`}>Generative Engine Optimization (GEO)</Link>, en structurant leurs contenus sous forme de réponses directes et facilement citables, plutôt que de simples paragraphes saturés de mots-clés. Les moteurs de recherche d'IA extraient précisément ces fragments pour leurs citations.</p>
             </div>
           </section>
 

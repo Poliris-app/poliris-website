@@ -128,7 +128,7 @@ export default function AiBrandVisibilityFrPage() {
               <PostUpdated slug="ai-brand-visibility-strategies" />
             </div>
             <h1 className="bp-title">Visibilité de marque IA&nbsp;: être cité par les assistants IA</h1>
-            <p className="bp-deck">La visibilité de marque IA désigne la fréquence à laquelle les assistants IA comme ChatGPT, Gemini et Perplexity mentionnent votre marque quand on les interroge sur votre marché, et les sources qu’ils citent. Pour l’améliorer, mesurez votre présence, corrigez ce qui empêche les robots IA de lire votre site et publiez des pages qui répondent clairement aux questions des acheteurs.</p>
+            <p className="bp-deck">La visibilité de marque IA désigne la fréquence à laquelle les assistants IA comme ChatGPT, Gemini et Perplexity mentionnent votre marque quand on les interroge sur votre marché, et <Link to={`/${lang}/glossary#citation`}>les sources qu’ils citent</Link>. Pour l’améliorer, mesurez votre présence, corrigez ce qui empêche les robots IA de lire votre site et publiez des pages qui répondent clairement aux questions des acheteurs.</p>
           </header>
 
           {/* Intro */}

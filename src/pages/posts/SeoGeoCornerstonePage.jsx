@@ -185,7 +185,7 @@ export default function SeoGeoCornerstonePage() {
             <p className="bp-img-caption">Fig. 1: How technical SEO signals cascade into AI citation outcomes</p>
             <div className="bp-note">
               <div className="bp-note-label">Expert Tip</div>
-              <p>Don't optimize for GEO in isolation. AI citation rates improve fastest when your technical SEO fundamentals are already sound. Think of GEO as the top floor of a building, and technical SEO as the foundation it stands on. The Poliris platform is built around this relationship. Its GEO monitoring dashboard tracks brand visibility and AI citation rates across ChatGPT, Gemini, and Perplexity, while its technical auditing layer monitors the crawl-level signals that make those citations possible.</p>
+              <p>Don't optimize for GEO in isolation. AI citation rates improve fastest when your technical SEO fundamentals are already sound. Think of GEO as the top floor of a building, and technical SEO as the foundation it stands on. The Poliris platform is built around this relationship. Its GEO monitoring dashboard tracks brand visibility and AI citation rates across ChatGPT, Gemini, and Perplexity, while its <Link to={`/${lang}/technical-audit`}>technical auditing layer</Link> monitors the crawl-level signals that make those citations possible.</p>
             </div>
           </section>
 
@@ -199,13 +199,13 @@ export default function SeoGeoCornerstonePage() {
             <img className="bp-img" src={`${import.meta.env.BASE_URL}Blogs/Blog-1/fig-2.webp`} alt="Illustration: AI crawler parsing page structure" loading="lazy" width="1406" height="651" />
             <p className="bp-img-caption">Fig. 2: What an AI crawler sees vs. what a browser renders</p>
             <h3>How This Affects GEO Indexing and Ranking</h3>
-            <p><strong>GEO indexing</strong> works differently from standard search indexing. AI engines don't just store a URL. They extract claims, entities, and facts, then rank them by credibility and clarity. <strong>AI ranking impact</strong> depends heavily on how well your page is structured for extraction. A page buried in JavaScript or missing clean heading tags is essentially invisible to these systems. Consider two competing blog posts on the same topic: the one with explicit H2 definitions and schema markup gets cited by Perplexity. The one without gets ignored entirely. In practice, crawlability is a precondition for AI citation. That's why GEO needs SEO as its technical foundation, not as an afterthought.</p>
+            <p><strong>GEO indexing</strong> works differently from standard search indexing. AI engines don't just store a URL. They extract claims, <Link to={`/${lang}/blog/entity-based-seo`}>entities</Link>, and facts, then rank them by credibility and clarity. <strong>AI ranking impact</strong> depends heavily on how well your page is structured for extraction. A page buried in JavaScript or missing clean heading tags is essentially invisible to these systems. Consider two competing blog posts on the same topic: the one with explicit H2 definitions and schema markup gets cited by Perplexity. The one without gets ignored entirely. In practice, crawlability is a precondition for AI citation. That's why GEO needs SEO as its technical foundation, not as an afterthought.</p>
             <h3>Optimizing for AI Crawlers</h3>
             <p>Three signals matter most to AI crawlers today:</p>
             <ul className="bp-prose-list">
               <li><strong>Clean crawl directives</strong> in your <code>robots.txt</code> and meta robots tags.</li>
               <li><strong>Logical heading structure</strong> that mirrors content hierarchy.</li>
-              <li><strong>Structured data</strong> that clearly identifies your key topics and details.</li>
+              <li><strong><Link to={`/${lang}/glossary#structured-data`}>Structured data</Link></strong> that clearly identifies your key topics and details.</li>
             </ul>
             <div className="bp-note">
               <div className="bp-note-label">Poliris tracks this</div>

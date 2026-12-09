@@ -128,7 +128,7 @@ export default function AiBrandVisibilityPage() {
               <PostUpdated slug="ai-brand-visibility-strategies" />
             </div>
             <h1 className="bp-title">AI Brand Visibility: How Brands Get Mentioned and Cited by AI</h1>
-            <p className="bp-deck">AI brand visibility is how often AI assistants such as ChatGPT, Gemini and Perplexity mention your brand when people ask about your market, and which sources they cite to back it up. To improve it, measure where you appear today, fix what stops AI crawlers from reading your site and publish pages that answer buyers’ questions clearly.</p>
+            <p className="bp-deck">AI brand visibility is how often AI assistants such as ChatGPT, Gemini and Perplexity mention your brand when people ask about your market, and <Link to={`/${lang}/glossary#citation`}>which sources they cite</Link> to back it up. To improve it, measure where you appear today, fix what stops AI crawlers from reading your site and publish pages that answer buyers’ questions clearly.</p>
           </header>
 
           {/* Intro */}
