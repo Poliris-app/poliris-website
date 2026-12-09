@@ -226,7 +226,7 @@ export default function SeoGeoCornerstonePage() {
             </ol>
             <div className="bp-note">
               <div className="bp-note-label">Expert Tip</div>
-              <p>Most organizations discover their biggest GEO gaps stem from technical oversights, not content quality. A thorough technical audit often unlocks AI visibility faster than any content refresh. Platforms like Poliris automate this entire audit process, tracking crawl directives, heading structures, and performance metrics in one dashboard. That's the kind of infrastructure monitoring that bridges technical health with measurable GEO outcomes.</p>
+              <p>Most organizations discover their biggest GEO gaps stem from technical oversights, not content quality. A thorough technical audit often improves AI visibility faster than any content refresh. Platforms like Poliris automate this entire audit process, tracking crawl directives, heading structures, and performance metrics in one dashboard. That's the kind of infrastructure monitoring that bridges technical health with measurable GEO outcomes.</p>
             </div>
           </section>
 
@@ -319,7 +319,7 @@ export default function SeoGeoCornerstonePage() {
           {/* Takeaways */}
           <div id="s-takeaways" style={{ scrollMarginTop: '90px', marginTop: '3.5rem' }}>
             <h2 className="bp-section-h2">Conclusion</h2>
-            <p className="bp-takeaways-intro">The convergence of GEO and SEO isn't optional for industry leaders. It's the baseline for staying visible in an AI-driven search landscape.</p>
+            <p className="bp-takeaways-intro">The convergence of GEO and SEO isn't optional for industry leaders. It's the baseline for staying visible in AI-driven search.</p>
             <div className="bp-takeaways">
               <h2 className="bp-takeaways-title">Key Takeaways</h2>
               <ul className="bp-takeaways-list">
