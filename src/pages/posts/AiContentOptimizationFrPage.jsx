@@ -86,7 +86,7 @@ export default function AiContentOptimizationFrPage() {
 
   return (
     <div className="bp-page">
-      <Seo page="blog/ai-content-optimization-brand-visibility" type="article" title="Optimiser ses contenus avec l'IA et gagner en visibilité" description="Des techniques d'optimisation de contenu par l'IA pour renforcer la visibilité de votre marque, toucher le bon public et mieux vous positionner." />
+      <Seo page="blog/ai-content-optimization-brand-visibility" type="article" title="Optimiser vos contenus pour être cités par les IA | Poliris" description="Comment optimiser vos contenus pour que les assistants IA les citent&nbsp;: réponse en tête de page, ton de marque, mots-clés naturels et relecture humaine." />
       <Navbar />
 
       <div className="bp-layout">
@@ -141,14 +141,14 @@ export default function AiContentOptimizationFrPage() {
               <span className="bp-dot" />
               <span>23 nov. 2026</span>
             </div>
-            <h1 className="bp-title">Optimiser vos contenus avec l'IA pour la visibilité de votre marque</h1>
-            <p className="bp-deck">L'optimisation de contenu par l'IA consiste à utiliser des outils d'intelligence artificielle pour planifier, produire et améliorer des contenus afin qu'ils obtiennent de meilleures performances sur les moteurs de recherche et atteignent davantage de personnes pertinentes. Pour les spécialistes du marketing digital et du SEO, c'est le moyen le plus direct de transformer des efforts de création de contenu dispersés en une visibilité de marque mesurable.</p>
+            <h1 className="bp-title">Optimiser vos contenus pour être cités par les assistants IA</h1>
+            <p className="bp-deck">L’optimisation de contenu par l’IA consiste à utiliser l’IA pour planifier, rédiger et améliorer des pages afin que les moteurs de recherche et les assistants IA les comprennent et les citent dans leurs réponses. En pratique&nbsp;: répondez tôt à la question, gardez votre ton de marque, placez les mots-clés naturellement, faites relire chaque brouillon et suivez les pages reprises.</p>
           </header>
 
           {/* Intro */}
           <div className="bp-section">
             <p>Le problème auquel la plupart des équipes sont confrontées n'est pas un manque de contenu. C'est un contenu qui ne se positionne pas dans les résultats de recherche, qui ne convertit pas et qui ne crée pas de lien avec le public auquel il est destiné. L'IA change la donne en analysant des tendances à une échelle qu'aucun éditeur humain ne peut égaler.</p>
-            <p>Ce que vous trouverez dans ce guide : des étapes pratiques d'intégration, une présentation honnête des compromis éthiques et un cadre opérationnel pour améliorer les performances des contenus de marketing digital, tout en préservant le regard humain indispensable à leur qualité.</p>
+            <p>Ce que vous trouverez dans ce guide : des étapes pratiques d'intégration, une présentation honnête des compromis éthiques et un cadre opérationnel pour améliorer les performances des contenus de marketing digital, tout en préservant le regard humain indispensable à leur qualité. Pour une vue d’ensemble, comment les marques sont mentionnées par les assistants IA et comment le mesurer, lisez notre guide sur <Link to={`/${lang}/blog/ai-brand-visibility-strategies`}>la visibilité de marque IA</Link>.</p>
           </div>
 
           {/* 01 */}
