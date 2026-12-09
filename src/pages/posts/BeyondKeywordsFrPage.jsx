@@ -6,6 +6,7 @@ import Footer from '../../components/Footer';
 import { useLang } from '../../contexts/LangContext';
 import '../../blog-post.css';
 import RelatedLinks from '../../components/RelatedLinks';
+import PostUpdated from '../../components/PostUpdated';
 
 const SECTIONS = [
   { id: 's-strategy',    label: "Qu'est-ce qu'une stratégie de génération de contenu par IA ?" },
@@ -124,6 +125,7 @@ export default function BeyondKeywordsFrPage() {
               <span>Équipe Poliris</span>
               <span className="bp-dot" />
               <span>4 août 2026</span>
+              <PostUpdated slug="beyond-keywords-ai-content-generation" />
             </div>
             <h1 className="bp-title"><span className="bp-nowrap">Au-delà</span> des <span className="bp-nowrap">mots-clés</span>&nbsp;: un contenu optimisé pour l'IA</h1>
             <p className="bp-deck"><strong>Une stratégie de génération de contenu par IA, c'est comment les marques B2B contrôlent ce que les moteurs de réponse propulsés par l'IA disent d'elles.</strong> Elle dépasse la densité de mots-clés pour construire un contenu riche en contexte et citable, que les grands modèles de langage font réellement remonter. Ce basculement est bien réel, et la plupart des équipes marketing sont en retard. Le point de friction est familier : votre contenu se classe bien, mais les moteurs de réponse IA l'ignorent. La <strong>visibilité de marque</strong> dépend désormais de la capacité d'un modèle à extraire de votre page une réponse claire et faisant autorité. S'il n'y parvient pas, c'est la page d'un concurrent qui sera citée à la place. La <strong>génération de contenu par IA</strong> et sa distribution doivent être repensées autour de la façon dont les modèles lisent, pas seulement de la façon dont les algorithmes classent. Le <strong>paysage du marketing digital</strong> a changé plus vite que la plupart des feuilles de route stratégiques. Cet article donne aux responsables marketing B2B un cadre pratique pour combler cet écart.</p>

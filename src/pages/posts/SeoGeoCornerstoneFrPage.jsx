@@ -7,6 +7,7 @@ import { useLang } from '../../contexts/LangContext';
 import { trackEvent } from '../../lib/analytics';
 import '../../blog-post.css';
 import RelatedLinks from '../../components/RelatedLinks';
+import PostUpdated from '../../components/PostUpdated';
 
 const SECTIONS = [
   { id: 's-defining',  label: 'SEO vs. GEO' },
@@ -123,6 +124,7 @@ export default function SeoGeoCornerstoneFrPage() {
               <span>Équipe Poliris</span>
               <span className="bp-dot" />
               <span>23 juin 2026</span>
+              <PostUpdated slug="why-seo-is-the-cornerstone-of-geo-success" />
             </div>
             <h1 className="bp-title">Pourquoi le SEO est la pierre angulaire du succès GEO</h1>
             <p className="bp-deck">Le GEO a besoin du SEO. Ignorer ce lien est l'une des erreurs les plus coûteuses qu'une équipe de recherche puisse faire aujourd'hui. Sans des fondamentaux SEO solides, même la meilleure stratégie GEO s'effondre.</p>

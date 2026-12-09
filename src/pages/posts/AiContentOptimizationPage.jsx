@@ -6,6 +6,7 @@ import Footer from '../../components/Footer';
 import { useLang } from '../../contexts/LangContext';
 import '../../blog-post.css';
 import RelatedLinks from '../../components/RelatedLinks';
+import PostUpdated from '../../components/PostUpdated';
 
 const SECTIONS = [
   { id: 's-what-is',    label: 'What Is AI Content Optimization?' },
@@ -140,6 +141,7 @@ export default function AiContentOptimizationPage() {
               <span>Poliris Team</span>
               <span className="bp-dot" />
               <span>Nov 23, 2026</span>
+              <PostUpdated slug="ai-content-optimization-brand-visibility" />
             </div>
             <h1 className="bp-title">AI Content Optimization: How to Get Your Content Cited by AI</h1>
             <p className="bp-deck">AI content optimization means using AI to plan, write and refine pages so that search engines and AI assistants can understand them and cite them in their answers. In practice: answer the question early, keep your brand voice, use keywords naturally, have a person review every draft and track which pages get picked up.</p>

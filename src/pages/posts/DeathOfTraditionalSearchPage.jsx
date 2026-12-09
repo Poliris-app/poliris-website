@@ -6,6 +6,7 @@ import Footer from '../../components/Footer';
 import { useLang } from '../../contexts/LangContext';
 import '../../blog-post.css';
 import RelatedLinks from '../../components/RelatedLinks';
+import PostUpdated from '../../components/PostUpdated';
 
 const SECTIONS = [
   { id: 's-paradigm',   label: 'The Paradigm Shift' },
@@ -122,6 +123,7 @@ export default function DeathOfTraditionalSearchPage() {
               <span>Poliris Team</span>
               <span className="bp-dot" />
               <span>Jun 30, 2026</span>
+              <PostUpdated slug="death-of-traditional-search-geo-priority" />
             </div>
             <h1 className="bp-title">The Death of Traditional Search: Why GEO Is Your New Priority</h1>
             <p className="bp-deck">Generative engine optimization (GEO) is the practice of structuring content so AI answer engines extract and cite it directly. These engines include ChatGPT, Claude, and Gemini. Traditional SEO optimizes for ranked lists on Google. GEO targets the answer layer above the search results page.</p>

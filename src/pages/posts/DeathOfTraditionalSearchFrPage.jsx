@@ -6,6 +6,7 @@ import Footer from '../../components/Footer';
 import { useLang } from '../../contexts/LangContext';
 import '../../blog-post.css';
 import RelatedLinks from '../../components/RelatedLinks';
+import PostUpdated from '../../components/PostUpdated';
 
 const SECTIONS = [
   { id: 's-paradigm',   label: 'Le changement de paradigme' },
@@ -122,6 +123,7 @@ export default function DeathOfTraditionalSearchFrPage() {
               <span>Équipe Poliris</span>
               <span className="bp-dot" />
               <span>30 juin 2026</span>
+              <PostUpdated slug="death-of-traditional-search-geo-priority" />
             </div>
             <h1 className="bp-title">Fin de la recherche traditionnelle&nbsp;: le GEO s'impose</h1>
             <p className="bp-deck">L'optimisation pour les moteurs génératifs (GEO) consiste à structurer le contenu pour que les moteurs de réponse IA puissent l'extraire et le citer directement. Ces moteurs incluent ChatGPT, Claude et Gemini. Le SEO traditionnel optimise pour des listes classées sur Google. Le GEO cible la couche de réponse au-dessus de la page de résultats de recherche.</p>

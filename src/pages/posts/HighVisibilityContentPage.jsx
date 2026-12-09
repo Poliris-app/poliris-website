@@ -6,6 +6,7 @@ import Footer from '../../components/Footer';
 import { useLang } from '../../contexts/LangContext';
 import '../../blog-post.css';
 import RelatedLinks from '../../components/RelatedLinks';
+import PostUpdated from '../../components/PostUpdated';
 
 const SECTIONS = [
   { id: 's-core',      label: 'Core Principles of GEO' },
@@ -115,6 +116,7 @@ export default function HighVisibilityContentPage() {
               <span>Poliris Team</span>
               <span className="bp-dot" />
               <span>Aug 20, 2026</span>
+              <PostUpdated slug="blueprint-for-high-visibility-content" />
             </div>
             <h1 className="bp-title">The Blueprint for High-Visibility Content in AI Search</h1>
             <p className="bp-deck">Search is splitting into many places. To <strong>optimize content for generative AI</strong>, writers need to know that large language models (LLMs) don't read pages the way search crawlers do. Classic search engines like Google weigh keywords and backlinks. AI engines that use RAG (Retrieval-Augmented Generation) work in a new way. They cut pages into chunks, turn ideas into vectors, and match each question to the meaning of the text.</p>

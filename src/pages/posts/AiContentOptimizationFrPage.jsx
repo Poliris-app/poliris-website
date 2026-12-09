@@ -6,6 +6,7 @@ import Footer from '../../components/Footer';
 import { useLang } from '../../contexts/LangContext';
 import '../../blog-post.css';
 import RelatedLinks from '../../components/RelatedLinks';
+import PostUpdated from '../../components/PostUpdated';
 
 const SECTIONS = [
   { id: 's-what-is',    label: "Qu'est-ce que l'optimisation de contenu par l'IA ?" },
@@ -140,6 +141,7 @@ export default function AiContentOptimizationFrPage() {
               <span>Équipe Poliris</span>
               <span className="bp-dot" />
               <span>23 nov. 2026</span>
+              <PostUpdated slug="ai-content-optimization-brand-visibility" />
             </div>
             <h1 className="bp-title">Optimiser vos contenus pour être cités par les assistants IA</h1>
             <p className="bp-deck">L’optimisation de contenu par l’IA consiste à utiliser l’IA pour planifier, rédiger et améliorer des pages afin que les moteurs de recherche et les assistants IA les comprennent et les citent dans leurs réponses. En pratique&nbsp;: répondez tôt à la question, gardez votre ton de marque, placez les mots-clés naturellement, faites relire chaque brouillon et suivez les pages reprises.</p>

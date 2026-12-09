@@ -7,6 +7,7 @@ import { useLang } from '../../contexts/LangContext';
 import { trackEvent } from '../../lib/analytics';
 import '../../blog-post.css';
 import RelatedLinks from '../../components/RelatedLinks';
+import PostUpdated from '../../components/PostUpdated';
 
 const SECTIONS = [
   { id: 's-defining',  label: 'SEO vs. GEO' },
@@ -123,6 +124,7 @@ export default function SeoGeoCornerstonePage() {
               <span>Poliris Team</span>
               <span className="bp-dot" />
               <span>Jun 23, 2026</span>
+              <PostUpdated slug="why-seo-is-the-cornerstone-of-geo-success" />
             </div>
             <h1 className="bp-title">Why SEO is the Cornerstone of GEO Success</h1>
             <p className="bp-deck"><strong>GEO needs SEO</strong>, and ignoring that connection is one of the most expensive mistakes a search team can make in the near future. Generative engine optimization determines whether your brand gets cited by AI tools like ChatGPT or Perplexity. But without solid <strong>SEO fundamentals</strong> underneath, even the best GEO strategy collapses.</p>
