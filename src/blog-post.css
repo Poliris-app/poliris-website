@@ -656,4 +656,7 @@
 @media (max-width: 560px) {
   .bp-main { padding: 0 1.25rem 4rem; }
   .bp-hero { padding: 2.5rem 0 2rem; }
+  /* The meta line wraps here, and a separator would be left at the end or
+     start of a row; the gap alone separates the items. */
+  .bp-meta .bp-dot { display: none; }
 }
