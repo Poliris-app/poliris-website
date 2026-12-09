@@ -139,7 +139,7 @@ export default function AiBrandVisibilityPage() {
           <section className="bp-section" id="s-strategies" style={{ scrollMarginTop: '90px' }}>
             <div className="bp-section-header">
               <span className="bp-num">01</span>
-              <h2>AI brand visibility strategies that work</h2>
+              <h2>Why AI is changing how brands get found</h2>
             </div>
             <p><strong>AI strategies are reshaping how brands get found, recognized, and trusted across digital channels.</strong> Traditional tactics built brand awareness slowly. AI compresses that timeline by processing signals at a scale no human team can match.</p>
             <p>The starting point for most marketing teams is a <Link to={`/${lang}/visibility`}>Visibility</Link> audit. This establishes a baseline before any campaign touches live channels. From there, visibility monitoring keeps the picture current, flagging shifts in sentiment or share of voice in real time.</p>
