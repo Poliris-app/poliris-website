@@ -95,6 +95,8 @@ export default {
   },
   // Date line under the homepage KPI strip (KpiStats.jsx). New key, not in Tolgee.
   kpiAsOf: 'Platform figures as of {date}, updated live.',
+  // H1 of /pricing (shown as the small label above the headline). New key, not in Tolgee.
+  pricingH1: 'Poliris pricing and plans',
   home: {
     hero: {
       eyebrow: 'Built for the AI era',

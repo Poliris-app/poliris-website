@@ -108,7 +108,7 @@ const META = {
     demo: {
       title: 'Book a Live Demo of the AI Visibility Platform | Poliris',
       description:
-        'Book a 1-hour live demo, run a free GEO audit, or reach out about agency partnership. We reply in under 4 hours.',
+        'Book a 1-hour live demo of Poliris, run a free GEO audit or talk to us about an agency partnership, and see how AI assistants describe your brand.',
     },
     pricing: {
       title: 'Pricing & Plans for AI Visibility Tracking | Poliris',
@@ -121,11 +121,11 @@ const META = {
     },
     privacy: {
       title: 'Privacy Policy: How Poliris Protects Your Data',
-      description: 'How Poliris collects, uses, and protects personal data across the website, platform, and WordPress plugin.',
+      description: 'How Poliris collects, uses and protects personal data across the website, the platform and the WordPress plugin, and how to exercise your rights.',
     },
     terms: {
       title: 'Terms of Service for Using the Poliris Platform',
-      description: 'The terms governing access to and use of the Poliris platform and WordPress plugin.',
+      description: 'The terms for using the Poliris platform and WordPress plugin: your account, subscription and fees, acceptable use, data, liability and termination.',
     },
     // English translation of the French legal notice — the French version
     // at /fr/mentions-legales remains the legally operative one (LCEN is a
@@ -149,15 +149,15 @@ const META = {
     sentiment: {
       title: 'Sentiment IA : la réputation de votre marque | Poliris',
       description:
-        "Surveillez la façon dont les moteurs IA parlent de votre marque et détectez tout propos erroné, prudent ou nuisible.",
+        'Surveillez comment les moteurs IA parlent de votre marque, suivez le sentiment par sujet et par modèle, et détectez tout propos erroné ou nuisible.',
     },
     'technical-audit': {
       title: 'Audit technique SEO et IA, correctifs en un clic | Poliris',
       description:
-        "Identifiez et corrigez les problèmes techniques qui empêchent les moteurs IA de lire et recommander votre site.",
+        'Identifiez et corrigez les problèmes techniques qui empêchent Google et les moteurs IA de lire et recommander votre site, avec des correctifs en un clic.',
     },
     'content-writing': {
-      title: 'Rédaction IA pour le GEO et le SEO | Poliris',
+      title: 'Rédaction IA pour le GEO et le SEO de votre marque | Poliris',
       description:
         "Générez des pages optimisées pour l'IA et des données structurées pour faire recommander votre marque par les moteurs IA.",
     },
@@ -169,10 +169,10 @@ const META = {
     blog: {
       title: 'Blog GEO et SEO IA : stratégies de visibilité | Poliris',
       description:
-        'Insights, guides et stratégie sur la visibilité IA et le Generative Engine Optimisation (GEO).',
+        'Analyses, guides et stratégies sur la visibilité IA, le GEO et le SEO pour l’IA : comment faire citer votre marque par ChatGPT, Perplexity et Gemini.',
     },
     faqs: {
-      title: 'FAQ Poliris : visibilité IA, GEO et tarifs',
+      title: 'FAQ Poliris : visibilité IA, GEO, crédits et tarifs',
       description:
         'Réponses aux questions fréquentes sur Poliris : premiers pas, audits GEO et technique, agent Poli et contenu, équipe, facturation, intégrations.',
     },
@@ -182,9 +182,9 @@ const META = {
         'Les termes de la recherche IA et du GEO expliqués simplement : AEO, AI Overviews, citations, entités, RAG, données structurées et vocabulaire de Poliris.',
     },
     demo: {
-      title: 'Demander une démo de Poliris, plateforme GEO',
+      title: 'Demander une démo de Poliris, la plateforme GEO',
       description:
-        "Réservez une démo d'1 heure, lancez un audit GEO gratuit ou contactez-nous pour un partenariat agence. Nous répondons en moins de 4 heures.",
+        'Réservez une démo d’1 heure de Poliris, lancez un audit GEO gratuit ou parlez-nous d’un partenariat agence : voyez comment les IA décrivent votre marque.',
     },
     pricing: {
       title: 'Tarifs et forfaits de suivi de la visibilité IA | Poliris',
@@ -196,12 +196,12 @@ const META = {
       description: "Guides et référence de Poliris : configurer les audits de visibilité IA, lancer l'audit technique, planifier la roadmap, connecter votre site.",
     },
     privacy: {
-      title: 'Politique de confidentialité | Poliris',
+      title: 'Politique de confidentialité et données | Poliris',
       description: 'Comment Poliris collecte, utilise, et protège les données personnelles sur le site, la plateforme, et le plugin WordPress.',
     },
     terms: {
-      title: "Conditions Générales d'Utilisation | Poliris",
-      description: "Les conditions régissant l'accès à la plateforme Poliris et au plugin WordPress.",
+      title: 'Conditions générales d’utilisation de Poliris',
+      description: 'Les conditions d’utilisation de la plateforme Poliris et du plugin WordPress : compte, abonnement et tarifs, usage autorisé, données et responsabilité.',
     },
     'mentions-legales': {
       title: 'Mentions légales : éditeur et hébergement | Poliris',

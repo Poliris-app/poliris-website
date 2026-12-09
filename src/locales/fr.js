@@ -95,6 +95,8 @@ export default {
   },
   // Ligne de date sous les chiffres de l'accueil (KpiStats.jsx). Nouvelle clé, hors Tolgee.
   kpiAsOf: 'Chiffres de la plateforme au {date}, mis à jour en direct.',
+  // H1 de /pricing (le petit libellé au-dessus du titre). Nouvelle clé, hors Tolgee.
+  pricingH1: 'Tarifs et forfaits Poliris',
   home: {
     hero: {
       eyebrow: 'Gestion de marque IA, au-delà du monitoring',
