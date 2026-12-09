@@ -395,7 +395,7 @@ export default {
         ['AthenaHQ, documentation', 'https://docs.athenahq.ai/guides/site-health.md'],
         ['Lumar, tarifs', 'https://lumar.io/pricing/'],
         ['Sitebulb, tarifs', 'https://sitebulb.com/subscriptions/pricing/index/'],
-        ['Similarweb, tarifs', 'https://www.similarweb.com/corp/pricing-homepage/'],
+        ['Similarweb, tarifs', 'https://www.similarweb.com/corp/pricing/'],
         ['Scrunch', 'https://scrunch.com/faqs/category/pricing'],
         ['Meteoria', 'https://meteoria.ai/'],
         ['GetMint, documentation', 'https://docs.getmint.ai/docs'],
@@ -404,6 +404,15 @@ export default {
 
     { id: 'faq', nav: 'FAQ', eyebrow: 'Questions fréquentes', title: 'Questions fréquentes' },
   ],
+
+  // Internal links in the section ledes: section id -> [phrase in the lede, path].
+  ledeLinks: {
+    overview: ["outils de suivi IA", 'blog/ai-brand-visibility-strategies'],
+    audit: ["l'accès des robots des IA", 'glossary#bots-de-recherche-crawl'],
+    keywords: ["base de mots-clés", 'keywords'],
+    ai: ["l'audit du site", 'technical-audit'],
+    content: ["l'agent de rédaction de Poliris", 'content-writing'],
+  },
 
   faq: {
     items: [

@@ -337,6 +337,20 @@ const keepTogether = (text) => String(text)
   .split(/(\S+-\S+)/)
   .map((part, i) => (i % 2 ? <span key={i} className="bp-nowrap">{part}</span> : part));
 
+// Wraps the first occurrence of a phrase in a section lede in an internal
+// link; the phrase and path come from content.ledeLinks, keyed by section id.
+const linkify = (text, link, lang) => {
+  const i = link ? text.indexOf(link[0]) : -1;
+  if (i < 0) return text;
+  return (
+    <>
+      {text.slice(0, i)}
+      <Link to={`/${lang}/${link[1]}`}>{link[0]}</Link>
+      {text.slice(i + link[0].length)}
+    </>
+  );
+};
+
 export default function PolirisComparisonArticle({ content: c }) {
   const { lang } = useLang();
   const { ui } = c;
@@ -345,6 +359,7 @@ export default function PolirisComparisonArticle({ content: c }) {
   const [progress, setProgress] = useState(0);
 
   const sections = c.sections;
+  const lede = (s) => linkify(s.lede, c.ledeLinks?.[s.id], lang);
 
   useEffect(() => {
     function onScroll() {
@@ -371,7 +386,7 @@ export default function PolirisComparisonArticle({ content: c }) {
   const body = {
     overview: (s) => (
       <>
-        <p>{s.lede}</p>
+        <p>{lede(s)}</p>
         <div className="bp-pull-quote bpc-claim"><p>{s.claim}</p></div>
         <CompareTable table={s.table} label={s.tableLabel} ui={ui} />
         <div className="bpc-legend">
@@ -382,7 +397,7 @@ export default function PolirisComparisonArticle({ content: c }) {
     ),
     cost: (s) => (
       <>
-        <p>{s.lede}</p>
+        <p>{lede(s)}</p>
         <CostBreakdown cost={s} />
         <p className="bpc-fine">{s.fine}</p>
         <Does items={s.does} ui={ui} />
@@ -390,7 +405,7 @@ export default function PolirisComparisonArticle({ content: c }) {
     ),
     pricing: (s) => (
       <>
-        <p>{s.lede}</p>
+        <p>{lede(s)}</p>
         <PriceBars bars={s.bars} />
         <Plans plans={s.plans} />
         <p className="bpc-fine">{s.fine}</p>
@@ -440,7 +455,7 @@ export default function PolirisComparisonArticle({ content: c }) {
   // Audit, keywords, links, AI visibility, content and agencies share one shape.
   const standard = (s) => (
     <>
-      <p>{s.lede}</p>
+      <p>{lede(s)}</p>
       {s.engines && <ul className="bpc-chips">{s.engines.map((e) => <li key={e}>{e}</li>)}</ul>}
       {s.kpis && <Kpis items={s.kpis} />}
       <CompareTable table={s.table} label={s.tableLabel} ui={ui} />
