@@ -5,10 +5,10 @@
 // plain strings render as they did before. Limits: 20-70 characters.
 export const HERO_H1 = {
   en: {
-    faqs: 'Poliris FAQ: pricing, credits, GEO and AI visibility',
+    faqs: 'Poliris FAQ: pricing, credits and GEO',
     'content-writing': { pre: 'The AI content writer', hl: 'built for your brand' },
     'technical-audit': { pre: 'A technical SEO audit', hl: 'built for the AI era' },
-    demo: 'Book a live demo: see how AI describes your brand',
+    demo: 'Book a demo: see how AI describes your brand',
   },
   fr: {
     faqs: 'FAQ Poliris : tarifs, crédits, GEO et visibilité IA',
