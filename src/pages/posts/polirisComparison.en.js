@@ -409,6 +409,15 @@ export default {
     { id: 'faq', nav: 'FAQ', eyebrow: 'FAQ', title: 'Frequently asked questions' },
   ],
 
+  // Internal links in the section ledes: section id -> [phrase in the lede, path].
+  ledeLinks: {
+    overview: ["AI visibility trackers", 'blog/ai-brand-visibility-strategies'],
+    audit: ["AI crawler access", 'glossary#search-crawl-bots'],
+    keywords: ["keyword database", 'keywords'],
+    ai: ["a full-site audit", 'technical-audit'],
+    content: ["the Poliris writing agent", 'content-writing'],
+  },
+
   faq: {
     items: [
       { q: 'Can Poliris replace Screaming Frog?', a: 'For auditing and fixing a site, yes. Poliris crawls the whole site, checks its accessibility for Google and AI crawlers, prioritizes issues and pushes fixes live, which Screaming Frog does not do. For crawling millions of pages or running custom extractions, Screaming Frog remains a useful complement.' },
