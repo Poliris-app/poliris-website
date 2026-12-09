@@ -10,6 +10,7 @@ import {
   hreflangCodes,
 } from '../seo';
 import { buildPageGraph, serializeGraph } from '../lib/schema';
+import { postUpdatedOf } from '../content/posts-updated';
 
 // Share/preview image (1200x630) used by Google, LinkedIn, Slack, X, etc.
 // Without it Google picks an arbitrary image off the page for the thumbnail.
@@ -39,7 +40,9 @@ export default function Seo({ page, title: titleOverride, description: descripti
   // Product names exactly as the navigation menu shows them.
   const menu = t('nav.productsMenu');
   const features = Array.isArray(menu) ? menu.map((m) => m.label).filter(Boolean) : [];
-  const graph = buildPageGraph({ lang, page, title, description, type, modified, post, features, extra: schema });
+  // A post that doesn't pass its own date uses src/content/posts-updated.js.
+  const dateModified = modified || (slug ? postUpdatedOf(lang, slug) : null);
+  const graph = buildPageGraph({ lang, page, title, description, type, modified: dateModified, post, features, extra: schema });
 
   return (
     <Head>
