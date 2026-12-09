@@ -101,7 +101,7 @@ export default {
           { label: 'Monthly price for every module', cells: ['$29', { t: '$408', s: 'Starter + content + AI PR' }, { t: '$329', s: 'Lite + Patches' }, { t: '$199', s: 'Growth' }, { t: '$23', s: '$279/yr license' }, 'On quote', '$95', '€79', '$29'] },
         ],
       },
-      fine: 'Public prices checked October 24 to 26, 2026, in US dollars excluding tax, billed monthly. The monthly price for every module is the cheapest combination of plans and add-ons that unlocks the tool\'s features listed in this table, excluding white label. Profound: Enterprise plan, its only published paid plan.',
+      fine: 'Public prices checked October 24 to 26, 2026, in US dollars excluding tax, billed monthly. The monthly price for every module is the cheapest combination of plans and add-ons that gives access to the tool\'s features listed in this table, excluding white label. Profound: Enterprise plan, its only published paid plan.',
     },
 
     {
@@ -315,7 +315,7 @@ export default {
       nav: 'Pricing',
       eyebrow: 'Pricing',
       title: 'Pricing: Poliris vs SEO suites',
-      lede: 'To unlock all their modules, the closest suites cost $199 to $408 a month, and none of them covers every Poliris workstream.',
+      lede: 'To get all their modules, the closest suites cost $199 to $408 a month, and none of them covers every Poliris workstream.',
       bars: {
         title: 'Monthly price for every module',
         unit: 'US dollars, excluding tax, billed monthly',
