@@ -1,4 +1,4 @@
-# Privacy Policy
+# Poliris Privacy Policy
 
 *Last updated: December 2, 2026*
 
