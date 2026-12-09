@@ -86,7 +86,7 @@ export default function AiContentOptimizationPage() {
 
   return (
     <div className="bp-page">
-      <Seo page="blog/ai-content-optimization-brand-visibility" type="article" title="Optimizing AI Content: Boost Brand Visibility Effectively" description="Discover AI content optimization techniques to enhance brand visibility and engage the right audience. Learn to rank and convert effectively." />
+      <Seo page="blog/ai-content-optimization-brand-visibility" type="article" title="AI Content Optimization: Write Content AI Assistants Cite" description="How to optimize content so AI assistants cite it: answer the question early, keep your brand voice, use keywords naturally and review every draft." />
       <Navbar />
 
       <div className="bp-layout">
@@ -141,14 +141,14 @@ export default function AiContentOptimizationPage() {
               <span className="bp-dot" />
               <span>Nov 23, 2026</span>
             </div>
-            <h1 className="bp-title">Optimizing AI Content for Maximum Brand Visibility</h1>
-            <p className="bp-deck">AI content optimization is the practice of using AI tools to plan, produce, and refine content so it performs better across search engines and reaches more of the right people. For digital marketers and SEO specialists, it's the clearest path from scattered content efforts to measurable brand visibility.</p>
+            <h1 className="bp-title">AI Content Optimization: How to Get Your Content Cited by AI</h1>
+            <p className="bp-deck">AI content optimization means using AI to plan, write and refine pages so that search engines and AI assistants can understand them and cite them in their answers. In practice: answer the question early, keep your brand voice, use keywords naturally, have a person review every draft and track which pages get picked up.</p>
           </header>
 
           {/* Intro */}
           <div className="bp-section">
             <p>The problem most teams face isn't a lack of content. It's content that doesn't rank, doesn't convert, and doesn't connect with the audience it was built for. AI changes that calculus by analyzing patterns at a scale no human editor can match.</p>
-            <p>What you'll find in this guide: practical integration steps, honest coverage of the ethical trade-offs, and a working framework for making digital marketing content work harder without losing the human judgment that separates good content from forgettable output.</p>
+            <p>What you'll find in this guide: practical integration steps, honest coverage of the ethical trade-offs, and a working framework for making digital marketing content work harder without losing the human judgment that separates good content from forgettable output. For the wider picture, how brands get mentioned by AI assistants and how to measure it, read our guide to <Link to={`/${lang}/blog/ai-brand-visibility-strategies`}>AI brand visibility strategies</Link>.</p>
           </div>
 
           {/* 01 */}
