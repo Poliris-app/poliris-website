@@ -1121,7 +1121,7 @@ export default {
       { h3: 'Any site, any country', p: 'Type a site or a brand: its ads where you sell, or worldwide.' },
     ],
     wall: {
-      eyebrow: '01 · The wall',
+      eyebrow: '01 · Their ads',
       h2Pre: 'See every ad',
       h2Hl: 'they run right now',
       lead: 'Poliris reads the ads of your brand and your competitors on Google and Meta and shows them as they appear: the text, the image, the video. Keep only the ads running today, or filter by competitor, platform and format.',
@@ -1138,9 +1138,9 @@ export default {
       ],
     },
     rivals: {
-      eyebrow: '03 · Competitors',
+      eyebrow: '02 · Pace and budget',
       h2Pre: 'Follow their pace',
-      h2Hl: 'over 12 months',
+      h2Hl: 'and their budget',
       lead: 'Live and new ads of each competitor, month by month over a year: who is launching a campaign, who stopped, and when.',
     },
     budget: {
@@ -1150,7 +1150,7 @@ export default {
       lead: 'See how much each competitor puts into Google and Meta every month, next to your own budget, and spot who is pushing harder than you.',
     },
     any: {
-      eyebrow: '05 · Any site',
+      eyebrow: '03 · Any site',
       h2Pre: 'Analyse',
       h2Hl: 'any site or brand',
       lead: 'Type a site or a brand: Poliris finds the advertisers behind it on Google and reads their ads, in the country you pick or in all countries at once.',

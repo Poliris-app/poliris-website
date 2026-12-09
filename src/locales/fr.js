@@ -1115,7 +1115,7 @@ export default {
       { h3: 'N\u2019importe quel site, n\u2019importe quel pays', p: 'Tapez un site ou une marque : ses pubs l\u00e0 o\u00f9 vous vendez, ou dans le monde entier.' },
     ],
     wall: {
-      eyebrow: '01 · Le mur',
+      eyebrow: '01 · Leurs pubs',
       h2Pre: 'Voyez toutes leurs pubs',
       h2Hl: 'en cours',
       lead: 'Poliris lit les annonces de votre marque et de vos concurrents sur Google et Meta et les montre telles qu’elles apparaissent : le texte, l’image, la vidéo. Gardez seulement celles en ligne aujourd’hui, ou filtrez par concurrent, plateforme et format.',
@@ -1132,9 +1132,9 @@ export default {
       ],
     },
     rivals: {
-      eyebrow: '03 · Concurrents',
+      eyebrow: '02 · Rythme et budget',
       h2Pre: 'Suivez leur rythme',
-      h2Hl: 'sur 12 mois',
+      h2Hl: 'et leur budget',
       lead: 'Les annonces en ligne et les nouvelles de chaque concurrent, mois par mois sur un an : qui lance une campagne, qui s’arrête, et quand.',
     },
     budget: {
@@ -1144,7 +1144,7 @@ export default {
       lead: 'Voyez combien chaque concurrent met sur Google et Meta chaque mois, à côté de votre propre budget, et repérez qui pousse plus fort que vous.',
     },
     any: {
-      eyebrow: '05 · Tout site',
+      eyebrow: '03 · Tout site',
       h2Pre: 'Analysez',
       h2Hl: 'n’importe quel site ou marque',
       lead: 'Tapez un site ou une marque : Poliris trouve les annonceurs qui se cachent derrière sur Google et lit leurs pubs, dans le pays que vous choisissez ou dans tous les pays à la fois.',

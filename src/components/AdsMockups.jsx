@@ -1,5 +1,6 @@
 import { useLang } from '../contexts/LangContext';
 import DashSidebar from './DashSidebar';
+import { useDemoClock, easeOut, enter } from './useDemoClock';
 
 /*
  * The ad spy screens of the app (Publicité / Ads), drawn as they look in the
@@ -420,13 +421,61 @@ export function AnalyseBar() {
 }
 
 /* ── Home page's platform card: two ads of the wall ─────────────── */
+/* The home page's Ads card, animated like the other cards (Tristan, 9 Dec
+   2026: Keywords and Ads were the only still ones). A 10 s loop: two
+   competitors' ads arrive, the filter goes to Meta and one ad's reach
+   counts up, then the next two arrive and a video ad does the same. */
+const PREVIEW_CYCLE = 10000;
+const PREVIEW_PAIRS = [['Kinetic', 'Veloz'], ['Aerorun', 'Northpeak']];
+
+function countUp(stat, p, lang) {
+  // "284 610 personnes touchées" -> the number counting up, the words kept.
+  const m = /^(\d[\d\s\u00a0\u202f,.]*\d)(.*)$/.exec(stat || '');
+  if (!m) return stat;
+  const target = Number(m[1].replace(/[^\d]/g, ''));
+  if (!target) return stat;
+  const n = Math.round(target * p);
+  return `${n.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US')}${m[2]}`;
+}
+
 export function AdsPreview() {
   const m = useMock();
-  const pick = ['Kinetic', 'Veloz'].map((n) => m.cards.find((c) => c.name === n));
+  const { lang } = useLang();
+  const [t, ref] = useDemoClock(PREVIEW_CYCLE);
+  const pair = t < 5000 ? 0 : 1;
+  const base = pair * 5000;
+  const local = t - base;
+  // The platform filter: Google and Meta, then Meta while a Meta ad is
+  // opened, then back.
+  const metaOnly = local >= 2200 && local < 4400;
+  const cards = PREVIEW_PAIRS[pair].map((n) => m.cards.find((c) => c.name === n)).filter(Boolean);
+  const leaveAt = pair === 0 ? 4700 : 4600;
   return (
-    <div className="kwm adm-preview" data-nosnippet="" aria-hidden="true">
+    <div className="kwm adm-preview adm-preview--live" data-nosnippet="" aria-hidden="true" ref={ref}>
+      <div className="kwm-card adm-filters adm-preview-bar" style={enter(t, 0, Infinity, 300)}>
+        <span className="adm-seg">
+          {m.platforms.map((l, i) => (
+            <span key={l} className={(metaOnly ? i === 2 : i === 0) ? 'on' : ''}>{l}</span>
+          ))}
+        </span>
+        <span className="adm-count kwm-muted">{m.count}</span>
+      </div>
       <div className="adm-grid adm-grid--two">
-        {pick.map((card) => <AdCard key={card.domain} card={card} />)}
+        {cards.map((card, i) => {
+          const google = card.platform === 'Google';
+          const focus = !google && metaOnly;
+          const reach = focus ? easeOut((local - 2500) / 1400) : 1;
+          const style = enter(local, 200 + i * 320, leaveAt, 420);
+          return (
+            <div
+              key={card.domain}
+              className={`adm-preview-slot${focus ? ' is-focus' : ''}`}
+              style={{ ...style, opacity: style.opacity * (metaOnly && google ? 0.28 : 1) }}
+            >
+              <AdCard card={focus ? { ...card, stat: countUp(card.stat, reach, lang) } : card} />
+            </div>
+          );
+        })}
       </div>
     </div>
   );

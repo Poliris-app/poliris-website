@@ -7,7 +7,7 @@ import CtaBand from './CtaBand';
 import StepLottieIcon from './StepLottieIcon';
 import ContentGenDemo from './ContentGenDemo';
 import KpiStats from './KpiStats';
-import { KEYWORDS_HOME_CARD } from '../content/keywordsHomeCard';
+import KeywordsHomeDemo from './KeywordsHomeDemo';
 import { AdsPreview } from './AdsMockups';
 import '../keywords.css';
 import '../ads.css';
@@ -2141,8 +2141,9 @@ function EngineKeywordsCard() {
       <div
         className="engine-kwf__scale"
         style={{ width: KW_CARD_W, transform: `scale(${scale})` }}
-        dangerouslySetInnerHTML={{ __html: KEYWORDS_HOME_CARD }}
-      />
+      >
+        <KeywordsHomeDemo />
+      </div>
     </div>
   );
 }
@@ -2327,7 +2328,8 @@ const ENGINE_FLIP_EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
 // the flip, so it finishes exactly on the switch. Card 02 keeps its full
 // ATD_CYCLE so its fix still lands on "Live" (13.6s in), and card 04 its
 // full 14.5s brief → write → publish loop.
-const ENGINE_CARD_MS = [7000, 7000, 7000, ATD_CYCLE, 11000, 14500, 10000];
+// 02 Keywords and 03 Ads: their 10 s loops (KeywordsHomeDemo, AdsPreview).
+const ENGINE_CARD_MS = [7000, 10000, 10000, ATD_CYCLE, 11000, 14500, 10000];
 
 // Center-to-center translate + scale that maps box `to` onto box `from`
 // (transform-origin is the element's center), with a fixed perspective so
@@ -2447,7 +2449,7 @@ function EngineShowcase({ cards, learnMore }) {
   );
 
   // Bento, running around the center panel: 01-03 down the left (the
-  // three measures), 04-05 under the panel, 06-07 up the right. The right
+  // three measures), 04 above the panel and 05 under it, 06-07 up the right. The right
   // column is 06 then 07 in the DOM (CSS reverses it) so keyboard/reader
   // order still runs 01 → 07; CSS places each column on the grid.
   return (
@@ -2461,6 +2463,9 @@ function EngineShowcase({ cards, learnMore }) {
     >
       <div className="engine-showcase__col engine-showcase__col--left">{[0, 1, 2].map(renderCard)}</div>
       <div className="engine-showcase__col engine-showcase__col--center">
+        {/* The demo in the middle of the column, between 04 and 05, not
+            on top of it (Florian, 8 Dec 2026). */}
+        {renderCard(3)}
         <div className="engine-showcase__panel" id="engine-showcase-panel">
           <div className="engine-flip" ref={flipRef}>
             <div className="engine-flip__front engine-card engine-card--active" aria-hidden="true">
@@ -2479,7 +2484,7 @@ function EngineShowcase({ cards, learnMore }) {
             </div>
           </div>
         </div>
-        {[3, 4].map(renderCard)}
+        {renderCard(4)}
       </div>
       <div className="engine-showcase__col engine-showcase__col--right">{[5, 6].map(renderCard)}</div>
       {returning && (

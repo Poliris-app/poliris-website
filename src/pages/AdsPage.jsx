@@ -22,19 +22,6 @@ import { faqPageNode } from '../lib/schema';
 
 const HL = ({ children }) => <span className="hl">{children}</span>;
 
-/* Section ids, in the order of the tour cards. */
-const SECTIONS = ['wall', 'detail', 'rivals', 'budget', 'any'];
-
-/* Lucide icons of the tour cards (layout-grid, scan-eye, chart-line,
-   wallet, globe). */
-const TOUR_ICONS = [
-  <><rect width="7" height="7" x="3" y="3" rx="1" /><rect width="7" height="7" x="14" y="3" rx="1" /><rect width="7" height="7" x="14" y="14" rx="1" /><rect width="7" height="7" x="3" y="14" rx="1" /></>,
-  <><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><circle cx="12" cy="12" r="1" /><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" /></>,
-  <><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="m19 9-5 5-4-4-3 3" /></>,
-  <><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></>,
-  <><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></>,
-];
-
 /* Icons of the ad-detail points (calendar, users, hand-coins). */
 const DETAIL_ICONS = [
   <><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /></>,
@@ -83,6 +70,16 @@ function Head({ copy, mid = false }) {
     <div className={`adv-head${mid ? ' mid' : ''} reveal`}>
       <div className="eyebrow">{copy.eyebrow}</div>
       <h2>{copy.h2Pre} <HL>{copy.h2Hl}</HL></h2>
+      <p className="lead">{copy.lead}</p>
+    </div>
+  );
+}
+
+/** A second step inside a section: a smaller title, no eyebrow. */
+function SubHead({ copy }) {
+  return (
+    <div className="adv-head reveal">
+      <h3 className="ads-subhead">{copy.h2Pre} <HL>{copy.h2Hl}</HL></h3>
       <p className="lead">{copy.lead}</p>
     </div>
   );
@@ -137,30 +134,6 @@ export default function AdsPage() {
           </div>
         </div>
 
-        {/* ======================== TOUR ======================== */}
-        <section style={{ background: 'var(--surface-2)', paddingTop: 84, paddingBottom: 84 }}>
-          <div className="wrap">
-            <div className="sec-head mid reveal">
-              <div className="eyebrow">{a('whatsInside.eyebrow')}</div>
-              <h2>{a('whatsInside.h2Pre')} <HL>{a('whatsInside.h2Hl')}</HL></h2>
-              <p className="lead">{a('whatsInside.lead')}</p>
-            </div>
-            <div className="tour tour--3 reveal">
-              {a('tourCards').map((card, i) => (
-                <a key={SECTIONS[i]} href={`#${SECTIONS[i]}`} className="tcard">
-                  <div className="tcard-top">
-                    <div className="ic"><Svg>{TOUR_ICONS[i]}</Svg></div>
-                    <div className="num">0{i + 1}</div>
-                  </div>
-                  <h3>{card.h3}</h3>
-                  <p>{card.p}</p>
-                  <span className="jump">{a('seeBelow')} <span className="arr"><Svg size={14}><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></Svg></span></span>
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* ======================== 01 · THE WALL ======================== */}
         <section id="wall">
           <div className="wrap">
@@ -168,15 +141,11 @@ export default function AdsPage() {
             <div className="kw-visual reveal">
               <AdsWall />
             </div>
-          </div>
-        </section>
-
-        {/* ======================== 02 · EACH AD ======================== */}
-        <section id="detail" style={{ background: 'var(--surface-2)' }}>
-          <div className="wrap">
-            <div className="kw-duo">
+            {/* One section with the wall (Florian 8 Dec 2026: too many thin
+                parts): open an ad from it, below. */}
+            <div className="kw-duo ads-merged" id="detail">
               <div>
-                <Head copy={a('detail')} />
+                <SubHead copy={a('detail')} />
                 <ul className="kw-points reveal">
                   {a('detail.points').map((pt, i) => (
                     <li key={pt.tt}>
@@ -192,20 +161,14 @@ export default function AdsPage() {
         </section>
 
         {/* ======================== 03 · COMPETITORS ======================== */}
-        <section id="rivals">
+        <section id="rivals" style={{ background: 'var(--surface-2)' }}>
           <div className="wrap">
             <Head copy={a('rivals')} mid />
             <div className="kw-visual reveal" style={{ maxWidth: 1000, margin: '44px auto 0' }}>
               <RivalsChart />
             </div>
-          </div>
-        </section>
-
-        {/* ======================== 04 · BUDGET ======================== */}
-        <section id="budget" style={{ background: 'var(--surface-2)' }}>
-          <div className="wrap">
-            <div className="kw-duo">
-              <Head copy={a('budget')} />
+            <div className="kw-duo ads-merged" id="budget">
+              <SubHead copy={a('budget')} />
               <div className="reveal"><BudgetTable /></div>
             </div>
           </div>

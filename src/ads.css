@@ -208,3 +208,23 @@
 /* The home FAQ, as is: product pages centre revealed blocks, the home
    page's answers read left-aligned. */
 .ads-page .home-faq__list.reveal, .ads-page .home-faq__list.reveal.in { text-align: left; }
+
+/* A section's second step (Florian 8 Dec 2026: thin parts merged): the
+   wall then one ad opened, the 12-month pace then the budgets. */
+.ads-page .ads-merged {
+  margin-top: 72px;
+}
+.ads-page .ads-subhead {
+  font-size: clamp(22px, 2.4vw, 28px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0 0 12px;
+}
+
+/* Home page Ads card, animated (AdsPreview). */
+.adm-preview--live { display: flex; flex-direction: column; gap: 12px; }
+.adm-preview-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; }
+.adm-preview-bar .adm-seg span { transition: background-color .25s, color .25s; }
+.adm-preview-slot { transition: opacity .3s; }
+.adm-preview-slot > .adm-card { height: 100%; transition: box-shadow .3s, border-color .3s; }
+.adm-preview-slot.is-focus > .adm-card { border-color: #0062ff; box-shadow: 0 0 0 3px rgba(0, 98, 255, .14); }

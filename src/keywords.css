@@ -289,3 +289,35 @@
   .kwm-bars { gap: 3px; height: 120px; }
   .kwm-month { font-size: 9px; }
 }
+
+/* Home page Keywords card, animated (KeywordsHomeDemo): Florian's "Find
+   keywords" window, same look as on the Keywords page. */
+.kwd { border-radius: 10px; background: #fff; border: 1px solid #e9ebf1; box-shadow: 0 16px 50px 0 rgba(192,192,192,.31); overflow: hidden; font-size: 13px; color: #3F3F46; text-align: left; }
+.kwd-top { padding: 18px 20px 12px; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; gap: 12px; }
+.kwd-title { font-size: 18px; font-weight: 600; color: #0a0a0a; }
+.kwd-body { padding: 14px 20px 16px; display: flex; flex-direction: column; gap: 12px; }
+.kwd-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid #e5e5e5; border-radius: 12px; background: #FAFAFA; align-self: flex-start; }
+.kwd-tabs > span { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px; border-radius: 8px; font-size: 12.5px; font-weight: 500; color: #71717A; border: 1px solid transparent; }
+.kwd-tabs > span.on { background: #fff; color: #0a0a0a; border-color: #e5e5e5; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.kwd-badge { padding: 0 6px; border-radius: 999px; background: #0062FF; color: #fff; font-size: 11px; font-weight: 600; }
+.kwd-q { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 10px; background: #FAFAFA; border: 1px solid #f0f0f0; min-height: 58px; box-sizing: border-box; }
+.kwd-q-label { font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #7E22CE; }
+.kwd-q-text { color: #0a0a0a; font-size: 13.5px; }
+.kwd-caret { color: #0062FF; font-weight: 300; margin-left: 1px; }
+.kwd-table { border: 1px solid #e5e5e5; border-radius: 10px; overflow: hidden; }
+.kwd-row { display: grid; gap: 10px; align-items: center; padding: 8px 12px; border-bottom: 1px solid #f4f4f5; transition: background-color .25s; }
+.kwd-row:last-child { border-bottom: 0; }
+.kwd-head { align-items: end; background: #FAFAFA; border-bottom-color: #ececec; font-size: 11.5px; font-weight: 500; color: #71717A; }
+.kwd-num { text-align: right; display: flex; flex-direction: column; }
+.kwd-head small { font-size: 10px; font-weight: 400; color: #a1a1aa; }
+.kwd-kw { color: #0a0a0a; min-width: 0; }
+.kwd-strong { font-weight: 600; color: #0a0a0a; }
+.kwd-muted { color: #a1a1aa; }
+.kwd-comp { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #0a0a0a; }
+.kwd-comp i { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
+.kwd-foot { padding: 12px 20px 16px; border-top: 1px solid #f0f0f0; background: #FAFAFA; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.kwd-zone { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; }
+.kwd-zone span { display: inline-flex; align-items: center; height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid #e5e5e5; background: #fff; color: #0a0a0a; font-size: 12.5px; }
+.kwd-foot .kwd-muted { font-size: 12px; color: #71717A; margin-right: auto; }
+.kwd-track { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 10px; border: 1px solid #0062FF; background: #0062FF; color: #fff; font-size: 13px; font-weight: 500; white-space: nowrap; transition: background-color .3s, border-color .3s, opacity .3s; }
+.kwd-track.is-done { background: #16a34a; border-color: #16a34a; }
