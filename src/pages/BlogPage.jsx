@@ -7,6 +7,7 @@ import Hero from '../components/Hero';
 import CtaBand from '../components/CtaBand';
 import useReveal from '../hooks/useReveal';
 import { useLang } from '../contexts/LangContext';
+import { withBlogCards } from '../content/blog-cards';
 import '../blog.css';
 
 const POST_GRADIENTS = [
@@ -40,7 +41,7 @@ export default function BlogPage() {
   const bh      = t('blog.hero');
   const bcta    = t('blog.cta');
   const cats    = t('blog.categories');
-  const rawPosts = t('blog.posts');
+  const rawPosts = withBlogCards(t('blog.posts'), lang);
   // Sort by dateValue (not array position): the array's own order has to stay
   // stable for the Tolgee live-translation overlay, which merges blog.posts
   // by index (see LangContext.jsx deepMerge) — so newly added posts get
