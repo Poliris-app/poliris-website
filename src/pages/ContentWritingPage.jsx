@@ -7,6 +7,7 @@ import Hero from '../components/Hero';
 import CtaBand from '../components/CtaBand';
 import RelatedLinks from '../components/RelatedLinks';
 import { useLang } from '../contexts/LangContext';
+import { heroH1 } from '../content/hero-h1';
 
 const HL = ({ children }) => <span className="hl">{children}</span>;
 
@@ -663,8 +664,9 @@ const SPOKE_STARTS = [
 ];
 
 export default function ContentWritingPage() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const cwHero = t('contentWriting.hero');
+  const h1 = heroH1(lang, 'content-writing') ?? { pre: cwHero.titlePre, hl: cwHero.titleHl };
   const cwFaqs = t('contentWriting.faqs');
   const cwCta  = t('contentWriting.cta');
   const scoreLabels = t('contentWriting.scoreLabels');
@@ -706,7 +708,7 @@ export default function ContentWritingPage() {
         {/* ── HERO ──────────────────────────────────────────── */}
         <Hero
           eyebrow={cwHero.eyebrow}
-          title={<>{cwHero.titlePre} <HL>{cwHero.titleHl}</HL></>}
+          title={<>{h1.pre} <HL>{h1.hl}</HL></>}
           lead={cwHero.lead}
           primaryCta={cwHero.primaryCta}
           secondaryCta={cwHero.secondaryCta}
