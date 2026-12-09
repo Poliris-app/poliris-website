@@ -10,7 +10,7 @@ import { DOC_CHAPTERS } from '../content/docs-structure';
 import { getChapter, getChapterIndex } from '../content/docs-content';
 import { trackEvent } from '../lib/analytics';
 import { fitDescription } from '../lib/serpWidth';
-import { DOC_SEO_TITLES } from '../content/docs-seo';
+import { DOC_SEO_TITLES, DOC_SEO_DESCRIPTIONS, DOC_H1 } from '../content/docs-seo';
 import { updatedOf } from '../content/docs-updated';
 
 // The authored copy is HTML with entities (&nbsp;, &rsquo;…); a meta
@@ -133,9 +133,13 @@ export default function DocsChapterPage() {
 
   const group = copy.breadcrumb?.[1];
 
-  const description = meta.kind === 'tests'
+  // Hand-written description first (docs-seo.js); the cut-down opening copy
+  // only for a chapter that has none yet.
+  const description = DOC_SEO_DESCRIPTIONS[lang]?.[slug] ?? (meta.kind === 'tests'
     ? summarise([ledeOf(copy.intro)])
-    : summarise((copy.blocks ?? []).map((b) => b.html));
+    : summarise((copy.blocks ?? []).map((b) => b.html)));
+  // A descriptive H1; the short chapter title stays in the sidebar and breadcrumb.
+  const h1 = DOC_H1[lang]?.[slug] ?? copy.title;
   const seoTitle = DOC_SEO_TITLES[lang]?.[slug] ?? `${copy.title} | Poliris Docs`;
   const updated = updatedOf(slug);
   const updatedLabel = formatUpdated(updated, lang);
@@ -168,7 +172,7 @@ export default function DocsChapterPage() {
         <ChapterIcon slug={slug} size="lg" />
         <div>
           {group ? <p className="docs-chapter__eyebrow">{group}</p> : null}
-          <h1 className="docs-h1">{copy.title}</h1>
+          <h1 className="docs-h1">{h1}</h1>
           {updatedLabel ? (
             <p className="docs-chapter__updated">
               {lang === 'fr' ? 'Mis \u00e0 jour le ' : 'Last updated '}
