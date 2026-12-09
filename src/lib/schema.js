@@ -115,7 +115,10 @@ export function websiteNode() {
   return {
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
-    url: `${SITE_URL}/`,
+    // The canonical home page, like Organization.url: the bare root only
+    // redirects (307 to /en/ or /fr/), and site names are read from the
+    // home page's canonical URL.
+    url: canonicalUrl('en', 'home'),
     name: SITE_NAME,
     inLanguage: ['en', 'fr'],
     publisher: { '@id': ORG_ID },
