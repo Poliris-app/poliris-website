@@ -605,6 +605,7 @@ button { cursor: pointer; border: none; background: none; }
   gap: 10px;
   transition: background 0.12s;
 }
+.nav__lang-opt, .nav__mobile-lang-btn { text-decoration: none; box-sizing: border-box; }
 .nav__lang-opt:hover { background: #f5f7fc; }
 .nav__lang-opt.active { color: var(--poliris-blue); font-weight: 600; }
 
