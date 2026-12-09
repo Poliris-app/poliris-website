@@ -86,7 +86,7 @@ export default function AiContentOptimizationFrPage() {
 
   return (
     <div className="bp-page">
-      <Seo page="blog/ai-content-optimization-brand-visibility" type="article" title="Optimiser les contenus avec l'IA : renforcer efficacement la visibilité de votre marque" description="Découvrez des techniques d'optimisation de contenu par l'IA pour améliorer la visibilité de votre marque et toucher le bon public. Apprenez à mieux vous positionner et à convertir efficacement." />
+      <Seo page="blog/ai-content-optimization-brand-visibility" type="article" title="Optimiser ses contenus avec l'IA et gagner en visibilité" description="Des techniques d'optimisation de contenu par l'IA pour renforcer la visibilité de votre marque, toucher le bon public et mieux vous positionner." />
       <Navbar />
 
       <div className="bp-layout">
@@ -141,7 +141,7 @@ export default function AiContentOptimizationFrPage() {
               <span className="bp-dot" />
               <span>23 nov. 2026</span>
             </div>
-            <h1 className="bp-title">Optimiser les contenus avec l'IA pour maximiser la visibilité de votre marque</h1>
+            <h1 className="bp-title">Optimiser vos contenus avec l'IA pour la visibilité de votre marque</h1>
             <p className="bp-deck">L'optimisation de contenu par l'IA consiste à utiliser des outils d'intelligence artificielle pour planifier, produire et améliorer des contenus afin qu'ils obtiennent de meilleures performances sur les moteurs de recherche et atteignent davantage de personnes pertinentes. Pour les spécialistes du marketing digital et du SEO, c'est le moyen le plus direct de transformer des efforts de création de contenu dispersés en une visibilité de marque mesurable.</p>
           </header>
 
