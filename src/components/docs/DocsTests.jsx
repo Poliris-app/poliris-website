@@ -188,7 +188,7 @@ export default function DocsTests({ chapter, slug }) {
         <section id="how-to-read" className="docs-block">
           <h2 className="docs-block__h2" id={anchored.howToReadId}>
             {chapter.howToRead.title}
-            {anchored.howToReadId ? <a className="docs-anchor" href={`#${anchored.howToReadId}`} aria-label={anchorLabel}>#</a> : null}
+            {anchored.howToReadId ? <a className="docs-anchor" href={`#${anchored.howToReadId}`} aria-label={anchorLabel} /> : null}
           </h2>
           <div className="docs-rich" dangerouslySetInnerHTML={{ __html: anchored.howToRead }} />
         </section>
@@ -221,7 +221,7 @@ export default function DocsTests({ chapter, slug }) {
         <section key={cat.id} id={cat.id} className="docs-block">
           <h2 className="docs-block__h2" id={anchored.catIds.get(cat.id) ?? undefined}>
             {cat.title}
-            <a className="docs-anchor" href={`#${anchored.catIds.get(cat.id) ?? cat.id}`} aria-label={anchorLabel}>#</a>
+            <a className="docs-anchor" href={`#${anchored.catIds.get(cat.id) ?? cat.id}`} aria-label={anchorLabel} />
           </h2>
           {cat.groups.map((g) => (
             <div key={g.id} className="docs-tests__group">

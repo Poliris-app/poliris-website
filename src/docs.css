@@ -416,6 +416,9 @@
 :is(h1, h2, h3, h4, h5, h6):hover > .docs-anchor,
 .docs-anchor:focus-visible { opacity: 1; }
 .docs-anchor:hover { color: var(--poliris-blue); }
+/* The "#" is drawn here, not written in the link, so it is not part of the
+   heading text that search engines and AI tools read ("Applying a fix#"). */
+.docs-anchor::before { content: "#"; }
 @media (hover: none) { .docs-anchor { opacity: .35; } }
 
 /* Tables. */
@@ -1009,6 +1012,8 @@
   height: 1px;
   background: var(--border);
 }
+/* The chapter count is drawn from data-count so it is not part of the H2 text. */
+.docs-index__group-title span::before { content: attr(data-count); }
 .docs-index__group-title span {
   padding: 3px 8px;
   border-radius: var(--r-pill);

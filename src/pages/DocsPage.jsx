@@ -77,7 +77,7 @@ export default function DocsPage() {
         <section key={g.label} id={g.label ? groupId(g.label) : undefined} className="docs-index__group">
           {g.label ? (
             <h2 className="docs-index__group-title">
-              {g.label} <span>{g.chapters.length}</span>
+              {g.label}<span aria-hidden="true" data-count={g.chapters.length} />
             </h2>
           ) : null}
           <ul className="docs-index__cards">

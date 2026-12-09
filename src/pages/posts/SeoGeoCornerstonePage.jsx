@@ -139,11 +139,11 @@ export default function SeoGeoCornerstonePage() {
             </div>
             <div className="bp-def-pair">
               <div className="bp-def-cell">
-                <div className="bp-def-label">GEO — Generative Engine Optimization</div>
+                <div className="bp-def-label">GEO: Generative Engine Optimization</div>
                 <p>Refers to the practice of structuring content so AI-powered search engines can accurately interpret, cite, and surface it in generated responses. Unlike traditional ranking, GEO isn't about keyword density. It is about making your content trustworthy and machine-readable enough that an AI engine picks it over a competitor's. GEO earns you a citation inside the answer itself.</p>
               </div>
               <div className="bp-def-cell">
-                <div className="bp-def-label">SEO — Search Engine Optimization</div>
+                <div className="bp-def-label">SEO: Search Engine Optimization</div>
                 <p>SEO forms the structural backbone that makes GEO possible. It relies on technical foundations like clean crawl directives, structured content, and strong site performance. Traditional SEO earns you a blue link.</p>
               </div>
               <div className="bp-def-synergy">
@@ -180,7 +180,7 @@ export default function SeoGeoCornerstonePage() {
             <p>A procurement manager searching for vendor comparisons, or a financial analyst looking for market benchmarks, may never scroll past an AI-generated summary. If your content isn't cited in that summary, you don't exist for that user. This is where GEO's <strong>visibility reach</strong> diverges from classic SEO logic. Traditional SEO earns you a blue link. GEO earns you a citation inside the answer itself. The difference in click-through behavior is significant.</p>
             <p>How does GEO impact traditional SEO? It doesn't replace it. It amplifies the parts that AI engines already reward: clear structure, authoritative signals, and crawlable architecture. Search practitioners note this convergence firsthand, repeatedly circling back to technical foundations as the prerequisite for any AI visibility gain.</p>
             <img className="bp-img" src={`${import.meta.env.BASE_URL}Blogs/Blog-1/fig-1.webp`} alt="Diagram: SEO to GEO signal flow" loading="lazy" width="1408" height="768" />
-            <p className="bp-img-caption">Fig. 1 — How technical SEO signals cascade into AI citation outcomes</p>
+            <p className="bp-img-caption">Fig. 1: How technical SEO signals cascade into AI citation outcomes</p>
             <div className="bp-note">
               <div className="bp-note-label">Expert Tip</div>
               <p>Don't optimize for GEO in isolation. AI citation rates improve fastest when your technical SEO fundamentals are already sound. Think of GEO as the top floor of a building, and technical SEO as the foundation it stands on. The Poliris platform is built around this relationship. Its GEO monitoring dashboard tracks brand visibility and AI citation rates across ChatGPT, Gemini, and Perplexity, while its technical auditing layer monitors the crawl-level signals that make those citations possible.</p>
@@ -195,7 +195,7 @@ export default function SeoGeoCornerstonePage() {
             </div>
             <p><strong>AI web crawlers don't read your content the way a human does.</strong> They parse structure, follow directives, and extract meaning from signals you may not even see. Understanding this changes how you build for visibility. <strong>AI web crawlers</strong> are automated programs that fetch web pages, process their content, and feed that data into large language models. Unlike traditional search bots, they don't just index keywords. They assess semantic context, heading hierarchy, and machine-readable markup to decide what a page actually means.</p>
             <img className="bp-img" src={`${import.meta.env.BASE_URL}Blogs/Blog-1/fig-2.webp`} alt="Illustration: AI crawler parsing page structure" loading="lazy" width="1406" height="651" />
-            <p className="bp-img-caption">Fig. 2 — What an AI crawler sees vs. what a browser renders</p>
+            <p className="bp-img-caption">Fig. 2: What an AI crawler sees vs. what a browser renders</p>
             <h3>How This Affects GEO Indexing and Ranking</h3>
             <p><strong>GEO indexing</strong> works differently from standard search indexing. AI engines don't just store a URL. They extract claims, entities, and facts, then rank them by credibility and clarity. <strong>AI ranking impact</strong> depends heavily on how well your page is structured for extraction. A page buried in JavaScript or missing clean heading tags is essentially invisible to these systems. Consider two competing blog posts on the same topic: the one with explicit H2 definitions and schema markup gets cited by Perplexity. The one without gets ignored entirely. In practice, crawlability is a precondition for AI citation. That's why GEO needs SEO as its technical foundation, not as an afterthought.</p>
             <h3>Optimizing for AI Crawlers</h3>
