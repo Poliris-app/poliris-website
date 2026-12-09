@@ -1,4 +1,4 @@
-# Legal Notice
+# Legal Notice for poliris.io
 
 *Last updated: October 13, 2026*
 
