@@ -330,6 +330,13 @@ function Plans({ plans }) {
   );
 }
 
+// Headline typography: hyphenated words never split across lines, and a
+// French colon never starts a line.
+const keepTogether = (text) => String(text)
+  .replace(/ :/g, ' :')
+  .split(/(\S+-\S+)/)
+  .map((part, i) => (i % 2 ? <span key={i} className="bp-nowrap">{part}</span> : part));
+
 export default function PolirisComparisonArticle({ content: c }) {
   const { lang } = useLang();
   const { ui } = c;
@@ -494,7 +501,7 @@ export default function PolirisComparisonArticle({ content: c }) {
               {/* One line of text: "Comparison · Poliris Team · updated …". The byline matches the BlogPosting author. */}
               <span><span className="bp-category">{ui.category}</span> · {ui.author} · {ui.updated}</span>
             </div>
-            <h1 className="bp-title">{c.hero.title}</h1>
+            <h1 className="bp-title">{keepTogether(c.hero.title)}</h1>
             {/* First line is the source's tagline (blue italic, no full stop). */}
             {c.hero.deck.map((p, i) => <p key={p} className={i === 0 ? 'bpc-tag' : 'bp-deck'}>{p}</p>)}
             <Kpis items={c.hero.kpis} label={c.hero.kpisLabel} />
