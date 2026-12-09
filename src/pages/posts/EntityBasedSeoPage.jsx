@@ -8,6 +8,7 @@ import '../../blog-post.css';
 import RelatedLinks from '../../components/RelatedLinks';
 
 const SECTIONS = [
+  { id: 's-definition', label: 'What Is Entity-Based SEO?' },
   { id: 's-shift',      label: 'Entity-Based vs. Traditional SEO' },
   { id: 's-kg',         label: 'Knowledge Graph Optimization' },
   { id: 's-llms',       label: 'Semantic Entities & LLMs' },
@@ -60,7 +61,7 @@ export default function EntityBasedSeoPage() {
 
   return (
     <div className="bp-page">
-      <Seo page="blog/entity-based-seo" type="article" title="Entity-Based SEO: Moving from Strings to Things | Poliris" description="Stop tracking keyword density. Learn how to map content to Knowledge Graph nodes, pass NER frameworks, and secure RAG citations in the AI era." />
+      <Seo page="blog/entity-based-seo" type="article" title="Entity-Based SEO: What It Is and How It Works | Poliris" description="Entity-based SEO optimizes for things, not strings: the people, products and places search engines and AI models recognize. What it is and how to start." />
       <Navbar />
 
       <div className="bp-layout">
@@ -115,19 +116,49 @@ export default function EntityBasedSeoPage() {
               <span className="bp-dot" />
               <span>Jul 7, 2026</span>
             </div>
-            <h1 className="bp-title">The Rise of Entity-Based SEO: From Strings to Things in the AI Era</h1>
-            <p className="bp-deck"><strong>Semantic SEO</strong> means building content around meaning, entities, and how they link, not around single keywords. Search engines no longer just match words. They work out what you mean. <a target="_blank" rel="noopener" href="https://developers.google.com/knowledge-graph">Google's Knowledge Graph</a> links people, places, and ideas into one map of meaning. That shift is how AI has changed search. And it hurts. Plans built on keyword density and backlink counts are losing ground to systems that reward <strong>entity resolution</strong> and context. If your content doesn't map to a known entity, <strong>neural search</strong> can barely see it. This post covers the <strong>evolution</strong> of search from matching strings to matching meaning. Once you see that shift, you know where to spend your effort next. You don't need to drop what works. You need to extend it before your rivals do.</p>
+            <h1 className="bp-title">Entity-Based SEO: From Strings to Things in the AI Era</h1>
+            <p className="bp-deck">Entity-based SEO means building pages around entities, the real people, products, places and ideas that search engines and AI models recognize, rather than around keyword strings. You name each entity clearly, show how it relates to others, mark it up with structured data and tie it to known references such as Wikidata.</p>
           </header>
+
+          <div className="bp-section">
+            <p><strong>Semantic SEO</strong> means building content around meaning, entities, and how they link, not around single keywords. Search engines no longer just match words. They work out what you mean. <a target="_blank" rel="noopener" href="https://developers.google.com/knowledge-graph">Google's Knowledge Graph</a> links people, places, and ideas into one map of meaning. That shift is how AI has changed search. And it hurts. Plans built on keyword density and backlink counts are losing ground to systems that reward <strong>entity resolution</strong> and context. If your content doesn't map to a known entity, <strong>neural search</strong> can barely see it. This post covers the <strong>evolution</strong> of search from matching strings to matching meaning. Once you see that shift, you know where to spend your effort next. You don't need to drop what works. You need to extend it before your rivals do.</p>
+          </div>
 
           <div className="bp-note">
             <div className="bp-note-label">Expert Tip</div>
             <p>The clearest sign that <strong>user intent</strong> now beats keyword counts is <a target="_blank" rel="noopener" href="https://blog.google/products-and-platforms/products/search/search-language-understanding-bert/">Google's BERT launch</a>. With BERT, Google began to read the whole sentence, not just single words. That made the links between entities a core ranking signal, not a small tweak.</p>
           </div>
 
+          <section className="bp-section" id="s-definition" style={{ scrollMarginTop: '90px' }}>
+            <div className="bp-section-header">
+              <span className="bp-num">01</span>
+              <h2>What Is Entity-Based SEO?</h2>
+            </div>
+            <p><strong>Entity-based SEO is the practice of optimizing a page for the things it is about, not for the words it repeats.</strong> An entity is anything a search engine can identify on its own: a person, a company, a product, a place or an idea. Search engines and AI models store entities as nodes in a graph and connect them through relationships, so a page that names its entities clearly and ties them to known references is easier to understand and to cite.</p>
+            <div className="bp-table-wrap">
+              <table className="bp-table">
+                <thead>
+                  <tr>
+                    <th>Aspect</th>
+                    <th>Keyword-based SEO (strings)</th>
+                    <th>Entity-based SEO (things)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Unit of meaning</strong></td><td>A string of characters</td><td>A real thing: a person, product, place or idea</td></tr>
+                  <tr><td><strong>How a match is found</strong></td><td>Counting words and how close they sit</td><td>Working out which real thing the query is about</td></tr>
+                  <tr><td><strong>What helps a page</strong></td><td>Exact-match phrases and keyword density</td><td>Clear names, related entities and structured data</td></tr>
+                  <tr><td><strong>Reference points</strong></td><td>Nothing beyond the page itself</td><td>Knowledge Graph and Wikidata entries</td></tr>
+                  <tr><td><strong>Who reads it</strong></td><td>Ranking algorithms</td><td>Search engines and the AI models that write answers</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
           {/* 01 */}
           <section className="bp-section" id="s-shift" style={{ scrollMarginTop: '90px' }}>
             <div className="bp-section-header">
-              <span className="bp-num">01</span>
+              <span className="bp-num">02</span>
               <h2>Entity-Based SEO vs. Traditional SEO: The Structural Shift</h2>
             </div>
             <p><strong>Traditional SEO treats every query as a string of characters to match.</strong> Semantic SEO treats it as a question from a real person, with a goal and a clear meaning. That sounds like a small change. In practice, it changes how you build every page.</p>
@@ -151,7 +182,7 @@ export default function EntityBasedSeoPage() {
           {/* 02 */}
           <section className="bp-section" id="s-kg" style={{ scrollMarginTop: '90px' }}>
             <div className="bp-section-header">
-              <span className="bp-num">02</span>
+              <span className="bp-num">03</span>
               <h2>Knowledge Graph Optimization for Search Visibility</h2>
             </div>
             <p>Knowledge graphs decide which entities Google treats as trusted facts. When Google's <strong>knowledge graph</strong> links your brand, product, or idea to trusted outside sources, your content gains <strong>semantic authority</strong>. Keyword density alone can't give you that. Think of how research papers cite each other: the more trusted sources point to your entity, the more it is trusted.</p>
@@ -175,7 +206,7 @@ export default function EntityBasedSeoPage() {
           {/* 03 */}
           <section className="bp-section" id="s-llms" style={{ scrollMarginTop: '90px' }}>
             <div className="bp-section-header">
-              <span className="bp-num">03</span>
+              <span className="bp-num">04</span>
               <h2>How Semantic Entities Shape Content Strategy for LLMs</h2>
             </div>
             <p><strong>Large language models don't read pages the way search crawlers do.</strong> They find the named entities, map how they link, and then score your content against what they already know. That changes how you should write. <strong>Semantic entities</strong> are the base of this process. An LLM doesn't see "New York attorney" as just a string. It sees "New York" as a place and "attorney" as a job. Then it links both to legal services, based on what it learned in training. Your content plan should match that structure, not fight it.</p>
@@ -186,7 +217,7 @@ export default function EntityBasedSeoPage() {
           {/* 04 */}
           <section className="bp-section" id="s-implement" style={{ scrollMarginTop: '90px' }}>
             <div className="bp-section-header">
-              <span className="bp-num">04</span>
+              <span className="bp-num">05</span>
               <h2>Implementing Semantic SEO: Steps &amp; Tools</h2>
             </div>
             <p>Moving to entity-based SEO feels less scary once you break it into clear steps. The right <strong>migration steps</strong> go in order: check what you have, fix what's broken, then build out links to trusted entities.</p>
@@ -205,7 +236,7 @@ export default function EntityBasedSeoPage() {
           {/* 05 */}
           <section className="bp-section" id="s-faq" style={{ scrollMarginTop: '90px' }}>
             <div className="bp-section-header">
-              <span className="bp-num">05</span>
+              <span className="bp-num">06</span>
               <h2>Frequently Asked Questions</h2>
             </div>
             <p>Semantic SEO puzzles even seasoned pros. Here are short answers to the questions we hear most.</p>
