@@ -8,6 +8,7 @@ import '../../blog-post.css';
 import RelatedLinks from '../../components/RelatedLinks';
 
 const SECTIONS = [
+  { id: 's-definition', label: 'Qu’est-ce que le SEO orienté entités ?' },
   { id: 's-shift',      label: 'SEO sémantique vs. SEO traditionnel' },
   { id: 's-kg',         label: 'Optimisation du Knowledge Graph' },
   { id: 's-llms',       label: 'Entités sémantiques & LLM' },
@@ -60,7 +61,7 @@ export default function EntityBasedSeoFrPage() {
 
   return (
     <div className="bp-page">
-      <Seo page="blog/entity-based-seo" type="article" title="SEO orienté entités : des chaînes aux choses | Poliris" description="Oubliez la densité de mots-clés : reliez votre contenu au Knowledge Graph, passez les modèles NER et obtenez des citations RAG grâce à l'IA." />
+      <Seo page="blog/entity-based-seo" type="article" title="SEO orienté entités : définition et méthode | Poliris" description="Le SEO orienté entités optimise pour des choses, pas des chaînes&nbsp;: personnes, produits et lieux que reconnaissent Google et les IA. Définition et méthode." />
       <Navbar />
 
       <div className="bp-layout">
@@ -115,19 +116,49 @@ export default function EntityBasedSeoFrPage() {
               <span className="bp-dot" />
               <span>7 juil. 2026</span>
             </div>
-            <h1 className="bp-title">L'essor du SEO orienté entités à l'ère de l'IA</h1>
-            <p className="bp-deck">Le <strong>SEO sémantique</strong> consiste à optimiser le contenu autour du sens, des entités et des relations plutôt que de chaînes de mots-clés isolées. Les moteurs de recherche n'associent plus des mots, ils résolvent des concepts. Le <a target="_blank" rel="noopener" href="https://developers.google.com/knowledge-graph">Knowledge Graph de Google</a> relie des entités comme des personnes, des lieux et des idées au sein d'une carte structurée du sens. Ce basculement est au cœur de l'impact de l'ère de l'IA sur la recherche. Le point de friction est bien réel pour la plupart des spécialistes SEO : les stratégies bâties sur la densité de mots-clés et le volume de backlinks perdent du terrain face à des systèmes qui récompensent la <strong>résolution d'entités</strong> et la pertinence contextuelle. Si votre contenu ne se rattache pas à un nœud d'entité reconnu, il est quasiment invisible pour les systèmes de <strong>recherche neuronale</strong> modernes. Cette section pose le cadre de l'<strong>évolution</strong> de la recherche, du string-matching au meaning-matching. Comprendre ce basculement vous indique exactement où investir vos efforts d'optimisation ensuite. L'objectif n'est pas d'abandonner ce qui fonctionne, mais de l'étendre au territoire sémantique avant que vos concurrents ne le fassent.</p>
+            <h1 className="bp-title">Le SEO orienté entités&nbsp;: des chaînes aux choses</h1>
+            <p className="bp-deck">Le SEO orienté entités consiste à construire vos pages autour d’entités, les personnes, produits, lieux et idées que les moteurs de recherche et les modèles d’IA reconnaissent, plutôt qu’autour de chaînes de mots-clés. Vous nommez chaque entité clairement, montrez ses liens avec les autres, la balisez avec des données structurées et la reliez à des références connues comme Wikidata.</p>
           </header>
+
+          <div className="bp-section">
+            <p>Le <strong>SEO sémantique</strong> consiste à optimiser le contenu autour du sens, des entités et des relations plutôt que de chaînes de mots-clés isolées. Les moteurs de recherche n'associent plus des mots, ils résolvent des concepts. Le <a target="_blank" rel="noopener" href="https://developers.google.com/knowledge-graph">Knowledge Graph de Google</a> relie des entités comme des personnes, des lieux et des idées au sein d'une carte structurée du sens. Ce basculement est au cœur de l'impact de l'ère de l'IA sur la recherche. Le point de friction est bien réel pour la plupart des spécialistes SEO : les stratégies bâties sur la densité de mots-clés et le volume de backlinks perdent du terrain face à des systèmes qui récompensent la <strong>résolution d'entités</strong> et la pertinence contextuelle. Si votre contenu ne se rattache pas à un nœud d'entité reconnu, il est quasiment invisible pour les systèmes de <strong>recherche neuronale</strong> modernes. Cette section pose le cadre de l'<strong>évolution</strong> de la recherche, du string-matching au meaning-matching. Comprendre ce basculement vous indique exactement où investir vos efforts d'optimisation ensuite. L'objectif n'est pas d'abandonner ce qui fonctionne, mais de l'étendre au territoire sémantique avant que vos concurrents ne le fassent.</p>
+          </div>
 
           <div className="bp-note">
             <div className="bp-note-label">Conseil d'expert</div>
             <p>Le signal le plus clair que l'<strong>intention de l'utilisateur</strong> a supplanté la fréquence des mots-clés est le <a target="_blank" rel="noopener" href="https://blog.google/products-and-platforms/products/search/search-language-understanding-bert/">déploiement de BERT par Google</a>, qui a commencé à privilégier le contexte de la phrase entière plutôt que les tokens de requête pris isolément. Cette décision architecturale a fait des relations entre entités un signal de classement de premier plan, et non un simple raffinement secondaire.</p>
           </div>
 
+          <section className="bp-section" id="s-definition" style={{ scrollMarginTop: '90px' }}>
+            <div className="bp-section-header">
+              <span className="bp-num">01</span>
+              <h2>Qu’est-ce que le SEO orienté entités&nbsp;?</h2>
+            </div>
+            <p><strong>Le SEO orienté entités consiste à optimiser une page pour les choses dont elle parle, et non pour les mots qu’elle répète.</strong> Une entité est tout ce qu’un moteur de recherche peut identifier en tant que tel&nbsp;: une personne, une entreprise, un produit, un lieu ou une idée. Les moteurs de recherche et les modèles d’IA stockent les entités comme des nœuds d’un graphe reliés par des relations&nbsp;; une page qui nomme clairement ses entités et les rattache à des références connues est donc plus facile à comprendre et à citer.</p>
+            <div className="bp-table-wrap">
+              <table className="bp-table">
+                <thead>
+                  <tr>
+                    <th>Critère</th>
+                    <th>SEO par mots-clés (chaînes)</th>
+                    <th>SEO orienté entités (choses)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Unité de sens</strong></td><td>Une chaîne de caractères</td><td>Une chose réelle&nbsp;: personne, produit, lieu ou idée</td></tr>
+                  <tr><td><strong>Comment la correspondance se fait</strong></td><td>En comptant les mots et leur proximité</td><td>En identifiant la chose réelle visée par la requête</td></tr>
+                  <tr><td><strong>Ce qui aide une page</strong></td><td>Expressions exactes et densité de mots-clés</td><td>Noms clairs, entités liées et données structurées</td></tr>
+                  <tr><td><strong>Points de référence</strong></td><td>Rien au-delà de la page</td><td>Entrées du Knowledge Graph et de Wikidata</td></tr>
+                  <tr><td><strong>Qui la lit</strong></td><td>Les algorithmes de classement</td><td>Les moteurs de recherche et les modèles d’IA qui rédigent les réponses</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
           {/* 01 */}
           <section className="bp-section" id="s-shift" style={{ scrollMarginTop: '90px' }}>
             <div className="bp-section-header">
-              <span className="bp-num">01</span>
+              <span className="bp-num">02</span>
               <h2>SEO orienté entités vs. SEO traditionnel : le basculement structurel</h2>
             </div>
             <p><strong>Le SEO traditionnel traite chaque requête comme une chaîne de caractères à faire correspondre.</strong> Le SEO sémantique la traite comme une question posée par une personne, avec un contexte, une intention et un sens précis. Cette distinction paraît simple. En pratique, elle change tout dans la façon de construire du contenu.</p>
@@ -151,7 +182,7 @@ export default function EntityBasedSeoFrPage() {
           {/* 02 */}
           <section className="bp-section" id="s-kg" style={{ scrollMarginTop: '90px' }}>
             <div className="bp-section-header">
-              <span className="bp-num">02</span>
+              <span className="bp-num">03</span>
               <h2>Optimisation du Knowledge Graph pour la visibilité de recherche</h2>
             </div>
             <p>Les knowledge graphs déterminent quelles entités Google traite comme des sources de vérité vérifiées et faisant autorité. Lorsque le <strong>knowledge graph</strong> de Google relie votre marque, votre produit ou votre concept à des références externes confirmées, votre contenu gagne une <strong>autorité sémantique</strong> que la seule densité de mots-clés ne peut produire. Pensez-y comme à un réseau de citations dans l'édition académique : plus des sources crédibles pointent vers votre entité, plus elle devient digne de confiance.</p>
@@ -175,7 +206,7 @@ export default function EntityBasedSeoFrPage() {
           {/* 03 */}
           <section className="bp-section" id="s-llms" style={{ scrollMarginTop: '90px' }}>
             <div className="bp-section-header">
-              <span className="bp-num">03</span>
+              <span className="bp-num">04</span>
               <h2>Comment les entités sémantiques façonnent la stratégie de contenu pour les LLM</h2>
             </div>
             <p><strong>Les grands modèles de langage ne lisent pas les pages comme le font les robots d'indexation de recherche.</strong> Ils extraient du sens en identifiant des entités nommées, en cartographiant les relations entre elles, puis en évaluant votre contenu par rapport à leurs modèles de connaissance internes. Ce basculement change tout dans votre façon d'écrire. Les <strong>entités sémantiques</strong> sont le fondement de ce processus. Un LLM ne traite pas la chaîne « avocat de New York ». Il reconnaît « New York » comme une entité géopolitique et « avocat » comme un rôle professionnel. Puis il relie les deux aux services juridiques via des associations apprises pendant l'entraînement. Votre stratégie de contenu doit épouser cette structure, pas la combattre.</p>
@@ -186,7 +217,7 @@ export default function EntityBasedSeoFrPage() {
           {/* 04 */}
           <section className="bp-section" id="s-implement" style={{ scrollMarginTop: '90px' }}>
             <div className="bp-section-header">
-              <span className="bp-num">04</span>
+              <span className="bp-num">05</span>
               <h2>Mettre en œuvre le SEO sémantique : étapes &amp; outils</h2>
             </div>
             <p>Migrer vers un SEO orienté entités paraît moins intimidant une fois découpé en une séquence claire. Les bonnes <strong>étapes de migration</strong> suivent un ordre logique : auditer l'existant, restructurer ce qui est cassé, puis construire vers l'extérieur en direction de connexions d'entités vérifiées.</p>
@@ -205,7 +236,7 @@ export default function EntityBasedSeoFrPage() {
           {/* 05 */}
           <section className="bp-section" id="s-faq" style={{ scrollMarginTop: '90px' }}>
             <div className="bp-section-header">
-              <span className="bp-num">05</span>
+              <span className="bp-num">06</span>
               <h2>Questions fréquentes</h2>
             </div>
             <p>Le SEO sémantique déroute même les praticiens expérimentés. Voici des réponses directes aux questions qui reviennent le plus souvent.</p>

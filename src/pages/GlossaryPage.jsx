@@ -9,6 +9,20 @@ import CtaBand from '../components/CtaBand';
 import useReveal from '../hooks/useReveal';
 import { useLang } from '../contexts/LangContext';
 import '../glossary.css';
+import HubIntro from '../components/HubIntro';
+
+// Terms that have a full guide on the blog. Keyed by the term as shown; if
+// the term is renamed in Tolgee the link simply stops showing.
+const TERM_GUIDES = {
+  en: {
+    'Entity / Named Entity': 'Read the guide: entity-based SEO',
+    'Knowledge Graph': 'Read the guide: entity-based SEO',
+  },
+  fr: {
+    'Entité / Entité Nommée': 'Lire le guide : le SEO orienté entités',
+    'Graphe de Connaissances': 'Lire le guide : le SEO orienté entités',
+  },
+};
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
@@ -80,6 +94,7 @@ export default function GlossaryPage() {
 
         <section className="gloss-sec">
           <div className="gloss-wrap">
+            <HubIntro hub="glossary" />
 
             {/* Toolbar */}
             <div className="gloss-toolbar">
@@ -139,6 +154,9 @@ export default function GlossaryPage() {
                   {/* h2 with an id so each term can be linked and cited (#slug). Same class, same look. */}
                   <h2 className="gloss-term" id={termSlug(term.term)}>{term.term}</h2>
                   <p className="gloss-def">{term.def}</p>
+                  {TERM_GUIDES[lang]?.[term.term] && (
+                    <a className="gloss-guide" href={`/${lang}/blog/entity-based-seo`}>{TERM_GUIDES[lang][term.term]}</a>
+                  )}
                 </div>
               )) : (
                 <p className="gloss-empty">{t('glossary.noResults')}</p>

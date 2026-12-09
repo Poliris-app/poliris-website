@@ -140,12 +140,15 @@
   display: inline-block;
   flex-shrink: 0;
 }
+.bp-nowrap { white-space: nowrap; }
+
 .bp-title {
   font-family: var(--manrope);
   font-size: clamp(2rem, 4.5vw, 3rem);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.035em;
+  text-wrap: balance; /* even lines, no single word left on the last one */
   color: #0d1020;
   margin-bottom: 1.25rem;
 }

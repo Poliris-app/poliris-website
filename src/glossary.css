@@ -183,6 +183,16 @@
   line-height: 1.65;
   margin: 0;
 }
+.gloss-guide {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--poliris-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.gloss-guide:hover { color: #0d1020; }
 .gloss-def em {
   font-style: italic;
   color: var(--poliris-blue);

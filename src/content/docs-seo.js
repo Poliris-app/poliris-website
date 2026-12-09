@@ -139,3 +139,30 @@ export const DOC_H1 = {
     'whats-new': 'Nouveautés de Poliris : mises à jour du produit',
   },
 };
+
+// What the reader will be able to do after the chapter, shown in a note
+// between the H1 and the opening paragraph. Opens with DOC_OPENER_LABEL.
+export const DOC_OPENER_LABEL = { en: 'In this chapter', fr: 'Dans ce chapitre' };
+
+export const DOC_OPENERS = {
+  en: {
+    'key-concepts': 'you will learn the terms used on almost every Poliris screen, such as workspaces, projects, prompts and credits, and how they fit together.',
+    credits: 'you will learn how the monthly credit pool works, what each plan includes, which actions use credits and where to follow your usage.',
+    keywords: 'you will learn how to set up keyword tracking for a trading zone, read where you and your competitors rank on Google and find new searches to add.',
+    content: 'you will learn how to write a new article, improve an existing page and plan a series of articles with Poliris.',
+    citations: 'you will learn how to see which websites AI assistants rely on for your prompts and decide what to do with each one so your brand gets cited.',
+    'poli-ai': 'you will learn how to ask Poli AI about your audits in plain language, get charts from your project data and have it prepare fixes.',
+    glossary: 'you can look up any word you meet in Poliris or in GEO and AI search and get a short definition.',
+    'whats-new': 'you can see what changed in Poliris recently, newest first, so you know which features are new before you use them.',
+  },
+  fr: {
+    'key-concepts': 'vous apprendrez les termes présents sur presque tous les écrans de Poliris, comme les espaces de travail, les projets, les prompts et les crédits, et leurs liens.',
+    credits: 'vous apprendrez comment fonctionne l’enveloppe mensuelle de crédits, ce que comprend chaque forfait, ce qui consomme des crédits et où suivre votre consommation.',
+    keywords: 'vous apprendrez à suivre des mots-clés dans une zone commerciale, à lire où vous et vos concurrents vous positionnez sur Google et à trouver de nouvelles recherches.',
+    content: 'vous apprendrez à rédiger un nouvel article, à améliorer une page existante et à planifier une série d’articles avec Poliris.',
+    citations: 'vous apprendrez à voir sur quels sites s’appuient les assistants IA pour vos prompts et à décider quoi faire avec chacun pour que votre marque soit citée.',
+    'poli-ai': 'vous apprendrez à interroger Poli AI sur vos audits en langage courant, à obtenir des graphiques à partir des données du projet et à lui faire préparer des correctifs.',
+    glossary: 'vous trouverez la définition courte de chaque terme rencontré dans Poliris ou dans le GEO et la recherche IA.',
+    'whats-new': 'vous verrez les dernières évolutions de Poliris, de la plus récente à la plus ancienne, pour savoir quelles fonctionnalités sont nouvelles.',
+  },
+};

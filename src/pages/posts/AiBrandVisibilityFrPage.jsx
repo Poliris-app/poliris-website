@@ -70,7 +70,7 @@ export default function AiBrandVisibilityFrPage() {
 
   return (
     <div className="bp-page">
-      <Seo page="blog/ai-brand-visibility-strategies" type="article" title="Visibilité de marque IA : les stratégies qui marchent" description="Des stratégies concrètes pour renforcer la visibilité de votre marque dans les moteurs de recherche IA et les réponses des assistants." />
+      <Seo page="blog/ai-brand-visibility-strategies" type="article" title="Visibilité de marque IA : être cité par les IA | Poliris" description="La visibilité de marque IA mesure à quelle fréquence ChatGPT, Gemini et Perplexity citent votre marque. Définition, mesure et leviers pour l’améliorer." />
       <Navbar />
 
       <div className="bp-layout">
@@ -125,14 +125,14 @@ export default function AiBrandVisibilityFrPage() {
               <span className="bp-dot" />
               <span>13 oct. 2026</span>
             </div>
-            <h1 className="bp-title">Libérer la visibilité de marque IA : des stratégies qui fonctionnent</h1>
-            <p className="bp-deck">La visibilité de marque IA désigne la capacité d'une marque à apparaître dans les résultats de recherche alimentés par l'IA, les moteurs de recommandation et les plateformes de contenu. C'est la mesure qui indique si les systèmes d'IA reconnaissent, font ressortir et privilégient votre marque lorsque les consommateurs posent des questions ou cherchent des solutions. Y parvenir exige plus qu'un bon contenu, cela demande une mise en œuvre stratégique d'outils conçus pour l'ère de l'IA.</p>
+            <h1 className="bp-title">Visibilité de marque IA&nbsp;: être cité par les assistants IA</h1>
+            <p className="bp-deck">La visibilité de marque IA désigne la fréquence à laquelle les assistants IA comme ChatGPT, Gemini et Perplexity mentionnent votre marque quand on les interroge sur votre marché, et les sources qu’ils citent. Pour l’améliorer, mesurez votre présence, corrigez ce qui empêche les robots IA de lire votre site et publiez des pages qui répondent clairement aux questions des acheteurs.</p>
           </header>
 
           {/* Intro */}
           <div className="bp-section">
             <p>La plupart des professionnels du marketing investissent déjà dans la notoriété de marque, et pourtant beaucoup voient leur visibilité chuter à mesure que les réponses générées par l'IA remplacent les résultats de recherche traditionnels. C'est là le cœur du problème.</p>
-            <p>Le marketing IA permet de combler cet écart. Les marques qui intègrent de puissantes capacités d'IA dans leurs workflows, la surveillance, l'optimisation du contenu. Le ciblage d'audience, surpassent systématiquement celles qui traitent l'IA comme un simple ajout plutôt que comme une fondation.</p>
+            <p>Ce guide couvre l’ensemble du sujet&nbsp;: ce qu’est la visibilité de marque IA, comment la mesurer et quelles stratégies la font progresser. Pour le seul volet contenu, consultez <Link to={`/${lang}/blog/ai-content-optimization-brand-visibility`}>comment optimiser vos contenus pour que les assistants IA les citent</Link>.</p>
           </div>
 
           {/* 01 */}
