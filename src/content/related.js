@@ -14,7 +14,7 @@
 export const RELATED = {
   visibility: {
     docs: ['ai-reputation', 'citations', 'glossary'],
-    posts: ['ai-brand-visibility-strategies', 'entity-based-seo', 'death-of-traditional-search-geo-priority'],
+    posts: ['ai-brand-visibility-strategies', 'ai-content-optimization-brand-visibility', 'entity-based-seo'],
   },
   sentiment: {
     docs: ['ai-reputation', 'key-concepts'],
@@ -30,7 +30,7 @@ export const RELATED = {
   },
   'content-writing': {
     docs: ['content', 'keywords'],
-    posts: ['beyond-keywords-ai-content-generation', 'blueprint-for-high-visibility-content', 'ai-content-optimization-brand-visibility'],
+    posts: ['ai-content-optimization-brand-visibility', 'ai-brand-visibility-strategies', 'beyond-keywords-ai-content-generation'],
   },
   pricing: {
     docs: ['credits', 'getting-started'],
@@ -65,7 +65,7 @@ export const RELATED = {
   'blog/ai-brand-visibility-strategies': {
     product: 'visibility',
     docs: ['ai-reputation'],
-    posts: ['death-of-traditional-search-geo-priority', 'entity-based-seo'],
+    posts: ['ai-content-optimization-brand-visibility', 'death-of-traditional-search-geo-priority', 'entity-based-seo'],
   },
   'blog/poliris-comparison': {
     product: 'pricing',
@@ -75,6 +75,6 @@ export const RELATED = {
   'blog/ai-content-optimization-brand-visibility': {
     product: 'content-writing',
     docs: ['content'],
-    posts: ['beyond-keywords-ai-content-generation', 'blueprint-for-high-visibility-content'],
+    posts: ['ai-brand-visibility-strategies', 'beyond-keywords-ai-content-generation', 'blueprint-for-high-visibility-content'],
   },
 };
