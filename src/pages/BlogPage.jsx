@@ -8,6 +8,7 @@ import CtaBand from '../components/CtaBand';
 import useReveal from '../hooks/useReveal';
 import { useLang } from '../contexts/LangContext';
 import { withBlogCards } from '../content/blog-cards';
+import HubIntro from '../components/HubIntro';
 import '../blog.css';
 
 const POST_GRADIENTS = [
@@ -78,6 +79,7 @@ export default function BlogPage() {
 
         <section className="blog-sec">
           <div className="blog-wrap">
+            <HubIntro hub="blog" />
 
             {/* Filter bar */}
             <div className="blog-filter-bar">
