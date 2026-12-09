@@ -149,7 +149,7 @@ export default function SiteOverviewMockup() {
           <div className="som-head-left">
             <h2 className="som-h2">{d.siteOverview}</h2>
             <div className="som-url-row">
-              <a className="som-url">www.sony.com</a>
+              <span className="som-url">www.sony.com</span>
               <IconExternal />
               <span className="som-sep">·</span>
               <span className="som-brand">Sony</span>
@@ -293,7 +293,7 @@ export default function SiteOverviewMockup() {
                   <SegmentedRatingBar activeIndex={0} fraction={0.4} weights={[26.7, 40, 33.3]} labels={ratingLabels} />
                 </li>
               </ul>
-              <a className="som-see-more">{d.seeMore} →</a>
+              <span className="som-see-more">{d.seeMore} →</span>
             </div>
           </div>
 
