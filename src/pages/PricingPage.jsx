@@ -1044,7 +1044,7 @@ export default function PricingPage() {
       <div className="pricing-wrap">
 
         <div className="pricing-title-wrap">
-          <h1 className="eyebrow">{p.hero.eyebrow}</h1>
+          <h1 className="eyebrow">{t('pricingH1')}</h1>
         </div>
 
         {/* Title and lead follow the view: the brand copy from pricing.hero,
