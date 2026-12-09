@@ -1044,6 +1044,8 @@ button { cursor: pointer; border: none; background: none; }
   letter-spacing: -0.02em;
   color: #000;
   margin: 0 0 22px;
+  /* Even lines: no single word left alone on the last line. */
+  text-wrap: balance;
 }
 /* The French headline is about a quarter wider than the English one
    ("La plateforme d’intelligence de recherche"), so it needs its own,
