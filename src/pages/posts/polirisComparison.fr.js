@@ -395,7 +395,7 @@ export default {
         ['AthenaHQ, documentation', 'https://docs.athenahq.ai/guides/site-health.md'],
         ['Lumar, tarifs', 'https://lumar.io/pricing/'],
         ['Sitebulb, tarifs', 'https://sitebulb.com/subscriptions/pricing/index/'],
-        ['Similarweb, tarifs', 'https://www.similarweb.com/corp/pricing-homepage/'],
+        ['Similarweb, tarifs', 'https://www.similarweb.com/corp/pricing/'],
         ['Scrunch', 'https://scrunch.com/faqs/category/pricing'],
         ['Meteoria', 'https://meteoria.ai/'],
         ['GetMint, documentation', 'https://docs.getmint.ai/docs'],
