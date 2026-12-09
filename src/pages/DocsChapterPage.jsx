@@ -10,7 +10,7 @@ import { DOC_CHAPTERS } from '../content/docs-structure';
 import { getChapter, getChapterIndex } from '../content/docs-content';
 import { trackEvent } from '../lib/analytics';
 import { fitDescription } from '../lib/serpWidth';
-import { DOC_SEO_TITLES, DOC_SEO_DESCRIPTIONS, DOC_H1 } from '../content/docs-seo';
+import { DOC_SEO_TITLES, DOC_SEO_DESCRIPTIONS, DOC_H1, DOC_OPENERS, DOC_OPENER_LABEL } from '../content/docs-seo';
 import { updatedOf } from '../content/docs-updated';
 
 // The authored copy is HTML with entities (&nbsp;, &rsquo;…); a meta
@@ -140,6 +140,8 @@ export default function DocsChapterPage() {
     : summarise((copy.blocks ?? []).map((b) => b.html)));
   // A descriptive H1; the short chapter title stays in the sidebar and breadcrumb.
   const h1 = DOC_H1[lang]?.[slug] ?? copy.title;
+  // What the reader will be able to do; same note style as the chapter callouts.
+  const opener = DOC_OPENERS[lang]?.[slug];
   const seoTitle = DOC_SEO_TITLES[lang]?.[slug] ?? `${copy.title} | Poliris Docs`;
   const updated = updatedOf(slug);
   const updatedLabel = formatUpdated(updated, lang);
@@ -181,6 +183,14 @@ export default function DocsChapterPage() {
           ) : null}
         </div>
       </header>
+
+      {opener ? (
+        <div className="docs-rich docs-opener">
+          <div className="callout">
+            <p><strong>{DOC_OPENER_LABEL[lang] ?? DOC_OPENER_LABEL.en}</strong>, {opener}</p>
+          </div>
+        </div>
+      ) : null}
 
       {meta.kind === 'tests'
         ? <DocsTests chapter={copy} slug={slug} />
