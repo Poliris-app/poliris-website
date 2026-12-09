@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import Seo from '../components/Seo';
 import DocsShell from '../components/docs/DocsShell';
 import DocsProse from '../components/docs/DocsProse';
+import { extraBlocksOf } from '../content/docs-extra';
 import DocsTests from '../components/docs/DocsTests';
 import ChapterIcon from '../components/docs/ChapterIcon';
 import { useLang } from '../contexts/LangContext';
@@ -122,9 +123,11 @@ export default function DocsChapterPage() {
   const prev = pos > 0 ? index[pos - 1] : null;
   const next = pos >= 0 && pos < index.length - 1 ? index[pos + 1] : null;
 
+  // The synced chapter blocks, then any sections kept in code (docs-extra.js).
+  const blocks = [...(copy?.blocks ?? []), ...extraBlocksOf(lang, slug)];
   const onThisPage = !copy ? [] : meta.kind === 'tests'
     ? (copy.categories ?? []).map((c) => ({ id: c.id, title: c.title }))
-    : (copy.blocks ?? []).filter((b) => b.title).map((b) => ({ id: b.id, title: b.title }));
+    : blocks.filter((b) => b.title).map((b) => ({ id: b.id, title: b.title }));
   const activeId = useActiveSection(onThisPage.map((s) => s.id));
 
   // An unknown chapter goes back to the documentation index rather than
@@ -194,7 +197,7 @@ export default function DocsChapterPage() {
 
       {meta.kind === 'tests'
         ? <DocsTests chapter={copy} slug={slug} />
-        : <DocsProse blocks={copy.blocks ?? []} slug={slug} />}
+        : <DocsProse blocks={blocks} slug={slug} />}
 
       <nav className="docs-pager" aria-label={lang === 'fr' ? 'Chapitres' : 'Chapters'}>
         {prev ? (
