@@ -116,7 +116,7 @@ export default function EntityBasedSeoFrPage() {
               <span className="bp-dot" />
               <span>7 juil. 2026</span>
             </div>
-            <h1 className="bp-title">Le SEO orienté entités&nbsp;: des mots-clés aux entités</h1>
+            <h1 className="bp-title">Le SEO orienté entités&nbsp;: des chaînes aux choses</h1>
             <p className="bp-deck">Le SEO orienté entités consiste à construire vos pages autour d’entités, les personnes, produits, lieux et idées que les moteurs de recherche et les modèles d’IA reconnaissent, plutôt qu’autour de chaînes de mots-clés. Vous nommez chaque entité clairement, montrez ses liens avec les autres, la balisez avec des données structurées et la reliez à des références connues comme Wikidata.</p>
           </header>
 

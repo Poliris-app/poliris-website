@@ -30,7 +30,7 @@ export const BLOG_CARDS = {
       desc: `Comment optimiser vos contenus pour que les assistants IA les citent${NB}: réponse en tête de page, ton de marque, mots-clés naturels et relecture humaine.`,
     },
     'entity-based-seo': {
-      title: `Le SEO orienté entités${NB}: des mots-clés aux entités`,
+      title: `Le SEO orienté entités${NB}: des chaînes aux choses`,
       desc: `Le SEO orienté entités optimise pour des choses, pas des chaînes${NB}: personnes, produits et lieux que reconnaissent Google et les IA. Définition et méthode.`,
     },
   },
