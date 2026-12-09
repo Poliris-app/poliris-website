@@ -96,9 +96,9 @@ const META = {
         'Explore field notes, frameworks, and strategies on AI visibility, GEO, and AI SEO. Learn how to optimize your brand for ChatGPT, Perplexity, and Gemini.',
     },
     faqs: {
-      title: 'Poliris FAQs: AI Visibility, GEO & Pricing Questions',
+      title: 'Poliris FAQ: Pricing, Credits, GEO and AI Visibility',
       description:
-        'Answers to common questions about Poliris: getting started, GEO and technical audits, the Poli agent and content, team admin, billing and integrations.',
+        'Quick answers about Poliris: what GEO is, which AI assistants it tracks, how credits and plans work, billing, your data and the integrations available.',
     },
     glossary: {
       title: 'AI Search & GEO Glossary: Key Terms Explained | Poliris',
@@ -106,18 +106,18 @@ const META = {
         "AI search and GEO terms in plain English: AEO, AI Overviews, citations, entities, RAG, structured data, zero-click search and Poliris's own vocabulary.",
     },
     demo: {
-      title: 'Book a Live Demo of the AI Visibility Platform | Poliris',
+      title: 'Book a 1-Hour Live Demo: See How AI Describes Your Brand',
       description:
-        'Book a 1-hour live demo of Poliris, run a free GEO audit or talk to us about an agency partnership, and see how AI assistants describe your brand.',
+        'See how ChatGPT, Gemini and Perplexity describe your brand in a 1-hour live demo, or run a free GEO audit first. Agency partnerships are available too.',
     },
     pricing: {
-      title: 'Pricing & Plans for AI Visibility Tracking | Poliris',
+      title: 'Poliris Pricing: Start Free, Then Starter, Growth or Pro',
       description:
-        'Choose how much AI visibility coverage you need. Every plan includes sentiment tracking, competitor benchmarking, and real-time GEO scoring.',
+        'Start free, then pay $29, $99 or $189 a month for Starter, Growth or Pro, or less billed yearly. Every paid plan has all features; they differ by credits.',
     },
     docs: {
-      title: 'Poliris Documentation: Guides for AI Visibility & GEO',
-      description: 'Guides and reference for Poliris: set up AI visibility audits, run technical SEO audits, plan your roadmap and connect your website.',
+      title: 'Poliris Docs: Step-by-Step Guides for AI Visibility & GEO',
+      description: 'Step-by-step guides to every Poliris tool: run your first free analysis, read AI Reputation and Technical Audit results, then turn them into a roadmap.',
     },
     privacy: {
       title: 'Privacy Policy: How Poliris Protects Your Data',
@@ -172,9 +172,9 @@ const META = {
         'Analyses, guides et stratégies sur la visibilité IA, le GEO et le SEO pour l’IA : comment faire citer votre marque par ChatGPT, Perplexity et Gemini.',
     },
     faqs: {
-      title: 'FAQ Poliris : visibilité IA, GEO, crédits et tarifs',
+      title: 'FAQ Poliris : tarifs, crédits, GEO et visibilité IA',
       description:
-        'Réponses aux questions fréquentes sur Poliris : premiers pas, audits GEO et technique, agent Poli et contenu, équipe, facturation, intégrations.',
+        'Réponses rapides sur Poliris : le GEO, les assistants IA suivis, les crédits, les forfaits, la facturation, vos données, les intégrations.',
     },
     glossary: {
       title: 'Glossaire de la recherche IA et du GEO | Poliris',
@@ -182,18 +182,18 @@ const META = {
         'Les termes de la recherche IA et du GEO expliqués simplement : AEO, AI Overviews, citations, entités, RAG, données structurées et vocabulaire de Poliris.',
     },
     demo: {
-      title: 'Demander une démo de Poliris, la plateforme GEO',
+      title: 'Démo Poliris d’1 heure : voyez comment l’IA vous décrit',
       description:
-        'Réservez une démo d’1 heure de Poliris, lancez un audit GEO gratuit ou parlez-nous d’un partenariat agence : voyez comment les IA décrivent votre marque.',
+        'Découvrez en 1 heure comment ChatGPT, Gemini et Perplexity décrivent votre marque, ou lancez d’abord un audit GEO gratuit. Offre agences possible.',
     },
     pricing: {
-      title: 'Tarifs et forfaits de suivi de la visibilité IA | Poliris',
+      title: 'Tarifs Poliris : gratuit, puis Starter, Growth ou Pro',
       description:
-        'Choisissez votre couverture de visibilité IA. Chaque forfait inclut le suivi du sentiment, le benchmark concurrentiel et le score GEO.',
+        'Commencez gratuitement, puis 27, 92 ou 175 € par mois pour Starter, Growth ou Pro, moins en annuel. Toutes les fonctionnalités dans chaque forfait payant.',
     },
     docs: {
-      title: 'Documentation Poliris : guides de visibilité IA et GEO',
-      description: "Guides et référence de Poliris : configurer les audits de visibilité IA, lancer l'audit technique, planifier la roadmap, connecter votre site.",
+      title: 'Docs Poliris : guides pas à pas pour la visibilité IA',
+      description: 'Des guides pas à pas pour chaque outil Poliris : lancer votre analyse gratuite, lire la Réputation IA et l’audit technique, puis en tirer une roadmap.',
     },
     privacy: {
       title: 'Politique de confidentialité et données | Poliris',

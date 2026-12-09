@@ -11,8 +11,8 @@ export default {
   jsonLd,
 
   seo: {
-    title: 'Poliris vs Semrush, Ahrefs et outils IA : comparatif 2026',
-    description: 'Audit technique, mots-clés, liens, contenus et 10 moteurs IA : Poliris face à 18 outils SEO et GEO. Prix publics relevés en octobre 2026.',
+    title: 'Poliris vs Semrush, Ahrefs et outils IA : prix et fonctions',
+    description: 'Poliris face à 18 outils SEO et GEO, fonction par fonction : audit technique, mots-clés, liens, contenus et 10 moteurs IA. Prix publics d’octobre 2026.',
   },
 
   ui: {

@@ -6,6 +6,7 @@ import Footer from '../../components/Footer';
 import { useLang } from '../../contexts/LangContext';
 import '../../blog-post.css';
 import RelatedLinks from '../../components/RelatedLinks';
+import PostUpdated from '../../components/PostUpdated';
 
 const SECTIONS = [
   { id: 's-paradigm',   label: 'Le changement de paradigme' },
@@ -122,9 +123,10 @@ export default function DeathOfTraditionalSearchFrPage() {
               <span>Équipe Poliris</span>
               <span className="bp-dot" />
               <span>30 juin 2026</span>
+              <PostUpdated slug="death-of-traditional-search-geo-priority" />
             </div>
             <h1 className="bp-title">Fin de la recherche traditionnelle&nbsp;: le GEO s'impose</h1>
-            <p className="bp-deck">L'optimisation pour les moteurs génératifs (GEO) consiste à structurer le contenu pour que les moteurs de réponse IA puissent l'extraire et le citer directement. Ces moteurs incluent ChatGPT, Claude et Gemini. Le SEO traditionnel optimise pour des listes classées sur Google. Le GEO cible la couche de réponse au-dessus de la page de résultats de recherche.</p>
+            <p className="bp-deck"><Link to={`/${lang}/glossary#generative-engine-optimization-geo`}>L'optimisation pour les moteurs génératifs (GEO)</Link> consiste à structurer le contenu pour que les moteurs de réponse IA puissent l'extraire et le citer directement. Ces moteurs incluent ChatGPT, Claude et Gemini. Le SEO traditionnel optimise pour des listes classées sur Google. Le GEO cible la couche de réponse au-dessus de la page de résultats de recherche.</p>
             <p className="bp-deck">Le comportement de recherche a déjà changé. <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.gartner.com/en/newsroom/press-releases/2024-02-19-gartner-predicts-search-engine-volume-will-drop-25-percent-by-2026-due-to-ai-chatbots-and-other-virtual-agents">Gartner prévoit que le volume de recherche traditionnelle diminuera de 25 % d'ici 2026</a>. Les requêtes basculent massivement vers des interfaces IA conversationnelles. Si votre contenu manque de la structure adaptée à cet environnement, il sera probablement ignoré. Votre classement Google n'aura plus d'importance. Ce guide est la remise à zéro de votre stratégie digitale. Vous apprendrez exactement comment fonctionne le GEO, pourquoi il exige une architecture de contenu différente du SEO classique, et comment les principes du SEO génératif IA vous aident à vous adapter dès aujourd'hui.</p>
             <div className="bp-tags">GEO · SEO · Visibilité IA</div>
           </header>

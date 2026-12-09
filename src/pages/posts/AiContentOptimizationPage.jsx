@@ -6,6 +6,7 @@ import Footer from '../../components/Footer';
 import { useLang } from '../../contexts/LangContext';
 import '../../blog-post.css';
 import RelatedLinks from '../../components/RelatedLinks';
+import PostUpdated from '../../components/PostUpdated';
 
 const SECTIONS = [
   { id: 's-what-is',    label: 'What Is AI Content Optimization?' },
@@ -140,6 +141,7 @@ export default function AiContentOptimizationPage() {
               <span>Poliris Team</span>
               <span className="bp-dot" />
               <span>Nov 23, 2026</span>
+              <PostUpdated slug="ai-content-optimization-brand-visibility" />
             </div>
             <h1 className="bp-title">AI Content Optimization: How to Get Your Content Cited by AI</h1>
             <p className="bp-deck">AI content optimization means using AI to plan, write and refine pages so that search engines and AI assistants can understand them and cite them in their answers. In practice: answer the question early, keep your brand voice, use keywords naturally, have a person review every draft and track which pages get picked up.</p>
@@ -162,7 +164,7 @@ export default function AiContentOptimizationPage() {
             <h3>What It Looks Like in Practice</h3>
             <p>A concrete example helps. Suppose a SaaS company wants to rank for a cluster of queries around project management software. A human strategist identifies the target topics. AI-generated content drafts then fill each brief, with structured data markup added to help search engines parse the page's meaning. The team monitors click-through rates, adjusts headings, and refines internal links. That full loop, from ideation to iteration, is AI content optimization in action. For a deeper look at how keyword logic is evolving alongside this workflow, <Link to={`/${lang}/blog/beyond-keywords-ai-content-generation`}>Beyond Keywords: AI Content Generation</Link> is worth reading.</p>
             <h3>Who This Is for and When It Applies</h3>
-            <p>This discipline is built for digital marketers and SEO specialists managing content at scale. It applies whenever a brand needs to produce consistent, high-quality content across multiple topics without proportionally scaling its editorial team. It also fits brands preparing for Generative Engine Optimization, where AI-driven search surfaces answers rather than blue links.</p>
+            <p>This discipline is built for digital marketers and SEO specialists managing content at scale. It applies whenever a brand needs to produce consistent, high-quality content across multiple topics without proportionally scaling its editorial team. It also fits brands preparing for <Link to={`/${lang}/glossary#generative-engine-optimization-geo`}>Generative Engine Optimization</Link>, where AI-driven search surfaces answers rather than blue links.</p>
             <div className="bp-note">
               <div className="bp-note-label">💡 EXPERT TIP</div>
               <p>Treat AI as the drafting engine and a human editor as the quality gate. Content quality drops when neither role is clearly assigned.</p>

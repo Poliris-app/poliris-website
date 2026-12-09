@@ -6,6 +6,7 @@ import Footer from '../../components/Footer';
 import { useLang } from '../../contexts/LangContext';
 import '../../blog-post.css';
 import RelatedLinks from '../../components/RelatedLinks';
+import PostUpdated from '../../components/PostUpdated';
 
 const SECTIONS = [
   { id: 's-what-is',    label: "Qu'est-ce que l'optimisation de contenu par l'IA ?" },
@@ -140,6 +141,7 @@ export default function AiContentOptimizationFrPage() {
               <span>Équipe Poliris</span>
               <span className="bp-dot" />
               <span>23 nov. 2026</span>
+              <PostUpdated slug="ai-content-optimization-brand-visibility" />
             </div>
             <h1 className="bp-title">Optimiser vos contenus pour être cités par les assistants IA</h1>
             <p className="bp-deck">L’optimisation de contenu par l’IA consiste à utiliser l’IA pour planifier, rédiger et améliorer des pages afin que les moteurs de recherche et les assistants IA les comprennent et les citent dans leurs réponses. En pratique&nbsp;: répondez tôt à la question, gardez votre ton de marque, placez les mots-clés naturellement, faites relire chaque brouillon et suivez les pages reprises.</p>
@@ -212,7 +214,7 @@ export default function AiContentOptimizationFrPage() {
             <p>Pour approfondir la manière dont les plateformes d'IA mettent en avant les marques dans les résultats de recherche, la <Link to={`/${lang}/visibility`}><em>Visibility Page</em></Link> mérite d'être consultée.</p>
             <div className="bp-note">
               <div className="bp-note-label">💡 CONSEIL D'EXPERT</div>
-              <p>Les marques qui constatent les améliorations de visibilité les plus rapides sont celles qui appliquent dès le départ les principes du Generative Engine Optimization (GEO), en structurant leurs contenus sous forme de réponses directes et facilement citables, plutôt que de simples paragraphes saturés de mots-clés. Les moteurs de recherche d'IA extraient précisément ces fragments pour leurs citations.</p>
+              <p>Les marques qui constatent les améliorations de visibilité les plus rapides sont celles qui appliquent dès le départ les principes du <Link to={`/${lang}/glossary#generative-engine-optimization-geo`}>Generative Engine Optimization (GEO)</Link>, en structurant leurs contenus sous forme de réponses directes et facilement citables, plutôt que de simples paragraphes saturés de mots-clés. Les moteurs de recherche d'IA extraient précisément ces fragments pour leurs citations.</p>
             </div>
           </section>
 

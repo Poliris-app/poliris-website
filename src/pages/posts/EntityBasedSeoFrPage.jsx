@@ -6,6 +6,7 @@ import Footer from '../../components/Footer';
 import { useLang } from '../../contexts/LangContext';
 import '../../blog-post.css';
 import RelatedLinks from '../../components/RelatedLinks';
+import PostUpdated from '../../components/PostUpdated';
 
 const SECTIONS = [
   { id: 's-definition', label: 'Qu’est-ce que le SEO orienté entités ?' },
@@ -115,6 +116,7 @@ export default function EntityBasedSeoFrPage() {
               <span>Équipe Poliris</span>
               <span className="bp-dot" />
               <span>7 juil. 2026</span>
+              <PostUpdated slug="entity-based-seo" />
             </div>
             <h1 className="bp-title">Le SEO orienté entités&nbsp;: des chaînes aux choses</h1>
             <p className="bp-deck">Le SEO orienté entités consiste à construire vos pages autour d’entités, les personnes, produits, lieux et idées que les moteurs de recherche et les modèles d’IA reconnaissent, plutôt qu’autour de chaînes de mots-clés. Vous nommez chaque entité clairement, montrez ses liens avec les autres, la balisez avec des données structurées et la reliez à des références connues comme Wikidata.</p>

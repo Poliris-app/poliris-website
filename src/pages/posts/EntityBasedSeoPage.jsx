@@ -6,6 +6,7 @@ import Footer from '../../components/Footer';
 import { useLang } from '../../contexts/LangContext';
 import '../../blog-post.css';
 import RelatedLinks from '../../components/RelatedLinks';
+import PostUpdated from '../../components/PostUpdated';
 
 const SECTIONS = [
   { id: 's-definition', label: 'What Is Entity-Based SEO?' },
@@ -115,6 +116,7 @@ export default function EntityBasedSeoPage() {
               <span>Poliris Team</span>
               <span className="bp-dot" />
               <span>Jul 7, 2026</span>
+              <PostUpdated slug="entity-based-seo" />
             </div>
             <h1 className="bp-title">Entity-Based SEO: From Strings to Things in the AI Era</h1>
             <p className="bp-deck">Entity-based SEO means building pages around entities, the real people, products, places and ideas that search engines and AI models recognize, rather than around keyword strings. You name each entity clearly, show how it relates to others, mark it up with structured data and tie it to known references such as Wikidata.</p>

@@ -170,6 +170,8 @@
   color: var(--poliris-blue);
 }
 .gloss-term {
+  /* A #term link lands below the 75px fixed navbar with the card's badge in view. */
+  scroll-margin-top: 140px;
   font-family: var(--manrope, 'Manrope', sans-serif);
   font-weight: 700;
   font-size: 15.5px;
