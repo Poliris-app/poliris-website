@@ -9,6 +9,7 @@ import CtaBand from '../components/CtaBand';
 import useReveal from '../hooks/useReveal';
 import { useLang } from '../contexts/LangContext';
 import '../glossary.css';
+import HubIntro from '../components/HubIntro';
 
 // Terms that have a full guide on the blog. Keyed by the term as shown; if
 // the term is renamed in Tolgee the link simply stops showing.
@@ -93,6 +94,7 @@ export default function GlossaryPage() {
 
         <section className="gloss-sec">
           <div className="gloss-wrap">
+            <HubIntro hub="glossary" />
 
             {/* Toolbar */}
             <div className="gloss-toolbar">
