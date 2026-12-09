@@ -37,7 +37,7 @@ export function uniqueSlug(seen, base) {
   return id;
 }
 
-const link = (id, label) => `<a class="docs-anchor" href="#${id}" aria-label="${label}">#</a>`;
+const link = (id, label) => `<a class="docs-anchor" href="#${id}" aria-label="${label}"></a>`;
 
 /** The id for a heading React renders itself (a block or category title). */
 export const headingId = (seen, text) => uniqueSlug(seen, slugify(text)) || undefined;
