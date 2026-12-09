@@ -70,7 +70,7 @@ export default function AiBrandVisibilityPage() {
 
   return (
     <div className="bp-page">
-      <Seo page="blog/ai-brand-visibility-strategies" type="article" title="AI Brand Visibility: Strategies That Work | Poliris" description="Learn AI brand visibility strategies to enhance recognition and visibility across AI-driven search platforms. Boost your brand's AI presence today." />
+      <Seo page="blog/ai-brand-visibility-strategies" type="article" title="AI Brand Visibility: How Brands Get Cited by AI | Poliris" description="AI brand visibility is how often ChatGPT, Gemini and Perplexity mention and cite your brand. What it is, how to measure it and what improves it." />
       <Navbar />
 
       <div className="bp-layout">
@@ -125,14 +125,14 @@ export default function AiBrandVisibilityPage() {
               <span className="bp-dot" />
               <span>Oct 13, 2026</span>
             </div>
-            <h1 className="bp-title">AI Brand Visibility: Strategies That Work</h1>
-            <p className="bp-deck">AI brand visibility is how well a brand surfaces across AI-powered search results, recommendation engines, and content platforms. It's the measure of whether AI systems recognize, surface, and favor your brand when consumers ask questions or seek solutions. Getting this right requires more than good content, it demands strategic implementation of tools built for the AI era.</p>
+            <h1 className="bp-title">AI Brand Visibility: How Brands Get Mentioned and Cited by AI</h1>
+            <p className="bp-deck">AI brand visibility is how often AI assistants such as ChatGPT, Gemini and Perplexity mention your brand when people ask about your market, and which sources they cite to back it up. To improve it, measure where you appear today, fix what stops AI crawlers from reading your site and publish pages that answer buyers’ questions clearly.</p>
           </header>
 
           {/* Intro */}
           <div className="bp-section">
             <p>Most marketing professionals already invest in brand awareness, yet many find their visibility dropping as AI-generated answers replace traditional search results. That's the core pain point here.</p>
-            <p>AI marketing makes it possible to close that gap. Brands that embed profound AI capabilities into their workflows, monitoring, content optimization. Audience targeting, consistently outperform those that treat AI as an add-on rather than a foundation.</p>
+            <p>This guide covers the whole picture: what AI brand visibility is, how to measure it and which strategies move it. For the content side alone, see <Link to={`/${lang}/blog/ai-content-optimization-brand-visibility`}>how to optimize your content so AI assistants cite it</Link>.</p>
           </div>
 
           {/* 01 */}
