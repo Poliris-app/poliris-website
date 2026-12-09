@@ -358,6 +358,32 @@
 .demo-card-link:hover { gap: 8px; }
 
 /* ── Responsive ──────────────────────────────── */
+/* ── What the demo covers ─────────────────────── */
+.demo-covers {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 32px 80px;
+}
+.demo-covers .demo-lead { max-width: 640px; }
+.demo-covers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.demo-covers .demo-card-title a { color: inherit; text-decoration: none; }
+.demo-covers .demo-card-title a:hover { color: var(--poliris-blue); }
+.demo-covers-self {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--fg4);
+  line-height: 1.6;
+  margin: 24px 0 0;
+}
+.demo-covers-self a { color: var(--poliris-blue); font-weight: 600; }
+@media (max-width: 1024px) {
+  .demo-covers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 900px) {
   .demo-section {
     grid-template-columns: 1fr;
@@ -369,10 +395,14 @@
     position: static;
     order: -1;
   }
+
+  .demo-covers { padding: 0 24px 60px; }
 }
 
 @media (max-width: 560px) {
   .demo-row {
     grid-template-columns: 1fr;
   }
+
+  .demo-covers-grid { grid-template-columns: 1fr; }
 }
