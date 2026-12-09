@@ -14,7 +14,7 @@ export const HERO_H1 = {
     faqs: 'FAQ Poliris : tarifs, crédits, GEO et visibilité IA',
     'content-writing': { pre: 'La rédaction IA', hl: 'pensée pour votre marque' },
     'technical-audit': { pre: "L'audit technique SEO", hl: "conçu pour l'ère de l'IA" },
-    demo: "Réservez une démo : voyez comment l'IA décrit votre marque",
+    demo: "Réservez une démo : voyez comment l'IA vous décrit",
   },
 };
 
