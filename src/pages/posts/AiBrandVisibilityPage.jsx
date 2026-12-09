@@ -70,7 +70,7 @@ export default function AiBrandVisibilityPage() {
 
   return (
     <div className="bp-page">
-      <Seo page="blog/ai-brand-visibility-strategies" type="article" title="Unlocking AI Brand Visibility: Effective Strategies Revealed" description="Learn AI brand visibility strategies to enhance recognition and visibility across AI-driven search platforms. Boost your brand's AI presence today." />
+      <Seo page="blog/ai-brand-visibility-strategies" type="article" title="AI Brand Visibility: Strategies That Work | Poliris" description="Learn AI brand visibility strategies to enhance recognition and visibility across AI-driven search platforms. Boost your brand's AI presence today." />
       <Navbar />
 
       <div className="bp-layout">
@@ -125,7 +125,7 @@ export default function AiBrandVisibilityPage() {
               <span className="bp-dot" />
               <span>Oct 13, 2026</span>
             </div>
-            <h1 className="bp-title">Unlocking AI Brand Visibility: Strategies That Work</h1>
+            <h1 className="bp-title">AI Brand Visibility: Strategies That Work</h1>
             <p className="bp-deck">AI brand visibility is how well a brand surfaces across AI-powered search results, recommendation engines, and content platforms. It's the measure of whether AI systems recognize, surface, and favor your brand when consumers ask questions or seek solutions. Getting this right requires more than good content, it demands strategic implementation of tools built for the AI era.</p>
           </header>
 
@@ -139,7 +139,7 @@ export default function AiBrandVisibilityPage() {
           <section className="bp-section" id="s-strategies" style={{ scrollMarginTop: '90px' }}>
             <div className="bp-section-header">
               <span className="bp-num">01</span>
-              <h2>Unlocking AI Brand Visibility: Strategies That Work</h2>
+              <h2>AI brand visibility strategies that work</h2>
             </div>
             <p><strong>AI strategies are reshaping how brands get found, recognized, and trusted across digital channels.</strong> Traditional tactics built brand awareness slowly. AI compresses that timeline by processing signals at a scale no human team can match.</p>
             <p>The starting point for most marketing teams is a <Link to={`/${lang}/visibility`}>Visibility</Link> audit. This establishes a baseline before any campaign touches live channels. From there, visibility monitoring keeps the picture current, flagging shifts in sentiment or share of voice in real time.</p>
