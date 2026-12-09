@@ -7,6 +7,7 @@ import Hero from '../components/Hero';
 import CtaBand from '../components/CtaBand';
 import useReveal from '../hooks/useReveal';
 import { useLang } from '../contexts/LangContext';
+import { heroH1 } from '../content/hero-h1';
 import '../demo.css';
 
 const LOCK_ICON = (
@@ -101,7 +102,7 @@ export default function GetaDemoPage() {
       <main>
         <Hero
           eyebrow={d.hero.eyebrow}
-          title={d.hero.title}
+          title={heroH1(lang, 'demo') ?? d.hero.title}
           lead={d.hero.lead}
           primaryCta={d.hero.primaryCta}
           secondaryCta={d.hero.secondaryCta}

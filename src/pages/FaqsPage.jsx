@@ -7,6 +7,7 @@ import Hero from '../components/Hero';
 import CtaBand from '../components/CtaBand';
 import useReveal from '../hooks/useReveal';
 import { useLang } from '../contexts/LangContext';
+import { heroH1 } from '../content/hero-h1';
 import '../faqs.css';
 
 function FaqItem({ item, id, isOpen, onToggle }) {
@@ -130,7 +131,7 @@ export default function FaqsPage() {
       <main>
         <Hero
           eyebrow={fh.eyebrow}
-          title={fh.title}
+          title={heroH1(lang, 'faqs') ?? fh.title}
           lead={fh.lead}
           primaryCta={fh.primaryCta}
           secondaryCta={fh.secondaryCta}

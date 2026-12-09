@@ -1045,6 +1045,10 @@ button { cursor: pointer; border: none; background: none; }
   color: #000;
   margin: 0 0 22px;
 }
+/* Even lines: no single word left alone on the last line. Headlines with
+   their own <br> already choose where to break; balancing would split
+   their first half too. */
+.hero__h1:not(:has(br)) { text-wrap: balance; }
 /* The French headline is about a quarter wider than the English one
    ("La plateforme d’intelligence de recherche"), so it needs its own,
    smaller scale to hold the same single line across this band. The
