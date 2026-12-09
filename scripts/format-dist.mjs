@@ -163,7 +163,10 @@ for (const file of htmlFiles) {
     htmlWhitespaceSensitivity: 'ignore',
   });
   const finalHead = normalizeSyntax(formattedHead.trim());
-  const rebuilt = source.replace(HEAD_RE, `<head>\n${finalHead}\n  </head>`);
+  // A function, not a string: in a replacement string "$1".."$9" and "$&"
+  // are patterns, so a price like "$99" in a title or description would be
+  // replaced by a capture group and corrupt the head.
+  const rebuilt = source.replace(HEAD_RE, () => `<head>\n${finalHead}\n  </head>`);
   await writeFile(file, rebuilt);
 }
 
