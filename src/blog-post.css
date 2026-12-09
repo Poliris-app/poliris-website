@@ -140,6 +140,8 @@
   display: inline-block;
   flex-shrink: 0;
 }
+.bp-nowrap { white-space: nowrap; }
+
 .bp-title {
   font-family: var(--manrope);
   font-size: clamp(2rem, 4.5vw, 3rem);
