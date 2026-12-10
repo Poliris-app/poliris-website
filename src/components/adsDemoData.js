@@ -27,5 +27,5 @@ export function colorOf(name) {
 }
 
 // The home page cards' loop lengths (LandingPage ENGINE_CARD_MS).
-export const ADS_DEMO_MS = 15500;
+export const ADS_DEMO_MS = 13500;
 export const KW_DEMO_MS = 13000;
