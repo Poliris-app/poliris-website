@@ -20,15 +20,16 @@ const RIVALS = [
   { key: 'Samsung', color: '#009e73' },
 ];
 
-// Live ads at the end of each month, over a year (Dec → Nov). Steady
-// lines, and one competitor launching a campaign (Florian, 9 Dec 2026: the
-// zigzags said nothing; show someone putting many ads out at once).
+// Live ads at the end of each month, over a year (Dec → Nov). Made-up
+// figures (Florian, 9 Dec 2026 meeting): no zigzags, each competitor at its
+// own level so the averages differ (small month-to-month moves, no crossing), and one competitor (Samsung) putting a
+// lot of ads out at once, so the chart leads to a conclusion.
 const SERIES = {
-  you: [18, 18, 19, 20, 20, 21, 22, 22, 23, 24, 24, 25],
-  Apple: [42, 42, 43, 44, 44, 45, 45, 46, 46, 47, 47, 48],
-  Bose: [26, 26, 25, 26, 27, 27, 26, 27, 28, 28, 29, 29],
-  JBL: [12, 12, 13, 13, 12, 13, 14, 14, 13, 14, 14, 15],
-  Samsung: [9, 9, 10, 9, 10, 10, 11, 10, 11, 31, 58, 66],
+  you: [22, 20, 19, 21, 23, 22, 21, 23, 24, 23, 26, 27],
+  Apple: [44, 41, 40, 43, 46, 44, 42, 45, 48, 46, 49, 51],
+  Bose: [32, 29, 28, 30, 33, 31, 30, 32, 34, 33, 36, 38],
+  JBL: [11, 9, 10, 12, 14, 13, 12, 11, 12, 11, 13, 15],
+  Samsung: [7, 6, 8, 7, 9, 8, 7, 9, 10, 34, 61, 72],
 };
 
 // New ads launched each month (the "New ads" view of the same chart).
@@ -37,7 +38,7 @@ const NEW_SERIES = {
   Apple: [7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8],
   Bose: [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6],
   JBL: [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2],
-  Samsung: [1, 1, 1, 1, 1, 1, 1, 1, 2, 22, 31, 14],
+  Samsung: [1, 1, 1, 1, 1, 1, 1, 1, 2, 25, 31, 14],
 };
 
 const I = {
@@ -356,7 +357,9 @@ export function AdDetail() {
 export function RivalsChart() {
   return (
     <div className="adm-rivals" data-nosnippet="" aria-hidden="true">
-      <LinesChart tall fresh />
+      {/* Live ads, not new ones (Tristan, 10 Dec 2026): the level each
+          competitor holds and the one that jumps. */}
+      <LinesChart tall />
     </div>
   );
 }
