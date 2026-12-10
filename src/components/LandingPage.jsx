@@ -7,8 +7,8 @@ import CtaBand from './CtaBand';
 import StepLottieIcon from './StepLottieIcon';
 import ContentGenDemo from './ContentGenDemo';
 import KpiStats from './KpiStats';
-import KeywordsHomeDemo from './KeywordsHomeDemo';
-import { AdsPreview } from './AdsMockups';
+import { EngineAdsDemo, EngineKeywordsDemo } from './EngineDemos';
+import { ADS_DEMO_MS, KW_DEMO_MS } from './adsDemoData';
 import '../keywords.css';
 import '../ads.css';
 // import AuditModal from './AuditModal'; // hidden for now, see below
@@ -2120,34 +2120,9 @@ function EngineCitationsCard() {
    ContentGenDemo (./ContentGenDemo.jsx): brief → Kate writes it from the
    product page → published live, one 14.5s loop. */
 
-// 02 Keywords and 03 Ads show their product pages' screens, framed like the
-// others. Keywords: the AI-questions window of the Keywords page, scaled to
-// the panel's width (KW_CARD_W is its width on that page).
-const KW_CARD_W = 652;
-function EngineKeywordsCard() {
-  const ref = useRef(null);
-  const [scale, setScale] = useState(0.7);
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-    const fit = () => setScale(Math.min(1, el.clientWidth / KW_CARD_W));
-    fit();
-    const ro = new ResizeObserver(fit);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-  return (
-    <div className="engine-kwf" ref={ref}>
-      <div
-        className="engine-kwf__scale"
-        style={{ width: KW_CARD_W, transform: `scale(${scale})` }}
-      >
-        <KeywordsHomeDemo />
-      </div>
-    </div>
-  );
-}
-const ENGINE_VISUALS = { 0: PositionChartDemo, 1: EngineKeywordsCard, 2: AdsPreview, 3: EngineTrustCard, 4: EngineRoadmapCard, 5: ContentGenDemo, 6: EngineCitationsCard };
+// 02 Keywords and 03 Ads: the app's screens with a cursor, like the other
+// cards (EngineDemos.jsx).
+const ENGINE_VISUALS = { 0: PositionChartDemo, 1: EngineKeywordsDemo, 2: EngineAdsDemo, 3: EngineTrustCard, 4: EngineRoadmapCard, 5: ContentGenDemo, 6: EngineCitationsCard };
 
 // The engine cards' hrefs in the locale files are bare ("/visibility"); a
 // bare path only reaches the page through a temporary redirect to the EN
@@ -2328,8 +2303,8 @@ const ENGINE_FLIP_EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
 // the flip, so it finishes exactly on the switch. Card 02 keeps its full
 // ATD_CYCLE so its fix still lands on "Live" (13.6s in), and card 04 its
 // full 14.5s brief → write → publish loop.
-// 02 Keywords and 03 Ads: their 10 s loops (KeywordsHomeDemo, AdsPreview).
-const ENGINE_CARD_MS = [7000, 10000, 10000, ATD_CYCLE, 11000, 14500, 10000];
+// 02 Keywords and 03 Ads: their loops (EngineDemos.jsx).
+const ENGINE_CARD_MS = [7000, KW_DEMO_MS, ADS_DEMO_MS, ATD_CYCLE, 11000, 14500, 10000];
 
 // Center-to-center translate + scale that maps box `to` onto box `from`
 // (transform-origin is the element's center), with a fixed perspective so
