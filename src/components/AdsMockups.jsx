@@ -5,39 +5,39 @@ import { useDemoClock, easeOut, enter } from './useDemoClock';
 /*
  * The ad spy screens of the app (Publicité / Ads), drawn as they look in the
  * product (app: ads/_components/ads-competitor-feed.tsx, ads-spy-overview,
- * ads-ad-card, ads-spy-panels). Sample data: the brands are made up, kept
- * out of snippets. They reuse the Keywords screens' base (.kwm-* in
+ * ads-ad-card, ads-spy-panels). Sample data on Sony's earbuds against the
+ * Keywords page's competitors (Florian, 9 Dec 2026: one example across the
+ * site), kept out of snippets; the figures are made up. They reuse the Keywords screens' base (.kwm-* in
  * keywords.css); only what is new is .adm-* (ads.css).
  */
 
 // Competitors as the app colours them (its chart palette); "you" near-black.
 const RIVALS = [
   { key: 'you', color: '#16191e' },
-  { key: 'Aerorun', color: '#56b4e9' },
-  { key: 'Kinetic', color: '#e69f00' },
-  { key: 'Veloz', color: '#cc79a7' },
-  { key: 'Northpeak', color: '#009e73' },
-  { key: 'Tempo', color: '#d55e00' },
+  { key: 'Apple', color: '#56b4e9' },
+  { key: 'Bose', color: '#e69f00' },
+  { key: 'JBL', color: '#cc79a7' },
+  { key: 'Samsung', color: '#009e73' },
 ];
 
-// Live ads at the end of each month, over a year (Dec → Nov).
+// Live ads at the end of each month, over a year (Dec → Nov). Steady
+// lines, and one competitor launching a campaign (Florian, 9 Dec 2026: the
+// zigzags said nothing; show someone putting many ads out at once).
 const SERIES = {
-  you: [12, 14, 15, 15, 18, 22, 24, 23, 26, 29, 31, 34],
-  Aerorun: [48, 46, 51, 55, 58, 54, 52, 57, 61, 66, 70, 72],
-  Kinetic: [22, 25, 24, 30, 38, 41, 40, 36, 35, 39, 44, 47],
-  Veloz: [8, 8, 10, 9, 12, 15, 21, 26, 24, 22, 31, 38],
-  Northpeak: [5, 6, 6, 9, 14, 18, 16, 12, 10, 17, 23, 26],
-  Tempo: [2, 3, 3, 4, 3, 5, 6, 6, 8, 9, 7, 19],
+  you: [18, 18, 19, 20, 20, 21, 22, 22, 23, 24, 24, 25],
+  Apple: [42, 42, 43, 44, 44, 45, 45, 46, 46, 47, 47, 48],
+  Bose: [26, 26, 25, 26, 27, 27, 26, 27, 28, 28, 29, 29],
+  JBL: [12, 12, 13, 13, 12, 13, 14, 14, 13, 14, 14, 15],
+  Samsung: [9, 9, 10, 9, 10, 10, 11, 10, 11, 31, 58, 66],
 };
 
 // New ads launched each month (the "New ads" view of the same chart).
 const NEW_SERIES = {
-  you: [3, 4, 2, 3, 6, 7, 4, 3, 6, 7, 5, 8],
-  Aerorun: [9, 6, 11, 12, 10, 7, 8, 13, 12, 14, 15, 11],
-  Kinetic: [4, 6, 3, 9, 14, 9, 5, 3, 6, 9, 11, 10],
-  Veloz: [1, 2, 4, 2, 5, 6, 11, 9, 4, 3, 14, 16],
-  Northpeak: [1, 2, 1, 5, 8, 7, 3, 1, 2, 9, 10, 6],
-  Tempo: [0, 1, 1, 2, 0, 3, 2, 1, 4, 3, 1, 13],
+  you: [3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4],
+  Apple: [7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8],
+  Bose: [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6],
+  JBL: [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2],
+  Samsung: [1, 1, 1, 1, 1, 1, 1, 1, 2, 22, 31, 14],
 };
 
 const I = {
@@ -119,7 +119,7 @@ function LinesChart({ tall = false, fresh = false }) {
   const data = fresh ? NEW_SERIES : SERIES;
   const W = 520;
   const H = tall ? 230 : 170;
-  const max = fresh ? 20 : 80;
+  const max = fresh ? 36 : 80;
   const x = (i) => 8 + (i * (W - 16)) / 11;
   const y = (v) => H - 6 - (v / max) * (H - 18);
   const names = RIVALS.map((r) => (r.key === 'you' ? m.you : r.key));
@@ -203,12 +203,14 @@ export function AdsDashboard() {
 }
 
 /* ── One ad as a card on the wall ─────────────────────────────────── */
-// The made-up brands' visuals: free photos from Unsplash (Unsplash license,
-// commercial use), chosen with no real brand in sight.
+// The ads' visuals: free Unsplash photos (Unsplash license, commercial use),
+// earbuds with no brand in sight (Tristan, 10 Dec 2026: the drawn earbuds
+// looked odd; real brand ads would be their artwork on our sales page).
+// Black earbuds: TheRegisti; earbud in an ear: Mark Paton.
 const ART_PHOTOS = {
-  Veloz: { src: 'ads/veloz.webp', w: 640, h: 960 },
-  Northpeak: { src: 'ads/northpeak.webp', w: 640, h: 384 },
-  Tempo: { src: 'ads/tempo.webp', w: 640, h: 420 },
+  // The earbuds sit low in the frame: the crop keeps them in.
+  Samsung: { src: 'ads/earbuds-black.webp', w: 640, h: 427, pos: 'center 80%' },
+  Bose: { src: 'ads/earbuds-ear.webp', w: 640, h: 427 },
 };
 
 function Art({ card }) {
@@ -223,6 +225,7 @@ function Art({ card }) {
           height={photo.h}
           loading="lazy"
           decoding="async"
+          style={photo.pos ? { objectPosition: photo.pos } : undefined}
         />
       )}
       {card.art && <span className="adm-art-tag">{card.art}</span>}
@@ -293,7 +296,7 @@ export function AdsWall() {
           <span className="adm-count kwm-muted">{m.count}</span>
         </div>
         <div className="adm-grid">
-          {m.cards.map((card) => <AdCard key={card.domain} card={card} />)}
+          {m.cards.map((card) => <AdCard key={`${card.name}-${card.platform}`} card={card} />)}
         </div>
       </div>
     </div>
@@ -405,7 +408,7 @@ export function AnalyseBar() {
             <div className="adm-suggest-head">{g}</div>
             {m.hits.filter((h) => h.g === gi).map((h, i) => (
               <div key={h.name} className={`adm-hit${gi === 1 && i === 0 ? ' adm-hit--on' : ''}`}>
-                <span className="adm-fav" style={{ background: gi === 2 ? '#9ca3af' : colorOf('Veloz') }}>{h.name[0]}</span>
+                <span className="adm-fav" style={{ background: gi === 2 ? '#9ca3af' : colorOf('Samsung') }}>{h.name[0]}</span>
                 <span className="adm-hit-name">
                   {h.name}
                   {h.verified && <span className="adm-verified"><Ic n="check" s={10} /></span>}
@@ -426,7 +429,7 @@ export function AnalyseBar() {
    competitors' ads arrive, the filter goes to Meta and one ad's reach
    counts up, then the next two arrive and a video ad does the same. */
 const PREVIEW_CYCLE = 10000;
-const PREVIEW_PAIRS = [['Kinetic', 'Veloz'], ['Aerorun', 'Northpeak']];
+const PREVIEW_PAIRS = [['Apple', 'Samsung'], ['JBL', 'Bose']];
 
 function countUp(stat, p, lang) {
   // "284 610 personnes touchées" -> the number counting up, the words kept.

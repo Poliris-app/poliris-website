@@ -36,7 +36,7 @@
 .ads-page .ads-platform { display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px; background: #fff; border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 10px 30px -14px rgba(20, 30, 80, .25); font-family: var(--manrope); font-weight: 800; font-size: 21px; color: #111; }
 
 /* ── Who it's for ────────────────────────────────────────── */
-.ads-page .ads-audience { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 980px; margin: 0 auto; }
+.ads-page .ads-audience { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 1120px; margin: 0 auto; }
 .ads-page .ads-audience-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 26px 28px; text-align: left; }
 .ads-page .ads-audience-ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--blue-soft, #eef2fb); color: var(--poliris-blue); }
 .ads-page .ads-audience-card h3 { font-family: var(--manrope); font-size: 20px; margin: 16px 0 12px; color: #000; }
@@ -44,7 +44,7 @@
 .ads-page .ads-audience-card li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: var(--fg-3, #374151); }
 .ads-page .ads-audience-card li svg { flex: none; margin-top: 3px; color: var(--poliris-blue); }
 
-@media (max-width: 760px) { .ads-page .ads-audience { grid-template-columns: 1fr; } }
+@media (max-width: 960px) { .ads-page .ads-audience { grid-template-columns: 1fr; max-width: 560px; } }
 
 /* ── Header ─────────────────────────────────────────────── */
 .adm-title { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; font-size: 13.5px; margin-top: 2px; }
