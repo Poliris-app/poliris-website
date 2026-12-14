@@ -1,7 +1,7 @@
 /* "Learn more" internal links (RelatedLinks.jsx).
-   - band: product pages and pricing, a full-width band of link cards after
-     the closing CTA, right above the footer.
-   - inline (default): the end of each blog post, in the article column. */
+   - band: product pages, pricing and blog posts, a full-width band of link
+     cards near the footer.
+   - inline (default): plain links inside a column. */
 
 .related-links.related-links {
   max-width: 1120px;

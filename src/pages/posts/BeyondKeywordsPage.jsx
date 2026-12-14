@@ -269,10 +269,9 @@ export default function BeyondKeywordsPage() {
             <p className="bp-takeaways-intro">Here's the honest <strong>summary</strong>: most B2B brands still optimize for a search engine that no longer decides who gets cited. The better path is to build content an AI model can lift, trust, and repeat.</p>
             <p className="bp-takeaways-intro">Your <strong>next steps</strong> are clear. Apply a structured <strong>AI content generation strategy</strong> to one piece of content. Track how often it gets cited in tools like Perplexity or Google AI Overviews. Then grow from there.</p>
           </div>
-
-          <RelatedLinks page="blog/beyond-keywords-ai-content-generation" />
         </main>
       </div>
+      <RelatedLinks page="blog/beyond-keywords-ai-content-generation" variant="band" />
       <Footer />
     </div>
   );

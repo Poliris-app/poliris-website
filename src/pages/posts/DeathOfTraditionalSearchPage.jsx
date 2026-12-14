@@ -253,10 +253,9 @@ export default function DeathOfTraditionalSearchPage() {
               </ul>
             </div>
           </div>
-
-          <RelatedLinks page="blog/death-of-traditional-search-geo-priority" />
         </main>
       </div>
+      <RelatedLinks page="blog/death-of-traditional-search-geo-priority" variant="band" />
       <Footer />
     </div>
   );

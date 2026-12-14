@@ -276,10 +276,9 @@ export default function AiBrandVisibilityFrPage() {
             </div>
             <p className="bp-takeaways-outro">Les marques qui gagnent du terrain en 2026 ne sont pas celles qui ont les plus gros budgets. Ce sont celles qui traitent la gestion de la réputation de marque comme une discipline vivante, alimentée par les données, plutôt que comme une revue trimestrielle.</p>
           </div>
-
-          <RelatedLinks page="blog/ai-brand-visibility-strategies" />
         </main>
       </div>
+      <RelatedLinks page="blog/ai-brand-visibility-strategies" variant="band" />
       <Footer />
     </div>
   );

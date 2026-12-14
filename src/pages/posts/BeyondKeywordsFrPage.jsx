@@ -269,10 +269,9 @@ export default function BeyondKeywordsFrPage() {
             <p className="bp-takeaways-intro">Voici le <strong>résumé</strong> honnête : la plupart des marques B2B optimisent encore pour un moteur de recherche qui ne décide plus qui est cité. La meilleure approche consiste à construire un contenu qu'un modèle IA peut reprendre, en qui il a confiance, et qu'il répète.</p>
             <p className="bp-takeaways-intro">Vos <strong>prochaines étapes</strong> sont claires. Appliquez les principes d'une <strong>stratégie de génération de contenu par IA</strong> structurée à un seul support de contenu, mesurez la visibilité de citation avec des outils comme Perplexity ou Google AI Overview, puis étendez à partir de là.</p>
           </div>
-
-          <RelatedLinks page="blog/beyond-keywords-ai-content-generation" />
         </main>
       </div>
+      <RelatedLinks page="blog/beyond-keywords-ai-content-generation" variant="band" />
       <Footer />
     </div>
   );

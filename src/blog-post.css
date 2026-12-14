@@ -409,13 +409,14 @@
 }
 .bp-def-synergy {
   grid-column: 1 / -1;
-  border-top: 1px solid rgba(255,255,255,0.08);
+  border-top: 1px solid #e4e8f2;
   padding: 1.1rem 1.35rem;
-  background: #0d1020;
+  background: #f3f7ff;
 }
 .bp-def-synergy p {
-  color: rgba(255,255,255,0.88);
+  color: #0d1020;
   font-size: 0.9rem;
+  font-weight: 500;
   margin: 0;
   line-height: 1.6;
 }
@@ -597,49 +598,53 @@
 }
 
 /* ── Inline CTA ─────────────────────────────────────────── */
+/* Same family as .bp-note: a flat tinted panel with a blue top rule,
+   so it reads as part of the article rather than an ad block. */
 .bp-cta-box {
-  margin-top: 2.5rem;
-  padding: 2rem 2.25rem;
-  border: 1.5px solid #0d1020;
-  border-radius: 12px;
+  margin: 2.5rem 0 0;
+  padding: 1.6rem 1.75rem;
+  background: #f3f7ff;
+  border-top: 2px solid var(--poliris-blue);
+  border-radius: 0 0 8px 8px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 2rem;
 }
 .bp-cta-box h3,
-.bp-cta-heading {
+.bp-cta-box .bp-cta-heading {
   font-family: var(--manrope);
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: #0d1020;
-  margin-bottom: 0.3rem;
+  margin: 0 0 0.35rem;
   letter-spacing: -0.015em;
+  line-height: 1.35;
 }
 .bp-cta-box p {
-  font-size: 0.83rem;
-  color: #6b7280;
+  font-size: 0.88rem;
+  color: #3a3f52;
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 .bp-cta-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  background: #0d1020;
+  background: var(--poliris-blue);
   color: #fff;
   font-family: var(--chivo);
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  padding: 0.65rem 1.25rem;
-  border-radius: 8px;
+  padding: 0.75rem 1.35rem;
+  border-radius: 999px;
   text-decoration: none;
   white-space: nowrap;
   flex-shrink: 0;
   transition: background 0.15s;
-  letter-spacing: 0.01em;
 }
-.bp-cta-btn:hover { background: var(--poliris-blue); }
+.bp-cta-btn:hover,
+.bp-cta-btn:focus-visible { background: #0050d6; color: #fff; }
 
 /* ── Responsive ─────────────────────────────────────────── */
 @media (max-width: 860px) {
