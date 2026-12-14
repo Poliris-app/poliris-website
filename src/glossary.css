@@ -170,6 +170,8 @@
   color: var(--poliris-blue);
 }
 .gloss-term {
+  /* A #term link lands below the 75px fixed navbar with the card's badge in view. */
+  scroll-margin-top: 140px;
   font-family: var(--manrope, 'Manrope', sans-serif);
   font-weight: 700;
   font-size: 15.5px;
@@ -183,6 +185,16 @@
   line-height: 1.65;
   margin: 0;
 }
+.gloss-guide {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--poliris-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.gloss-guide:hover { color: #0d1020; }
 .gloss-def em {
   font-style: italic;
   color: var(--poliris-blue);

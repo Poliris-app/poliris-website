@@ -9,6 +9,7 @@
     "build": "node scripts/fetch-kpi-snapshot.mjs && vite-react-ssg build && node scripts/format-dist.mjs && node scripts/generate-sitemap.mjs && node scripts/seo-check.mjs",
     "sitemap:update": "node scripts/generate-sitemap.mjs --update-manifest",
     "seo:check": "node scripts/seo-check.mjs",
+    "links:check": "node scripts/check-external-links.mjs",
     "build:standalone": "vite build --config vite.standalone.config.js && node scripts/build-standalone.mjs",
     "lint": "eslint .",
     "preview": "vite preview --outDir dist"

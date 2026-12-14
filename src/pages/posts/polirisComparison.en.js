@@ -101,7 +101,7 @@ export default {
           { label: 'Monthly price for every module', cells: ['$29', { t: '$408', s: 'Starter + content + AI PR' }, { t: '$329', s: 'Lite + Patches' }, { t: '$199', s: 'Growth' }, { t: '$23', s: '$279/yr license' }, 'On quote', '$95', '€79', '$29'] },
         ],
       },
-      fine: 'Public prices checked October 24 to 26, 2026, in US dollars excluding tax, billed monthly. The monthly price for every module is the cheapest combination of plans and add-ons that unlocks the tool\'s features listed in this table, excluding white label. Profound: Enterprise plan, its only published paid plan.',
+      fine: 'Public prices checked October 24 to 26, 2026, in US dollars excluding tax, billed monthly. The monthly price for every module is the cheapest combination of plans and add-ons that gives access to the tool\'s features listed in this table, excluding white label. Profound: Enterprise plan, its only published paid plan.',
     },
 
     {
@@ -315,7 +315,7 @@ export default {
       nav: 'Pricing',
       eyebrow: 'Pricing',
       title: 'Pricing: Poliris vs SEO suites',
-      lede: 'To unlock all their modules, the closest suites cost $199 to $408 a month, and none of them covers every Poliris workstream.',
+      lede: 'To get all their modules, the closest suites cost $199 to $408 a month, and none of them covers every Poliris workstream.',
       bars: {
         title: 'Monthly price for every module',
         unit: 'US dollars, excluding tax, billed monthly',
@@ -399,7 +399,7 @@ export default {
         ['AthenaHQ documentation', 'https://docs.athenahq.ai/guides/site-health.md'],
         ['Lumar pricing', 'https://lumar.io/pricing/'],
         ['Sitebulb pricing', 'https://sitebulb.com/subscriptions/pricing/index/'],
-        ['Similarweb pricing', 'https://www.similarweb.com/corp/pricing-homepage/'],
+        ['Similarweb pricing', 'https://www.similarweb.com/corp/pricing/'],
         ['Scrunch', 'https://scrunch.com/faqs/category/pricing'],
         ['Meteoria', 'https://meteoria.ai/'],
         ['GetMint documentation', 'https://docs.getmint.ai/docs'],
@@ -408,6 +408,15 @@ export default {
 
     { id: 'faq', nav: 'FAQ', eyebrow: 'FAQ', title: 'Frequently asked questions' },
   ],
+
+  // Internal links in the section ledes: section id -> [phrase in the lede, path].
+  ledeLinks: {
+    overview: ["AI visibility trackers", 'blog/ai-brand-visibility-strategies'],
+    audit: ["AI crawler access", 'glossary#search-crawl-bots'],
+    keywords: ["keyword database", 'keywords'],
+    ai: ["a full-site audit", 'technical-audit'],
+    content: ["the Poliris writing agent", 'content-writing'],
+  },
 
   faq: {
     items: [

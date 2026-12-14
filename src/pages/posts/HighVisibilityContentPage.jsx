@@ -6,6 +6,7 @@ import Footer from '../../components/Footer';
 import { useLang } from '../../contexts/LangContext';
 import '../../blog-post.css';
 import RelatedLinks from '../../components/RelatedLinks';
+import PostUpdated from '../../components/PostUpdated';
 
 const SECTIONS = [
   { id: 's-core',      label: 'Core Principles of GEO' },
@@ -115,9 +116,10 @@ export default function HighVisibilityContentPage() {
               <span>Poliris Team</span>
               <span className="bp-dot" />
               <span>Aug 20, 2026</span>
+              <PostUpdated slug="blueprint-for-high-visibility-content" />
             </div>
             <h1 className="bp-title">The Blueprint for High-Visibility Content in AI Search</h1>
-            <p className="bp-deck">Search is splitting into many places. To <strong>optimize content for generative AI</strong>, writers need to know that large language models (LLMs) don't read pages the way search crawlers do. Classic search engines like Google weigh keywords and backlinks. AI engines that use RAG (Retrieval-Augmented Generation) work in a new way. They cut pages into chunks, turn ideas into vectors, and match each question to the meaning of the text.</p>
+            <p className="bp-deck">Search is splitting into many places. To <strong>optimize content for generative AI</strong>, writers need to know that large language models (LLMs) don't read pages the way search crawlers do. Classic search engines like Google weigh keywords and backlinks. AI engines that use <Link to={`/${lang}/glossary#retrieval-augmented-generation-rag`}>RAG (Retrieval-Augmented Generation)</Link> work in a new way. They cut pages into chunks, turn ideas into vectors, and match each question to the meaning of the text.</p>
           </header>
 
           {/* Intro */}
@@ -221,7 +223,7 @@ export default function HighVisibilityContentPage() {
               <h2>Local GEO and Off-Page Entity Corroboration</h2>
             </div>
             <p>On-page <strong>semantic structure for SEO</strong> is only half the job. AI engines check a claim against many sources before they trust it.</p>
-            <p>A brand, fact, or idea that shows up on many trusted, unrelated sites carries far more weight in a RAG system. Brand mentions (even without links) and steady PR are key. They build the entity authority you need to earn top AI citations.</p>
+            <p>A brand, fact, or idea that shows up on many trusted, unrelated sites carries far more weight in a RAG system. Brand mentions (even without links) and steady PR are key. They build the <Link to={`/${lang}/blog/entity-based-seo`}>entity authority</Link> you need to earn top AI citations.</p>
             <p><strong>The Local GEO Advantage:</strong> For brands that want to be found locally, outside proof matters even more. AI engines check what your page says against local listings, local news, and map data. Keep your NAP (Name, Address, Phone) exactly the same everywhere, and in line with your page text. Then LLMs won't get mixed signals about your business.</p>
           </section>
 

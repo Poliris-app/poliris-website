@@ -140,12 +140,15 @@
   display: inline-block;
   flex-shrink: 0;
 }
+.bp-nowrap { white-space: nowrap; }
+
 .bp-title {
   font-family: var(--manrope);
   font-size: clamp(2rem, 4.5vw, 3rem);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.035em;
+  text-wrap: balance; /* even lines, no single word left on the last one */
   color: #0d1020;
   margin-bottom: 1.25rem;
 }
@@ -658,4 +661,7 @@
 @media (max-width: 560px) {
   .bp-main { padding: 0 1.25rem 4rem; }
   .bp-hero { padding: 2.5rem 0 2rem; }
+  /* The meta line wraps here, and a separator would be left at the end or
+     start of a row; the gap alone separates the items. */
+  .bp-meta .bp-dot { display: none; }
 }

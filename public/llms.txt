@@ -1,0 +1,43 @@
+# Poliris
+
+> Track your brand's visibility across AI search engines, perform technical AI SEO & GEO audits, and fix issues fast. The complete AI search platform.
+
+Poliris is available in English (/en/) and French (/fr/). Plans, credits and features are described on the pages below; this file only points to them.
+
+## Products
+
+- [AI Visibility](https://poliris.io/en/visibility): Track your brand's share of voice in ChatGPT, Claude, Perplexity and Gemini. See the sources behind AI answers and benchmark competitors.
+- [AI Sentiment](https://poliris.io/en/sentiment): See how ChatGPT, Perplexity, Gemini and DeepSeek describe your brand. Track AI sentiment, monitor your reputation and fix perception gaps.
+- [Technical Audit](https://poliris.io/en/technical-audit): Run technical SEO tests for search engines & AI bots like ChatGPT and Perplexity. Turn complex site audit data into automated, 1-click live fixes.
+- [Content Writing](https://poliris.io/en/content-writing): Generate, score, and publish brand-aware content built for GEO and SEO. Close AI visibility gaps and earn citations in ChatGPT, Perplexity, & Claude.
+- [Keywords](https://poliris.io/en/keywords): See the searches your customers make, where you and your competitors rank in each country, and what to do next to win them on Google and in AI.
+
+## Plans and help
+
+- [Pricing](https://poliris.io/en/pricing): Choose how much AI visibility coverage you need. Every plan includes sentiment tracking, competitor benchmarking, and real-time GEO scoring.
+- [Documentation](https://poliris.io/en/docs): Guides and reference for Poliris: set up AI visibility audits, run technical SEO audits, plan your roadmap and connect your website.
+- [FAQs](https://poliris.io/en/faqs): Answers to common questions about Poliris: getting started, GEO and technical audits, the Poli agent and content, team admin, billing and integrations.
+- [Glossary](https://poliris.io/en/glossary): AI search and GEO terms in plain English: AEO, AI Overviews, citations, entities, RAG, structured data, zero-click search and Poliris's own vocabulary.
+- [Book a demo](https://poliris.io/en/demo): Book a 1-hour live demo, run a free GEO audit, or reach out about agency partnership.
+
+## Articles
+
+- [Blog](https://poliris.io/en/blog): Explore field notes, frameworks, and strategies on AI visibility, GEO, and AI SEO. Learn how to optimize your brand for ChatGPT, Perplexity, and Gemini.
+
+## Français
+
+- [Accueil](https://poliris.io/fr/): Suivez la visibilité de votre marque dans les moteurs IA, auditez votre site et déployez les correctifs, produit par produit.
+- [Visibilité IA](https://poliris.io/fr/visibility): Suivez où votre marque apparaît dans les réponses IA (ChatGPT, Gemini, Perplexity…) et repérez où vous perdez du terrain.
+- [Sentiment IA](https://poliris.io/fr/sentiment): Surveillez la façon dont les moteurs IA parlent de votre marque et détectez tout propos erroné, prudent ou nuisible.
+- [Audit Technique](https://poliris.io/fr/technical-audit): Identifiez et corrigez les problèmes techniques qui empêchent les moteurs IA de lire et recommander votre site.
+- [Rédaction IA](https://poliris.io/fr/content-writing): Générez des pages optimisées pour l'IA et des données structurées pour faire recommander votre marque par les moteurs IA.
+- [Mots-clés](https://poliris.io/fr/keywords): Les recherches de vos clients, votre position et celle des concurrents dans chaque pays, et quoi faire pour les gagner sur Google et dans les IA.
+- [Tarifs](https://poliris.io/fr/pricing): Choisissez votre couverture de visibilité IA. Chaque forfait inclut le suivi du sentiment, le benchmark concurrentiel et le score GEO.
+- [Documentation](https://poliris.io/fr/docs): Guides et référence de Poliris : configurer les audits de visibilité IA, lancer l'audit technique, planifier la roadmap, connecter votre site.
+- [FAQ](https://poliris.io/fr/faqs): Réponses aux questions fréquentes sur Poliris : premiers pas, audits GEO et technique, agent Poli et contenu, équipe, facturation, intégrations.
+- [Glossaire](https://poliris.io/fr/glossary): Les termes de la recherche IA et du GEO expliqués simplement : AEO, AI Overviews, citations, entités, RAG, données structurées et vocabulaire de Poliris.
+- [Blog](https://poliris.io/fr/blog): Insights, guides et stratégie sur la visibilité IA et le Generative Engine Optimisation (GEO).
+
+## Optional
+
+- [Sitemap](https://poliris.io/sitemap.xml): every public page, English and French

@@ -6,6 +6,7 @@ import Footer from '../../components/Footer';
 import { useLang } from '../../contexts/LangContext';
 import '../../blog-post.css';
 import RelatedLinks from '../../components/RelatedLinks';
+import PostUpdated from '../../components/PostUpdated';
 
 const SECTIONS = [
   { id: 's-paradigm',   label: 'The Paradigm Shift' },
@@ -122,9 +123,10 @@ export default function DeathOfTraditionalSearchPage() {
               <span>Poliris Team</span>
               <span className="bp-dot" />
               <span>Jun 30, 2026</span>
+              <PostUpdated slug="death-of-traditional-search-geo-priority" />
             </div>
             <h1 className="bp-title">The Death of Traditional Search: Why GEO Is Your New Priority</h1>
-            <p className="bp-deck">Generative engine optimization (GEO) is the practice of structuring content so AI answer engines extract and cite it directly. These engines include ChatGPT, Claude, and Gemini. Traditional SEO optimizes for ranked lists on Google. GEO targets the answer layer above the search results page.</p>
+            <p className="bp-deck"><Link to={`/${lang}/glossary#generative-engine-optimization-geo`}>Generative engine optimization (GEO)</Link> is the practice of structuring content so AI answer engines extract and cite it directly. These engines include ChatGPT, Claude, and Gemini. Traditional SEO optimizes for ranked lists on Google. GEO targets the answer layer above the search results page.</p>
             <p className="bp-deck">Search behavior has already changed. <a target="_blank" rel="noopener" href="https://www.gartner.com/en/newsroom/press-releases/2024-02-19-gartner-predicts-search-engine-volume-will-drop-25-percent-by-2026-due-to-ai-chatbots-and-other-virtual-agents" style={{ textDecoration: 'underline' }}>Gartner projects that traditional search volume will decline 25% by 2026</a>. Queries are shifting heavily to conversational AI interfaces. If your content lacks the right structure for this environment, it will likely be overlooked. Your Google rank will not matter. This guide is your digital strategy reset. You will learn exactly how GEO works, why it demands a different content architecture than classic SEO, and how generative AI SEO principles help you adapt today.</p>
             <div className="bp-tags">GEO · SEO · AI Search Visibility</div>
           </header>

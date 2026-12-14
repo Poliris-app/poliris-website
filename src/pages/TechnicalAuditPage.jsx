@@ -7,6 +7,7 @@ import Hero from '../components/Hero';
 import CtaBand from '../components/CtaBand';
 import RelatedLinks from '../components/RelatedLinks';
 import { useLang } from '../contexts/LangContext';
+import { heroH1 } from '../content/hero-h1';
 import { trackEvent } from '../lib/analytics';
 import { AuditVis } from '../components/ProductCarousel';
 import SiteOverviewMockup from '../components/SiteOverviewMockup';
@@ -131,10 +132,11 @@ function tagTint(hex) {
 const TESTS_GRID = [...TESTS, ...TESTS, ...TESTS].map((tag, i) => ({ tag, color: TAG_COLORS[i % TAG_COLORS.length] }));
 
 export default function TechnicalAuditPage() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
 
   const ta      = t('technicalAudit');
   const hero    = ta.hero;
+  const h1      = heroH1(lang, 'technical-audit') ?? { pre: hero.titlePre, hl: hero.titleHl };
   const llm     = ta.llmBand;
   const dash    = ta.dashboard;
   const toc     = ta.toc;
@@ -174,7 +176,7 @@ export default function TechnicalAuditPage() {
         {/* ── HERO ─────────────────────────────────── */}
         <Hero
           eyebrow={hero.eyebrow}
-          title={<>{hero.titlePre} <HL>{hero.titleHl}</HL></>}
+          title={<>{h1.pre} <HL>{h1.hl}</HL></>}
           lead={hero.lead}
           primaryCta={hero.primaryCta}
           secondaryCta={hero.secondaryCta}

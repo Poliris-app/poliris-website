@@ -64,7 +64,7 @@ export default function DocsProse({ blocks, slug }) {
           {b.title ? (
             <h2 className="docs-block__h2" id={b.headId}>
               {b.title}
-              {b.anchorId ? <a className="docs-anchor" href={`#${b.anchorId}`} aria-label={anchorLabel}>#</a> : null}
+              {b.anchorId ? <a className="docs-anchor" href={`#${b.anchorId}`} aria-label={anchorLabel} /> : null}
             </h2>
           ) : null}
           <div className="docs-rich" dangerouslySetInnerHTML={{ __html: b.html }} />

@@ -1,4 +1,4 @@
-# Conditions Générales d'Utilisation
+# Conditions générales d'utilisation de Poliris
 
 **Dernière mise à jour : 23 novembre 2026**
 

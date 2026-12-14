@@ -39,6 +39,7 @@ export const routes = [
       { path: 'sentiment', element: <SentimentPage /> },
       { path: 'content-writing', element: <ContentWritingPage /> },
       { path: 'technical-audit', element: <TechnicalAuditPage /> },
+      { path: 'keywords', lazy: () => import('./pages/KeywordsPage').then((m) => ({ Component: m.default })) },
       { path: 'blog', element: <BlogPage /> },
       { path: 'blog/:slug', element: <BlogPostPage /> },
       { path: 'faqs', element: <FaqsPage /> },

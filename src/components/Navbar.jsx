@@ -5,7 +5,7 @@ import { trackEvent } from '../lib/analytics';
 import { hasAccountCookie } from '../lib/hasAccountCookie';
 import { APP_URL } from '../lib/appUrl';
 
-const PRODUCT_HREFS = ['/visibility', '/sentiment', '/technical-audit', '/content-writing'];
+const PRODUCT_HREFS = ['/visibility', '/sentiment', '/technical-audit', '/content-writing', '/keywords'];
 const RESOURCE_HREFS = ['/blog', '/faqs', '/glossary', '/docs'];
 
 const CHEVRON_DN = (
@@ -38,6 +38,10 @@ const PRODUCT_ICONS = [
   </svg>,
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="18" height="18" key="cw">
     <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+  </svg>,
+  // Keywords: a search with a rising trend (Lucide "search" + "trending-up").
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="18" height="18" key="kw">
+    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="m7.5 13 2.5-2.5 2 2 3-3"/>
   </svg>,
 ];
 
@@ -91,6 +95,17 @@ export default function Navbar() {
   // PRODUCT_HREFS/RESOURCE_HREFS regardless of locale — startsWith (not
   // exact equality) so a blog post's own slug still counts as "Resources".
   const path = location.pathname.replace(/^\/(en|fr)/, '') || '/';
+  // The same page in another language, as a real URL: the switcher options
+  // are <a href> links in the prerendered HTML, so crawlers reach every FR
+  // page from its EN twin and back (not only through hreflang and the
+  // sitemap). A plain click still switches in place without a reload.
+  const langHref = (code) => `/${code}${path === '/' ? '/' : path}`;
+  const onLangClick = (e, code, close) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    switchLang(code);
+    close();
+  };
   const isActive = (href) => path === href || path.startsWith(`${href}/`);
   const isProductsActive = PRODUCT_HREFS.some(isActive);
   const isResourcesActive = RESOURCE_HREFS.some(isActive);
@@ -184,13 +199,17 @@ export default function Navbar() {
                     <path d="m6 9 6 6 6-6"/>
                   </svg>
                 </button>
-                {langOpen && (
-                  <div className="nav__lang-drop">
+                {/* Always in the HTML (hidden until opened) so the links are crawlable. */}
+                <div className="nav__lang-drop" hidden={!langOpen}>
                     {langOptions.map(l => (
-                      <button
+                      <a
                         key={l.code}
+                        href={langHref(l.code)}
+                        hrefLang={l.code}
+                        lang={l.code}
+                        aria-current={lang === l.code ? 'true' : undefined}
                         className={`nav__lang-opt${lang === l.code ? ' active' : ''}`}
-                        onClick={() => { switchLang(l.code); setLangOpen(false); }}
+                        onClick={(e) => onLangClick(e, l.code, () => setLangOpen(false))}
                       >
                         {l.label}
                         {lang === l.code && (
@@ -198,10 +217,9 @@ export default function Navbar() {
                             <path d="M20 6 9 17l-5-5"/>
                           </svg>
                         )}
-                      </button>
+                      </a>
                     ))}
-                  </div>
-                )}
+                </div>
               </div>
             );
             return hasAccount ? (
@@ -298,13 +316,17 @@ export default function Navbar() {
           <div className="nav__mobile-bottom">
             <div className="nav__mobile-lang">
               {langOptions.map(l => (
-                <button
+                <a
                   key={l.code}
+                  href={langHref(l.code)}
+                  hrefLang={l.code}
+                  lang={l.code}
+                  aria-current={lang === l.code ? 'true' : undefined}
                   className={`nav__mobile-lang-btn${lang === l.code ? ' active' : ''}`}
-                  onClick={() => { switchLang(l.code); setOpen(false); }}
+                  onClick={(e) => onLangClick(e, l.code, () => setOpen(false))}
                 >
                   {l.code.toUpperCase()}
-                </button>
+                </a>
               ))}
             </div>
             {hasAccount ? (

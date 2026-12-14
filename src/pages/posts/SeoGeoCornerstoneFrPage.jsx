@@ -7,6 +7,7 @@ import { useLang } from '../../contexts/LangContext';
 import { trackEvent } from '../../lib/analytics';
 import '../../blog-post.css';
 import RelatedLinks from '../../components/RelatedLinks';
+import PostUpdated from '../../components/PostUpdated';
 
 const SECTIONS = [
   { id: 's-defining',  label: 'SEO vs. GEO' },
@@ -32,7 +33,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Quelles sont les alternatives et comment se comparent-elles ?',
-    a: <><strong>Les alternatives SEO</strong> comme la recherche payante ou la syndication de contenu peuvent générer du trafic à court terme, mais elles ne construisent pas la fondation crawlable et structurée que les <strong>moteurs de recherche IA</strong> requièrent. Le GEO sans fondamentaux SEO est une stratégie avec un plafond — des éclats de visibilité qui ne se capitalisent pas dans le temps.</>,
+    a: <><strong>Les alternatives SEO</strong> comme la recherche payante ou la syndication de contenu peuvent générer du trafic à court terme, mais elles ne construisent pas la fondation crawlable et structurée que les <strong>moteurs de recherche IA</strong> requièrent. Le GEO sans fondamentaux SEO est une stratégie avec un plafond : des éclats de visibilité qui ne se capitalisent pas dans le temps.</>,
   },
   {
     q: 'Comment choisir la bonne plateforme ?',
@@ -123,6 +124,7 @@ export default function SeoGeoCornerstoneFrPage() {
               <span>Équipe Poliris</span>
               <span className="bp-dot" />
               <span>23 juin 2026</span>
+              <PostUpdated slug="why-seo-is-the-cornerstone-of-geo-success" />
             </div>
             <h1 className="bp-title">Pourquoi le SEO est la pierre angulaire du succès GEO</h1>
             <p className="bp-deck">Le GEO a besoin du SEO. Ignorer ce lien est l'une des erreurs les plus coûteuses qu'une équipe de recherche puisse faire aujourd'hui. Sans des fondamentaux SEO solides, même la meilleure stratégie GEO s'effondre.</p>
@@ -139,11 +141,11 @@ export default function SeoGeoCornerstoneFrPage() {
             </div>
             <div className="bp-def-pair">
               <div className="bp-def-cell">
-                <div className="bp-def-label">GEO — Optimisation des moteurs génératifs</div>
+                <div className="bp-def-label">GEO : Optimisation des moteurs génératifs</div>
                 <p>Désigne la pratique consistant à structurer le contenu pour que les moteurs de recherche alimentés par l'IA puissent l'interpréter avec précision, le citer et le faire émerger dans les réponses générées. Contrairement au classement traditionnel, le GEO n'est pas une question de densité de mots-clés. Il s'agit de rendre votre contenu suffisamment fiable et lisible par les machines pour qu'un moteur IA le choisisse plutôt que celui d'un concurrent. Le GEO vous vaut une citation dans la réponse elle-même.</p>
               </div>
               <div className="bp-def-cell">
-                <div className="bp-def-label">SEO — Optimisation pour les moteurs de recherche</div>
+                <div className="bp-def-label">SEO : Optimisation pour les moteurs de recherche</div>
                 <p>Le SEO forme l'épine dorsale structurelle qui rend le GEO possible. Il repose sur des fondations techniques : des directives de crawl propres, un contenu structuré et de solides performances de site. Le SEO traditionnel vous vaut un lien bleu.</p>
               </div>
               <div className="bp-def-synergy">
@@ -180,10 +182,10 @@ export default function SeoGeoCornerstoneFrPage() {
             <p>Un responsable des achats cherchant des comparaisons de fournisseurs, ou un analyste financier cherchant des benchmarks de marché, ne défilera peut-être jamais au-delà d'un résumé généré par l'IA. Si votre contenu n'est pas cité dans ce résumé, vous n'existez pas pour cet utilisateur. C'est là que la <strong>portée de visibilité</strong> du GEO diverge de la logique SEO classique. Le SEO traditionnel vous vaut un lien bleu. Le GEO vous vaut une citation dans la réponse elle-même. La différence de comportement en termes de taux de clic est significative.</p>
             <p>Comment le GEO impacte-t-il le SEO traditionnel ? Il ne le remplace pas. Il amplifie les parties que les moteurs IA récompensent déjà : une structure claire, des signaux d'autorité et une architecture crawlable. Les praticiens de la recherche notent cette convergence directement, revenant constamment aux fondements techniques comme prérequis pour tout gain de visibilité IA.</p>
             <img className="bp-img" src={`${import.meta.env.BASE_URL}Blogs/Blog-1/fig-1.webp`} alt="Diagramme : flux de signaux SEO vers GEO" loading="lazy" width="1408" height="768" />
-            <p className="bp-img-caption">Fig. 1 — Comment les signaux SEO techniques se répercutent sur les résultats de citation IA</p>
+            <p className="bp-img-caption">Fig. 1 : Comment les signaux SEO techniques se répercutent sur les résultats de citation IA</p>
             <div className="bp-note">
               <div className="bp-note-label">Note d'expert</div>
-              <p>N'optimisez pas pour le GEO de manière isolée. Les taux de citation IA s'améliorent le plus rapidement lorsque vos fondamentaux SEO techniques sont déjà solides. Considérez le GEO comme le dernier étage d'un bâtiment, et le SEO technique comme les fondations sur lesquelles il repose. La plateforme Poliris est conçue autour de cette relation. Son tableau de bord de surveillance GEO suit la visibilité de marque et les taux de citation IA sur ChatGPT, Gemini et Perplexity, tandis que sa couche d'audit technique surveille les signaux au niveau du crawl qui rendent ces citations possibles.</p>
+              <p>N'optimisez pas pour le GEO de manière isolée. Les taux de citation IA s'améliorent le plus rapidement lorsque vos fondamentaux SEO techniques sont déjà solides. Considérez le GEO comme le dernier étage d'un bâtiment, et le SEO technique comme les fondations sur lesquelles il repose. La plateforme Poliris est conçue autour de cette relation. Son tableau de bord de surveillance GEO suit la visibilité de marque et les taux de citation IA sur ChatGPT, Gemini et Perplexity, tandis que sa couche d'<Link to={`/${lang}/technical-audit`}>audit technique</Link> surveille les signaux au niveau du crawl qui rendent ces citations possibles.</p>
             </div>
           </section>
 
@@ -195,15 +197,15 @@ export default function SeoGeoCornerstoneFrPage() {
             </div>
             <p><strong>Les crawlers web IA ne lisent pas votre contenu comme un humain.</strong> Ils analysent la structure, suivent les directives et extraient le sens à partir de signaux que vous ne voyez peut-être même pas. Comprendre cela change la façon dont vous construisez pour la visibilité. <strong>Les crawlers web IA</strong> sont des programmes automatisés qui récupèrent des pages web, traitent leur contenu et alimentent ces données dans des grands modèles de langage. Contrairement aux robots de recherche traditionnels, ils n'indexent pas seulement les mots-clés. Ils évaluent le contexte sémantique, la hiérarchie des titres et les balises lisibles par machine pour décider de ce que signifie réellement une page.</p>
             <img className="bp-img" src={`${import.meta.env.BASE_URL}Blogs/Blog-1/fig-2.webp`} alt="Illustration : crawler IA analysant la structure d'une page" loading="lazy" width="1406" height="651" />
-            <p className="bp-img-caption">Fig. 2 — Ce que voit un crawler IA vs. ce qu'un navigateur affiche</p>
+            <p className="bp-img-caption">Fig. 2 : Ce que voit un crawler IA vs. ce qu'un navigateur affiche</p>
             <h3>Comment cela affecte l'indexation et le classement GEO</h3>
-            <p><strong>L'indexation GEO</strong> fonctionne différemment de l'indexation de recherche standard. Les moteurs IA ne stockent pas seulement une URL. Ils extraient des affirmations, des entités et des faits, puis les classent par crédibilité et clarté. <strong>L'impact sur le classement IA</strong> dépend fortement de la structure de votre page pour l'extraction. Une page enfouie dans du JavaScript ou sans balises de titres propres est essentiellement invisible pour ces systèmes. Considérez deux articles de blog concurrents sur le même sujet : celui avec des définitions H2 explicites et des balises schema est cité par Perplexity. Celui sans est complètement ignoré. En pratique, la crawlabilité est une condition préalable à la citation IA. C'est pourquoi le GEO a besoin du SEO comme fondation technique, et non comme une réflexion après coup.</p>
+            <p><strong>L'indexation GEO</strong> fonctionne différemment de l'indexation de recherche standard. Les moteurs IA ne stockent pas seulement une URL. Ils extraient des affirmations, des <Link to={`/${lang}/blog/entity-based-seo`}>entités</Link> et des faits, puis les classent par crédibilité et clarté. <strong>L'impact sur le classement IA</strong> dépend fortement de la structure de votre page pour l'extraction. Une page enfouie dans du JavaScript ou sans balises de titres propres est essentiellement invisible pour ces systèmes. Considérez deux articles de blog concurrents sur le même sujet : celui avec des définitions H2 explicites et des balises schema est cité par Perplexity. Celui sans est complètement ignoré. En pratique, la crawlabilité est une condition préalable à la citation IA. C'est pourquoi le GEO a besoin du SEO comme fondation technique, et non comme une réflexion après coup.</p>
             <h3>Les trois signaux qui comptent le plus</h3>
             <p>Trois signaux comptent le plus pour les crawlers IA aujourd'hui :</p>
             <ul className="bp-prose-list">
               <li><strong>Directives de crawl propres</strong> dans votre <code>robots.txt</code> et vos balises meta robots.</li>
               <li><strong>Structure de titres logique</strong> qui reflète la hiérarchie du contenu.</li>
-              <li><strong>Données structurées</strong> qui identifient clairement vos sujets et entités clés.</li>
+              <li><strong><Link to={`/${lang}/glossary#donnees-structurees`}>Données structurées</Link></strong> qui identifient clairement vos sujets et entités clés.</li>
             </ul>
             <div className="bp-note">
               <div className="bp-note-label">Poliris surveille cela</div>

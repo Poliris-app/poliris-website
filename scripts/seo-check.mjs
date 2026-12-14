@@ -63,6 +63,10 @@ const report = (url, rule, detail) => {
   problems.push({ url, rule, detail });
 };
 const checkedImages = new Map();
+// Reported but not failing the build: copy that lives in Tolgee can only be
+// fixed there (a code edit is overwritten by the sync), so it can't block a deploy.
+const warnings = [];
+const warn = (url, rule, detail) => warnings.push({ url, rule, detail });
 
 for (const file of sitePages) {
   const url = urlOf(file);
@@ -97,6 +101,8 @@ for (const file of sitePages) {
   if (!h1s.length) report(url, 'H1 missing', '');
   if (h1s.length > 1) report(url, 'H1 multiple', h1s.map((h) => h.text).join(' | '));
   if (!headings.some((h) => h.level === 2)) report(url, 'H2 missing', '');
+  // A permalink glyph inside a heading becomes part of its text ("Applying a fix#").
+  for (const h of headings) if (/#\s*$/.test(h.text)) report(url, `H${h.level} text ends with "#"`, h.text);
   headings.forEach((h, i) => {
     const prev = headings[i - 1];
     if (h.level === 2 && !headings.slice(0, i).some((x) => x.level === 1)) report(url, 'H2 before the H1', h.text);
@@ -130,6 +136,19 @@ for (const file of sitePages) {
     walk(graph);
     for (const ref of refs) if (!ids.has(ref)) report(url, 'JSON-LD @id reference unresolved', ref);
   }
+
+  // Production must not load anything from a dev or preview host.
+  const devHost = html.match(/[a-z0-9.-]*(?:fly\.dev|localhost|vercel\.app)\b[^"'\s<]*/i);
+  if (devHost) report(url, 'dev or preview host in the HTML', devHost[0]);
+
+  // An <a> without href is not a link for crawlers or keyboards.
+  for (const m of body.matchAll(/<a(?=[\s>])(?![^>]*\shref=)[^>]*>([\s\S]{0,60})/gi)) {
+    report(url, '<a> without href', text(m[1]).slice(0, 60));
+  }
+
+  // House style: no em dashes in visible copy.
+  const visible = text(body.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' '));
+  for (const m of visible.matchAll(/.{0,40}—.{0,40}/g)) warn(url, 'em dash in visible text', m[0]);
 
   // Images.
   for (const m of body.matchAll(/<img\b[^>]*>/gi)) {
@@ -183,5 +202,13 @@ console.log(`SEO check: ${sitePages.length} pages, ${problems.length} problem(s)
 for (const [rule, list] of Object.entries(byRule)) {
   console.log(`\n✗ ${rule} (${list.length})`);
   for (const p of list) console.log(`   ${p.url}${p.detail ? `  —  ${p.detail}` : ''}`);
+}
+if (warnings.length) {
+  console.log(`\nWarnings (not failing the build): ${warnings.length}`);
+  const byWarn = warnings.reduce((acc, p) => ((acc[p.rule] ??= []).push(p), acc), {});
+  for (const [rule, list] of Object.entries(byWarn)) {
+    console.log(`\n! ${rule} (${list.length})`);
+    for (const p of list) console.log(`   ${p.url}  ${p.detail}`);
+  }
 }
 if (problems.length) process.exit(1);

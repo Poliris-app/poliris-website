@@ -2,13 +2,14 @@ import { Link } from 'react-router-dom';
 import { useLang } from '../contexts/LangContext';
 import { RELATED } from '../content/related';
 import { DOC_SEO_TITLES } from '../content/docs-seo';
+import { withBlogCards } from '../content/blog-cards';
 import { PAGE_SLUGS } from '../seo';
 import { stripBrand } from '../lib/schema';
 import '../related-links.css';
 
 // Product pages in navigation-menu order, so their names come from the menu
 // (nav.productsMenu) exactly as visitors see them.
-const PRODUCT_ORDER = ['visibility', 'sentiment', 'technical-audit', 'content-writing'];
+const PRODUCT_ORDER = ['visibility', 'sentiment', 'technical-audit', 'content-writing', 'keywords'];
 
 const href = (lang, path) => `/${lang}/${path}`;
 
@@ -27,7 +28,7 @@ export default function RelatedLinks({ page, variant = 'inline', comparison = fa
   if (!entry) return null;
 
   const docTitles = DOC_SEO_TITLES[lang] ?? DOC_SEO_TITLES.en;
-  const posts = t('blog.posts');
+  const posts = withBlogCards(t('blog.posts'), lang);
   const postTitle = (slug) => {
     const p = Array.isArray(posts) ? posts.find((x) => x.slug === slug) : null;
     return p?.title ? String(p.title).replace(/\.\s*$/, '') : null;

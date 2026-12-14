@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import Seo from '../components/Seo';
 import DocsShell from '../components/docs/DocsShell';
 import DocsProse from '../components/docs/DocsProse';
+import { extraBlocksOf } from '../content/docs-extra';
 import DocsTests from '../components/docs/DocsTests';
 import ChapterIcon from '../components/docs/ChapterIcon';
 import { useLang } from '../contexts/LangContext';
@@ -10,7 +11,7 @@ import { DOC_CHAPTERS } from '../content/docs-structure';
 import { getChapter, getChapterIndex } from '../content/docs-content';
 import { trackEvent } from '../lib/analytics';
 import { fitDescription } from '../lib/serpWidth';
-import { DOC_SEO_TITLES } from '../content/docs-seo';
+import { DOC_SEO_TITLES, DOC_SEO_DESCRIPTIONS, DOC_H1, DOC_OPENERS, DOC_OPENER_LABEL } from '../content/docs-seo';
 import { updatedOf } from '../content/docs-updated';
 
 // The authored copy is HTML with entities (&nbsp;, &rsquo;…); a meta
@@ -122,9 +123,11 @@ export default function DocsChapterPage() {
   const prev = pos > 0 ? index[pos - 1] : null;
   const next = pos >= 0 && pos < index.length - 1 ? index[pos + 1] : null;
 
+  // The synced chapter blocks, then any sections kept in code (docs-extra.js).
+  const blocks = [...(copy?.blocks ?? []), ...extraBlocksOf(lang, slug)];
   const onThisPage = !copy ? [] : meta.kind === 'tests'
     ? (copy.categories ?? []).map((c) => ({ id: c.id, title: c.title }))
-    : (copy.blocks ?? []).filter((b) => b.title).map((b) => ({ id: b.id, title: b.title }));
+    : blocks.filter((b) => b.title).map((b) => ({ id: b.id, title: b.title }));
   const activeId = useActiveSection(onThisPage.map((s) => s.id));
 
   // An unknown chapter goes back to the documentation index rather than
@@ -133,9 +136,15 @@ export default function DocsChapterPage() {
 
   const group = copy.breadcrumb?.[1];
 
-  const description = meta.kind === 'tests'
+  // Hand-written description first (docs-seo.js); the cut-down opening copy
+  // only for a chapter that has none yet.
+  const description = DOC_SEO_DESCRIPTIONS[lang]?.[slug] ?? (meta.kind === 'tests'
     ? summarise([ledeOf(copy.intro)])
-    : summarise((copy.blocks ?? []).map((b) => b.html));
+    : summarise((copy.blocks ?? []).map((b) => b.html)));
+  // A descriptive H1; the short chapter title stays in the sidebar and breadcrumb.
+  const h1 = DOC_H1[lang]?.[slug] ?? copy.title;
+  // What the reader will be able to do; same note style as the chapter callouts.
+  const opener = DOC_OPENERS[lang]?.[slug];
   const seoTitle = DOC_SEO_TITLES[lang]?.[slug] ?? `${copy.title} | Poliris Docs`;
   const updated = updatedOf(slug);
   const updatedLabel = formatUpdated(updated, lang);
@@ -168,7 +177,7 @@ export default function DocsChapterPage() {
         <ChapterIcon slug={slug} size="lg" />
         <div>
           {group ? <p className="docs-chapter__eyebrow">{group}</p> : null}
-          <h1 className="docs-h1">{copy.title}</h1>
+          <h1 className="docs-h1">{h1}</h1>
           {updatedLabel ? (
             <p className="docs-chapter__updated">
               {lang === 'fr' ? 'Mis \u00e0 jour le ' : 'Last updated '}
@@ -178,9 +187,17 @@ export default function DocsChapterPage() {
         </div>
       </header>
 
+      {opener ? (
+        <div className="docs-rich docs-opener">
+          <div className="callout">
+            <p><strong>{DOC_OPENER_LABEL[lang] ?? DOC_OPENER_LABEL.en}</strong>, {opener}</p>
+          </div>
+        </div>
+      ) : null}
+
       {meta.kind === 'tests'
         ? <DocsTests chapter={copy} slug={slug} />
-        : <DocsProse blocks={copy.blocks ?? []} slug={slug} />}
+        : <DocsProse blocks={blocks} slug={slug} />}
 
       <nav className="docs-pager" aria-label={lang === 'fr' ? 'Chapitres' : 'Chapters'}>
         {prev ? (
