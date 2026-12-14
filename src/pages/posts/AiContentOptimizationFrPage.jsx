@@ -327,10 +327,9 @@ export default function AiContentOptimizationFrPage() {
             </div>
             <p className="bp-takeaways-outro">La meilleure approche consiste à considérer l'IA comme une couche de production, et non comme un remplacement du jugement éditorial. Commencez par auditer vos pages les plus performantes, identifiez les domaines dans lesquels l'optimisation de contenu peut apporter les améliorations les plus importantes, puis développez votre stratégie à partir de ces résultats. C'est une prochaine étape que vous pouvez entreprendre dès aujourd'hui.</p>
           </div>
-
-          <RelatedLinks page="blog/ai-content-optimization-brand-visibility" />
         </main>
       </div>
+      <RelatedLinks page="blog/ai-content-optimization-brand-visibility" variant="band" />
       <Footer />
     </div>
   );

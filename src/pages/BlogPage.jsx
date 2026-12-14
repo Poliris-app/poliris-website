@@ -11,24 +11,90 @@ import { withBlogCards } from '../content/blog-cards';
 import HubIntro from '../components/HubIntro';
 import '../blog.css';
 
-const POST_GRADIENTS = [
-  'radial-gradient(ellipse 65% 65% at 72% 22%, rgba(88,124,220,0.52) 0%, transparent 62%), radial-gradient(ellipse 55% 55% at 18% 78%, rgba(148,182,255,0.32) 0%, transparent 62%), #dce8ff',
-  'radial-gradient(ellipse 60% 60% at 28% 72%, rgba(60,190,110,0.52) 0%, transparent 62%), radial-gradient(ellipse 50% 50% at 75% 28%, rgba(140,230,170,0.30) 0%, transparent 60%), #dff5e8',
-  'radial-gradient(ellipse 60% 60% at 62% 38%, rgba(90,110,220,0.50) 0%, transparent 62%), radial-gradient(ellipse 45% 45% at 25% 70%, rgba(160,180,245,0.28) 0%, transparent 58%), #dce4f8',
-  'radial-gradient(ellipse 62% 62% at 70% 28%, rgba(220,80,130,0.48) 0%, transparent 62%), radial-gradient(ellipse 50% 50% at 28% 74%, rgba(255,160,190,0.28) 0%, transparent 58%), #fce8f0',
-  'radial-gradient(ellipse 60% 60% at 28% 70%, rgba(230,165,40,0.52) 0%, transparent 62%), radial-gradient(ellipse 50% 50% at 72% 28%, rgba(255,210,100,0.28) 0%, transparent 58%), #fef6d0',
-  'radial-gradient(ellipse 60% 60% at 60% 38%, rgba(140,100,220,0.50) 0%, transparent 62%), radial-gradient(ellipse 48% 48% at 28% 68%, rgba(190,160,245,0.28) 0%, transparent 58%), #ede8fc',
-  'radial-gradient(ellipse 60% 60% at 72% 22%, rgba(50,190,150,0.50) 0%, transparent 62%), radial-gradient(ellipse 48% 48% at 24% 74%, rgba(120,230,200,0.28) 0%, transparent 58%), #ddf5ee',
-  'radial-gradient(ellipse 60% 60% at 30% 62%, rgba(70,130,220,0.50) 0%, transparent 62%), radial-gradient(ellipse 48% 48% at 72% 30%, rgba(140,190,255,0.28) 0%, transparent 58%), #dceeff',
-  'radial-gradient(ellipse 60% 60% at 60% 36%, rgba(170,100,220,0.50) 0%, transparent 62%), radial-gradient(ellipse 48% 48% at 26% 70%, rgba(210,160,245,0.28) 0%, transparent 58%), #f0e4fc',
-  'radial-gradient(ellipse 60% 60% at 68% 28%, rgba(220,90,150,0.46) 0%, transparent 62%), radial-gradient(ellipse 48% 48% at 26% 72%, rgba(255,140,180,0.26) 0%, transparent 58%), #fce4f2',
-  'radial-gradient(ellipse 62% 62% at 30% 30%, rgba(34,81,212,0.48) 0%, transparent 62%), radial-gradient(ellipse 50% 50% at 72% 70%, rgba(100,140,255,0.28) 0%, transparent 58%), #dce6ff',
-];
+// Cover images, by post slug. Files live in public/Blogs/covers as
+// <slug>-640.webp and <slug>-1100.webp, cut from the 1280x720 sources in
+// public/Blogs (all 16:9, so 640x360 and 1100x619). `pos` is an optional
+// crop focus inside the 16:10 card frame.
+// Not in the locale files on purpose: an image is not a translation, and
+// Tolgee merges blog.posts by index.
+const COVERS = {
+  'why-seo-is-the-cornerstone-of-geo-success': {
+    alt: {
+      en: 'Three stone blocks stacked into a stepped foundation under a clear sky',
+      fr: 'Trois blocs de pierre empilés en fondation à degrés sous un ciel clair',
+    },
+  },
+  'beyond-keywords-ai-content-generation': {
+    alt: {
+      en: 'Scattered letter tiles beside a closed leather-bound book',
+      fr: 'Des lettres en bois éparpillées à côté d’un livre relié en cuir',
+    },
+  },
+  'blueprint-for-high-visibility-content': {
+    alt: {
+      en: 'Neatly layered sheets of cream and blue paper',
+      fr: 'Des feuilles de papier crème et bleues superposées avec soin',
+    },
+  },
+  'death-of-traditional-search-geo-priority': {
+    pos: '85% 50%',
+    alt: {
+      en: 'An old card catalog drawer pulled open in the dark',
+      fr: 'Un vieux tiroir de fichier bibliothécaire ouvert dans la pénombre',
+    },
+  },
+  'entity-based-seo': {
+    alt: {
+      en: 'A ball-and-stick model of linked nodes with one blue node at its center',
+      fr: 'Un modèle de nœuds reliés par des tiges, avec un nœud bleu au centre',
+    },
+  },
+  'ai-brand-visibility-strategies': {
+    pos: '70% 50%',
+    alt: {
+      en: 'Warm light spilling across the floor from an open doorway',
+      fr: 'Une lumière chaude qui se répand au sol depuis une porte ouverte',
+    },
+  },
+  'poliris-comparison': {
+    alt: {
+      en: 'Calipers, rulers, a protractor and other measuring tools laid side by side',
+      fr: 'Pieds à coulisse, règles, rapporteur et autres outils de mesure alignés',
+    },
+  },
+  'ai-content-optimization-brand-visibility': {
+    alt: {
+      en: 'A grid of dark cubes with one cube glowing white',
+      fr: 'Une grille de cubes sombres dont un seul brille en blanc',
+    },
+  },
+};
 
-function Thumb({ gradient, label, className }) {
+// The post's cover image, or for a post without one, a flat ink panel with
+// its topic. `lead` is the large lead story at the top (loaded eagerly).
+function Cover({ post, lang, lead = false }) {
+  const c = COVERS[post.slug];
+  const base = `/Blogs/covers/${post.slug}`;
   return (
-    <div className={className} style={{ background: gradient }}>
-      <span className="blog-thumb-label">{label}</span>
+    <div className={`blog-cover${lead ? ' blog-cover--lead' : ''}${c ? '' : ' blog-cover--plain'}`}>
+      {c ? (
+        <>
+          <img
+            src={`${base}-640.webp`}
+            srcSet={`${base}-640.webp 640w, ${base}-1100.webp 1100w`}
+            sizes={lead ? '(max-width: 880px) 100vw, 600px' : '(max-width: 560px) 100vw, (max-width: 880px) 50vw, 340px'}
+            width="640"
+            height="360"
+            alt={c.alt[lang] ?? c.alt.en}
+            loading={lead ? 'eager' : 'lazy'}
+            decoding="async"
+            style={c.pos ? { objectPosition: c.pos } : undefined}
+          />
+          <span className="blog-cover-tag">{post.label}</span>
+        </>
+      ) : (
+        <span className="blog-cover-label">{post.label}</span>
+      )}
     </div>
   );
 }
@@ -50,18 +116,24 @@ export default function BlogPage() {
   // string Tolgee doesn't manage, so sorting by it is what actually puts the
   // newest post first on the page regardless of where it sits in the file.
   const sortedPosts = [...rawPosts].sort((a, b) => (b.dateValue ?? '').localeCompare(a.dateValue ?? ''));
-  const POSTS = sortedPosts.map((p, i) => ({ ...p, gradient: POST_GRADIENTS[i] }));
-
-  const filtered = POSTS.filter(p => {
+  const filtered = sortedPosts.filter(p => {
     const matchCat = filterIdx === 0 || p.category === cats[filterIdx];
     const q = search.toLowerCase();
     const matchSearch = !q || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
     return matchCat && matchSearch;
   });
 
-  const showFeatured = filterIdx === 0 && !search && filtered[0]?.featured;
-  const featured = showFeatured ? filtered[0] : null;
-  const grid = showFeatured ? filtered.slice(1) : filtered;
+  // One post leads, large, when the full list is shown: one marked
+  // `featured` if any, else the newest post that has a cover image (a lead
+  // without a picture is a big empty panel), else the newest. The rest stay
+  // in date order below. While filtering or searching, every match is a
+  // plain card.
+  const showFeatured = filterIdx === 0 && !search && filtered.length > 0;
+  const featured = showFeatured
+    ? filtered.find(p => p.featured) ?? filtered.find(p => COVERS[p.slug]) ?? filtered[0]
+    : null;
+  const grid = featured ? filtered.filter(p => p !== featured) : filtered;
+  const postUrl = (p) => (p.slug ? `/${lang}/blog/${p.slug}` : '#');
 
   return (
     <div>
@@ -107,14 +179,17 @@ export default function BlogPage() {
               </div>
             </div>
 
-            {/* Featured post */}
+            {/* Lead story: the newest post */}
             {featured && (
-              <Link to={featured.slug ? `/${lang}/blog/${featured.slug}` : '#'} className="blog-featured">
-                <Thumb gradient={featured.gradient} label={featured.label} className="blog-featured-thumb" />
+              <Link key={`lead-${filterIdx}`} to={postUrl(featured)} className="blog-featured">
+                <Cover post={featured} lang={lang} lead />
                 <div className="blog-featured-body">
+                  <p className="blog-kicker">
+                    <span className="blog-kicker-topic">{featured.label}</span>
+                    <time dateTime={featured.dateValue}>{featured.date}</time>
+                  </p>
                   <h2 className="blog-featured-title">{featured.title}</h2>
                   <p className="blog-featured-desc">{featured.desc}</p>
-                  <p className="blog-featured-meta">By <span>{featured.author}</span> · {featured.date}</p>
                   <span className="blog-read">{t('blog.readArticle')}</span>
                 </div>
               </Link>
@@ -122,11 +197,13 @@ export default function BlogPage() {
 
             {/* Grid */}
             {grid.length > 0 ? (
-              <div className="blog-grid">
-                {grid.map(post => (
-                  <Link key={post.id} to={post.slug ? `/${lang}/blog/${post.slug}` : '#'} className="blog-card">
-                    <Thumb gradient={post.gradient} label={post.label} className="blog-card-thumb" />
+              <div className="blog-grid" key={`grid-${filterIdx}`}>
+                {/* Keyed on the category so a filter change replays the entrance. */}
+                {grid.map((post, i) => (
+                  <Link key={post.id} to={postUrl(post)} className="blog-card" style={{ '--i': Math.min(i, 8) }}>
+                    <Cover post={post} lang={lang} />
                     <div className="blog-card-body">
+                      <time className="blog-card-date" dateTime={post.dateValue}>{post.date}</time>
                       {/* h2, not h3: each card is a top-level item of the
                           list under the page's h1. As an h3 the page ran
                           h1 -> h3 with no h2 between them, which is the
@@ -134,7 +211,7 @@ export default function BlogPage() {
                           class, so this changes the outline only. */}
                       <h2 className="blog-card-title">{post.title}</h2>
                       <p className="blog-card-desc">{post.desc}</p>
-                      <span className="blog-card-date">{post.date}</span>
+                      <span className="blog-read blog-read--card">{t('blog.readArticle')}</span>
                     </div>
                   </Link>
                 ))}

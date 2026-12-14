@@ -327,10 +327,9 @@ export default function AiContentOptimizationPage() {
             </div>
             <p className="bp-takeaways-outro">The better approach is to treat AI as a production layer, not a replacement for editorial judgment. Audit your top-performing pages first, identify where <strong>content optimization</strong> creates the clearest lift, then build from there. That's a next step you can take today.</p>
           </div>
-
-          <RelatedLinks page="blog/ai-content-optimization-brand-visibility" />
         </main>
       </div>
+      <RelatedLinks page="blog/ai-content-optimization-brand-visibility" variant="band" />
       <Footer />
     </div>
   );

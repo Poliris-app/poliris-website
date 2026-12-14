@@ -149,7 +149,7 @@ export default function SeoGeoCornerstonePage() {
                 <p>SEO forms the structural backbone that makes GEO possible. It relies on technical foundations like clean crawl directives, structured content, and strong site performance. Traditional SEO earns you a blue link.</p>
               </div>
               <div className="bp-def-synergy">
-                <div className="bp-def-label" style={{ color: 'rgba(255,255,255,0.45)' }}>The synergy</div>
+                <div className="bp-def-label">The synergy</div>
                 <p>The two disciplines aren't competing priorities. They're the same engine running on different fuel. To put it simply: SEO gets you on the shelf; GEO gets you read aloud by the assistant behind the counter.</p>
               </div>
             </div>
@@ -336,10 +336,9 @@ export default function SeoGeoCornerstonePage() {
             </div>
             <p className="bp-takeaways-outro">The better approach is to measure both signals together, not separately. Poliris does exactly that, monitoring crawl directives, AI citation rates, and sentiment metrics across every major LLM in one place. Start there. That's your first concrete step toward lasting <strong>AI-driven success</strong> in modern search.</p>
           </div>
-
-          <RelatedLinks page="blog/why-seo-is-the-cornerstone-of-geo-success" />
         </main>
       </div>
+      <RelatedLinks page="blog/why-seo-is-the-cornerstone-of-geo-success" variant="band" />
       <Footer />
     </div>
   );

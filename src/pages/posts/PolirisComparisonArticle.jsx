@@ -528,10 +528,9 @@ export default function PolirisComparisonArticle({ content: c }) {
               {(body[s.id] ?? standard)(s)}
             </section>
           ))}
-
-          <RelatedLinks page="blog/poliris-comparison" />
         </main>
       </div>
+      <RelatedLinks page="blog/poliris-comparison" variant="band" />
       <Footer />
     </div>
   );

@@ -281,10 +281,9 @@ export default function EntityBasedSeoFrPage() {
             </div>
             <p className="bp-takeaways-intro">Les praticiens qui prospèrent dans cet environnement traitent leur site comme une base de connaissances structurée. Ils relient leurs entités à des identifiants Wikidata. Ils font tourner des audits de schema selon un cycle régulier. Cette discipline opérationnelle sépare les sites qui apparaissent dans les AI Overviews de ceux qui n'y apparaissent pas. L'<strong>évolution</strong> continue. Commencez par une entité. Construisez à partir de là.</p>
           </div>
-
-          <RelatedLinks page="blog/entity-based-seo" />
         </main>
       </div>
+      <RelatedLinks page="blog/entity-based-seo" variant="band" />
       <Footer />
     </div>
   );

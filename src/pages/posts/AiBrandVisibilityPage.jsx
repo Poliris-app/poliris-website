@@ -278,10 +278,9 @@ export default function AiBrandVisibilityPage() {
             </div>
             <p className="bp-takeaways-outro">The brands gaining ground in 2026 aren't the ones with the biggest budgets. They're the ones treating brand reputation management as a live, data-fed discipline rather than a quarterly review.</p>
           </div>
-
-          <RelatedLinks page="blog/ai-brand-visibility-strategies" />
         </main>
       </div>
+      <RelatedLinks page="blog/ai-brand-visibility-strategies" variant="band" />
       <Footer />
     </div>
   );

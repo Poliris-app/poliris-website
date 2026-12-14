@@ -149,7 +149,7 @@ export default function SeoGeoCornerstoneFrPage() {
                 <p>Le SEO forme l'épine dorsale structurelle qui rend le GEO possible. Il repose sur des fondations techniques : des directives de crawl propres, un contenu structuré et de solides performances de site. Le SEO traditionnel vous vaut un lien bleu.</p>
               </div>
               <div className="bp-def-synergy">
-                <div className="bp-def-label" style={{ color: 'rgba(255,255,255,0.45)' }}>La synergie</div>
+                <div className="bp-def-label">La synergie</div>
                 <p>Les deux disciplines ne sont pas des priorités concurrentes. Elles sont le même moteur fonctionnant avec un carburant différent. Pour résumer simplement : le SEO vous met sur l'étagère ; le GEO vous fait lire à voix haute par l'assistant derrière le comptoir.</p>
               </div>
             </div>
@@ -336,10 +336,9 @@ export default function SeoGeoCornerstoneFrPage() {
             </div>
             <p className="bp-takeaways-outro">La meilleure approche est de mesurer les deux signaux ensemble, et non séparément. Poliris fait exactement cela, en surveillant les directives de crawl, les taux de citation IA et les métriques de sentiment sur chaque LLM majeur en un seul endroit. Commencez par là. C'est votre première étape concrète vers un <strong>succès piloté par l'IA</strong> durable dans la recherche moderne.</p>
           </div>
-
-          <RelatedLinks page="blog/why-seo-is-the-cornerstone-of-geo-success" />
         </main>
       </div>
+      <RelatedLinks page="blog/why-seo-is-the-cornerstone-of-geo-success" variant="band" />
       <Footer />
     </div>
   );

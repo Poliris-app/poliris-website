@@ -290,10 +290,9 @@ export default function HighVisibilityContentFrPage() {
               ))}
             </div>
           </section>
-
-          <RelatedLinks page="blog/blueprint-for-high-visibility-content" />
         </main>
       </div>
+      <RelatedLinks page="blog/blueprint-for-high-visibility-content" variant="band" />
       <Footer />
     </div>
   );
