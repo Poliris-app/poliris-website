@@ -10,7 +10,9 @@
 //
 // Keys: product page keys from src/seo.js PAGE_SLUGS, or "blog/<slug>".
 // docs: chapter slugs (src/content/docs-structure.js); posts: blog slugs
-// (src/seo.js BLOG_POST_SLUGS); product: a product page key.
+// (src/seo.js BLOG_POST_SLUGS), or { slug, anchor } to set the link text
+// instead of the post's card title; product: a product page key.
+// A post missing in a language (src/seo.js POST_LANGS) is skipped there.
 export const RELATED = {
   visibility: {
     docs: ['ai-reputation', 'citations', 'glossary'],
@@ -22,7 +24,11 @@ export const RELATED = {
   },
   'technical-audit': {
     docs: ['technical-audit', 'technical-fixes', 'test-reference'],
-    posts: ['why-seo-is-the-cornerstone-of-geo-success', 'entity-based-seo'],
+    posts: [
+      { slug: 'ranking-on-google-but-not-cited-by-ai', anchor: 'ranking but not cited by AI' },
+      'why-seo-is-the-cornerstone-of-geo-success',
+      'entity-based-seo',
+    ],
   },
   keywords: {
     docs: ['keywords', 'ai-reputation'],
@@ -65,7 +71,7 @@ export const RELATED = {
   'blog/ai-brand-visibility-strategies': {
     product: 'visibility',
     docs: ['ai-reputation'],
-    posts: ['ai-content-optimization-brand-visibility', 'death-of-traditional-search-geo-priority', 'entity-based-seo'],
+    posts: ['ranking-on-google-but-not-cited-by-ai', 'ai-content-optimization-brand-visibility', 'death-of-traditional-search-geo-priority', 'entity-based-seo'],
   },
   'blog/poliris-comparison': {
     product: 'pricing',
@@ -76,5 +82,10 @@ export const RELATED = {
     product: 'content-writing',
     docs: ['content'],
     posts: ['ai-brand-visibility-strategies', 'beyond-keywords-ai-content-generation', 'blueprint-for-high-visibility-content'],
+  },
+  'blog/ranking-on-google-but-not-cited-by-ai': {
+    product: 'technical-audit',
+    docs: ['test-reference', 'citations'],
+    posts: ['ai-brand-visibility-strategies', 'entity-based-seo', 'ai-content-optimization-brand-visibility'],
   },
 };
