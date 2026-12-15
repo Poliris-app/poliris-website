@@ -256,6 +256,17 @@
   color: #0d1020;
 }
 
+/* Links inside list items and table cells, on posts that opt in with
+   .bp-main--links: the same style as links in paragraphs. */
+.bp-main--links .bp-section li a,
+.bp-main--links .bp-section td a {
+  color: var(--poliris-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.bp-main--links .bp-section li a:hover,
+.bp-main--links .bp-section td a:hover { color: #0d1020; }
+
 /* ── Pull quote ─────────────────────────────────────────── */
 .bp-pull-quote {
   border-left: 3px solid var(--poliris-blue);
@@ -532,6 +543,19 @@
   color: var(--poliris-blue);
   transform: rotate(45deg);
 }
+/* FAQ with every answer visible (no accordion): same rows as .bp-faq. */
+.bp-faq--static .bp-faq-q {
+  font-family: var(--chivo);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  color: #1a1d23;
+  line-height: 1.45;
+  margin: 0;
+  padding: 14px 0 6px;
+}
+.bp-faq--static .bp-faq-item p { margin: 0 0 16px; }
+
 .bp-faq-body {
   overflow: hidden;
   max-height: 0;
