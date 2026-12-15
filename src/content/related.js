@@ -11,7 +11,7 @@
 // Keys: product page keys from src/seo.js PAGE_SLUGS, or "blog/<slug>".
 // docs: chapter slugs (src/content/docs-structure.js); posts: blog slugs
 // (src/seo.js BLOG_POST_SLUGS), or { slug, anchor } to set the link text
-// instead of the post's card title; product: a product page key.
+// instead of the post's card title (anchor: a string, or { en, fr }); product: a product page key.
 // A post missing in a language (src/seo.js POST_LANGS) is skipped there.
 export const RELATED = {
   visibility: {
@@ -25,7 +25,7 @@ export const RELATED = {
   'technical-audit': {
     docs: ['technical-audit', 'technical-fixes', 'test-reference'],
     posts: [
-      { slug: 'ranking-on-google-but-not-cited-by-ai', anchor: 'ranking but not cited by AI' },
+      { slug: 'ranking-on-google-but-not-cited-by-ai', anchor: { en: 'ranking but not cited by AI', fr: "positionné mais pas cité par l'IA" } },
       'why-seo-is-the-cornerstone-of-geo-success',
       'entity-based-seo',
     ],
