@@ -20,6 +20,14 @@ function Shot({ file, alt, width, height, caption }) {
   );
 }
 
+// Share image (Open Graph, X, BlogPosting), cut from the blog card cover.
+const SHARE_IMAGE = {
+  path: '/Blogs/share/ranking-on-google-but-not-cited-by-ai-1200x630.jpg',
+  alt: 'A row of wooden blocks by height, with a blue pin on a short block, not the tallest',
+  width: 1200,
+  height: 630,
+};
+
 // English only for now: no French twin yet, so src/seo.js POST_LANGS keeps
 // /fr/ from being prerendered or advertised in hreflang for this slug.
 const SLUG = 'ranking-on-google-but-not-cited-by-ai';
@@ -141,7 +149,7 @@ export default function RankingNotCitedPage() {
 
   return (
     <div className="bp-page">
-      <Seo page={PAGE} type="article" title={TITLE} description={DESCRIPTION} ogDescription={OG_DESCRIPTION} modified={UPDATED} schema={schema} />
+      <Seo page={PAGE} type="article" title={TITLE} description={DESCRIPTION} ogDescription={OG_DESCRIPTION} image={SHARE_IMAGE} modified={UPDATED} schema={schema} />
       <Navbar />
 
       <div className="bp-layout">
