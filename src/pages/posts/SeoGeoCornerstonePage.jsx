@@ -268,6 +268,7 @@ export default function SeoGeoCornerstonePage() {
               <li><strong>AI web crawlers</strong> skip or misindex pages blocked by misconfigured <code>robots.txt</code> directives.</li>
             </ul>
             <p>A common failure pattern involves content teams investing heavily in answer-optimized writing while their technical infrastructure actively blocks <strong>AI search visibility</strong>. The AI engines simply can't reach the content.</p>
+            <p>Ranking alone does not settle it either. Here is what to check <Link to={`/${lang}/blog/ranking-on-google-but-not-cited-by-ai`}>when a ranking page still isn't cited</Link> by AI engines.</p>
             <h3>The Long-Term Cost of Going GEO-Only</h3>
             <p>Missing <strong>GEO/SEO synergy</strong> doesn't just hurt short-term rankings. It creates compounding visibility gaps. Over time, AI models train on accessible, well-structured content from competitors, widening the gap further. In practice, sites that focus on GEO positioning without addressing crawlability and <strong>structured data</strong> rarely sustain citation rates. The AI systems stop surfacing them. Poliris tracks exactly these signals. Teams should pair technical SEO audit results with GEO citation monitoring so they can see where the two strategies reinforce, or undermine, each other.</p>
           </section>

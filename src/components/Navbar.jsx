@@ -4,6 +4,7 @@ import { useLang } from '../contexts/LangContext';
 import { trackEvent } from '../lib/analytics';
 import { hasAccountCookie } from '../lib/hasAccountCookie';
 import { APP_URL } from '../lib/appUrl';
+import { pageLangs } from '../seo';
 
 const PRODUCT_HREFS = ['/visibility', '/sentiment', '/technical-audit', '/content-writing', '/keywords'];
 const RESOURCE_HREFS = ['/blog', '/faqs', '/glossary', '/docs'];
@@ -99,9 +100,13 @@ export default function Navbar() {
   // are <a href> links in the prerendered HTML, so crawlers reach every FR
   // page from its EN twin and back (not only through hreflang and the
   // sitemap). A plain click still switches in place without a reload.
-  const langHref = (code) => `/${code}${path === '/' ? '/' : path}`;
+  // A post not translated yet (src/seo.js POST_LANGS) has no page in the
+  // other language: its option leads to that language's blog index.
+  const hasPage = (code) => pageLangs(path.slice(1)).includes(code);
+  const langHref = (code) => (hasPage(code) ? `/${code}${path === '/' ? '/' : path}` : `/${code}/blog`);
   const onLangClick = (e, code, close) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!hasPage(code)) return; // follow the link to the blog index
     e.preventDefault();
     switchLang(code);
     close();

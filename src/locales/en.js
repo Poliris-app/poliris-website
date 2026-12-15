@@ -1246,6 +1246,13 @@ export default {
         date: 'Nov 23, 2026', dateValue: '2026-11-23',
         slug: 'ai-content-optimization-brand-visibility',
       },
+      {
+        id: 19, label: 'AI VISIBILITY', category: 'VISIBILITY',
+        title: "You Rank on Google but AI Doesn't Cite You: Why and How to Fix It",
+        desc: 'Ranking on Google but not cited by AI? See why the two are separate decisions, the eligibility checks that block citations, and how to test and fix each.',
+        date: 'Dec 15, 2026', dateValue: '2026-12-15',
+        slug: 'ranking-on-google-but-not-cited-by-ai',
+      },
     ],
     cta: {
       heading: 'Know where your brand stands on Google and in AI.',

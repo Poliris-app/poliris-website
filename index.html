@@ -15,6 +15,14 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/Poliris-Logo-Frame.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Google Fonts load from the head without blocking the first paint (not a
+         CSS @import, which waited for the main stylesheet). Text shows at once
+         in the metric-matched fallbacks from poliris.css, so the swap doesn't
+         move anything. No <noscript> copy: the prerender step turns it into a
+         render-blocking stylesheet; without JS, text stays in the fallbacks. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chivo:wght@300;400;500;600;700&family=Geist:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
     <meta name="robots" content="index, follow" />
     <meta name="facebook-domain-verification" content="ckfiwsg76rot8e1k73i67gvkufgx9s" />
     <!-- title + description are injected per-route by <Seo> (react-helmet via vite-react-ssg). -->

@@ -26,7 +26,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'How Soon Do Results Show After Setup?',
-    a: <p><strong>Short answer:</strong> Expect early signal from AI brand visibility within the first few cycles and compounding gains after that, as each step is measured rather than assumed. Rushing the setup delays the payoff.</p>,
+    a: <p>Your first AI Visibility run gives you a baseline as soon as it finishes. OpenAI and Perplexity say robots.txt changes reach their crawlers within about a day. How fast answers change after that varies by engine and prompt, so re-run the same prompts on a fixed schedule and compare like with like.</p>,
   },
   {
     q: 'What Has to Be in Place Before You Start?',
@@ -201,6 +201,7 @@ export default function AiBrandVisibilityPage() {
             <p><strong>Real-time monitoring of brand mentions across every channel is what separates brands that respond to reputation shifts from those that discover them too late.</strong> AI technology processes social media, review sites, and news feeds simultaneously, flagging sentiment changes in minutes rather than days.</p>
             <p>In practice, a visibility monitoring platform assigns each mention a sentiment score and routes urgent alerts to the right team member automatically. That's where solid reputation management becomes operational, not aspirational.</p>
             <p>Most AI marketing teams underestimate the volume problem. Hundreds of brand mentions accumulate daily. Manual tracking misses the pattern; AI tools catch it.</p>
+            <p>Monitoring also shows where search rankings and AI answers part ways. If a page ranks well but never shows up in AI answers, read <Link to={`/${lang}/blog/ranking-on-google-but-not-cited-by-ai`}>why ranking #1 doesn't guarantee an AI citation</Link>.</p>
           </section>
 
           {/* 06 */}

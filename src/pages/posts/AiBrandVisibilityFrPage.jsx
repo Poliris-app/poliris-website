@@ -26,7 +26,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'En combien de temps les résultats apparaissent-ils après la mise en place ?',
-    a: <p><strong>Réponse courte :</strong> attendez-vous à un premier signal de la visibilité de marque IA dès les premiers cycles, puis à des gains cumulatifs par la suite, puisque chaque étape est mesurée plutôt que supposée. Précipiter la mise en place retarde le retour sur investissement.</p>,
+    a: <p>Votre première analyse AI Visibility vous donne un point de référence dès qu'elle est terminée. OpenAI et Perplexity indiquent que leurs robots prennent en compte une modification du robots.txt en un jour environ. Le délai avant que les réponses évoluent dépend ensuite du moteur et du prompt. Relancez donc les mêmes prompts à intervalle fixe pour comparer ce qui est comparable.</p>,
   },
   {
     q: 'Que faut-il avoir en place avant de commencer ?',
@@ -201,6 +201,7 @@ export default function AiBrandVisibilityFrPage() {
             <p><strong>La surveillance en temps réel des mentions de marque sur tous les canaux est ce qui distingue les marques qui réagissent aux évolutions de réputation de celles qui les découvrent trop tard.</strong> La technologie IA traite simultanément les réseaux sociaux, les sites d'avis et les fils d'actualité, en signalant les changements de sentiment en quelques minutes plutôt qu'en quelques jours.</p>
             <p>En pratique, une plateforme de surveillance de la visibilité attribue à chaque mention un score de sentiment et transmet automatiquement les alertes urgentes au bon membre de l'équipe. C'est là qu'une gestion solide de la réputation devient opérationnelle, et non plus une simple aspiration.</p>
             <p>La plupart des équipes de marketing IA sous-estiment le problème du volume. Des centaines de mentions de marque s'accumulent chaque jour. Le suivi manuel passe à côté de la tendance ; les outils d'IA la détectent.</p>
+            <p>Le suivi montre aussi où les classements Google et les réponses de l'IA divergent. Si une page est bien positionnée mais n'apparaît jamais dans les réponses de l'IA, lisez <Link to={`/${lang}/blog/ranking-on-google-but-not-cited-by-ai`}>pourquoi une 1re place sur Google ne garantit pas une citation par l'IA</Link>.</p>
           </section>
 
           {/* 06 */}
