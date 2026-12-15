@@ -255,7 +255,7 @@ export default function RankingNotCitedPage() {
           </Section>
 
           <Section id="citation-gap-data" title="What does the citation gap look like in real data?">
-            <p>We track poliris.io in our own product. In a November 30, 2026 run of 13 buyer questions across ChatGPT, Claude, Google AI Overview and Grok, 52 answers in total for the United States, no answer named Poliris and only one cited our site. Most citations went to media sites and best-of lists, not to vendors' own pages.</p>
+            <p>We track a B2B software brand in Poliris AI Visibility; we'll call it Brand X. In a November 30, 2026 run of 13 buyer questions across ChatGPT, Claude, Google AI Overview and Grok, 52 answers in total for the United States, no answer named Brand X and only one cited its site. Most citations went to media sites and best-of lists, not to vendors' own pages.</p>
             <div className="bp-table-wrap">
               <table className="bp-table">
                 <thead>
@@ -265,20 +265,20 @@ export default function RankingNotCitedPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td>Answers that named Poliris</td><td>0 of 52</td></tr>
-                  <tr><td>Answers that cited poliris.io</td><td>1 of 52 (Grok, our homepage)</td></tr>
-                  <tr><td>ChatGPT, Claude and Google AI Overview answers citing poliris.io</td><td>0 of 13 each</td></tr>
+                  <tr><td>Answers that named Brand X</td><td>0 of 52</td></tr>
+                  <tr><td>Answers that cited Brand X's site</td><td>1 of 52 (Grok, its homepage)</td></tr>
+                  <tr><td>ChatGPT, Claude and Google AI Overview answers citing Brand X's site</td><td>0 of 13 each</td></tr>
                   <tr><td>The five most-named tools in the same answers</td><td>Named in 58% to 77% of answers</td></tr>
                   <tr><td>Sites cited across three runs (November 24 to 30)</td><td>728, of which 300 cited competitors but not us</td></tr>
                 </tbody>
               </table>
             </div>
-            <Shot file="poliris-answers-citing-your-site-2026-11-30.webp" width="1126" height="446" alt="AI Visibility: 1 of 52 answers cited poliris.io; ChatGPT, Claude and Google AI Overview 0 of 13 each" caption="Figure 2. Answers citing poliris.io in the November 30, 2026 run, United States. Screenshot from Poliris AI Visibility." />
+            <Shot file="answers-citing-the-site-2026-11-30.webp" width="1126" height="446" alt="AI Visibility: 1 of 52 answers cited Brand X; ChatGPT, Claude and Google AI Overview 0 of 13 each" caption="Figure 2. Answers citing Brand X's site in the November 30, 2026 run, United States, with the brand blurred. Screenshot from Poliris AI Visibility." />
             <p>Google AI Overview behaved differently from the other three engines. In the same project's source data it drew 17% of its citations from community sites such as forums, against 1% or less for ChatGPT, Claude and Grok. One engine's sources aren't another's, so check each engine on its own.</p>
-            <Shot file="poliris-sources-by-ai-model-2026-11-30.webp" width="746" height="504" alt="Citation sources by AI model: Google AI Overview takes 17% from communities, others 1% or less" caption="Figure 3. Where each AI engine found its sources, by type of site. Screenshot from Poliris AI Visibility." />
-            <p>On Google, the same product isn't on page one for any of the 18 non-branded searches we track (Poliris Keywords, last updated November 24, 2026). So we don't have the "ranking but not cited" problem; we have both gaps. The data still makes the point of this article: answers in our category are decided mostly by third-party pages, and a ranking alone wouldn't change that. You can see <Link to={`/${lang}/docs/ai-reputation`}>how AI Visibility runs prompts across engines</Link> in the docs.</p>
+            <Shot file="sources-by-ai-model-2026-11-30.webp" width="746" height="504" alt="Citation sources by AI model: Google AI Overview takes 17% from communities, others 1% or less" caption="Figure 3. Where each AI engine found its sources, by type of site. Screenshot from Poliris AI Visibility." />
+            <p>On Google, Brand X isn't on page one for any of the 18 non-branded searches tracked for it (Poliris Keywords, last updated November 24, 2026). So it doesn't have the "ranking but not cited" problem; it has both gaps. The data still makes the point of this article: answers in its category are decided mostly by third-party pages, and a ranking alone wouldn't change that. You can see <Link to={`/${lang}/docs/ai-reputation`}>how AI Visibility runs prompts across engines</Link> in the docs.</p>
             <h3>Cited but not named</h3>
-            <p>The one answer that cited poliris.io didn't mention Poliris by name. A page can be used as a source while the brand stays out of the answer text, so track mentions and citations as two separate measures.</p>
+            <p>The one answer that cited Brand X's site didn't mention Brand X by name. A page can be used as a source while the brand stays out of the answer text, so track mentions and citations as two separate measures.</p>
           </Section>
 
           <Section id="eligibility" title="Is your page eligible to be cited at all?">
@@ -372,15 +372,14 @@ export default function RankingNotCitedPage() {
             <p>AI answers often cite third-party pages rather than the brand's own site, especially for comparisons and recommendations. If the pages an engine trusts for your topic never mention you, a strong ranking on your own domain won't make up for it. Finding those sources is a separate job from on-page work.</p>
             <p>Video is one example. Among AI Overview citations that didn't rank in Google's top 100 for the query, Ahrefs found 18.2% were YouTube URLs (<Ext href={SRC.ahrefs}>Ahrefs</Ext>). The sources that matter differ by topic, so measure your own category instead of copying someone else's list.</p>
             <p>In Poliris, Citations shows the sites AI assistants use for your prompts. "Review Citation" lists pages that already mention you, and "Acquire Citation" lists trusted sources where you're missing. "Prepare outreach" drafts the email to ask for a link, correct a fact or claim a listing. Poliris doesn't send it for you. You can <Link to={`/${lang}/docs/citations`}>find the sources AI cites for your topic</Link> in the docs.</p>
-            <Shot file="poliris-cited-sites-ask-to-be-included-2026-11-30.webp" width="1126" height="732" alt={'Poliris cited sites: media sites citing competitors but not Poliris, each with "Ask to be included"'} caption="Figure 4. Sites AI engines cited across three runs, November 24 to 30, 2026, with the next step for each. Screenshot from Poliris Citations data." />
+            <Shot file="cited-sites-ask-to-be-included-2026-11-30.webp" width="1126" height="732" alt={'Cited sites table: media sites citing competitors but not Brand X, each with "Ask to be included"'} caption="Figure 4. Sites AI engines cited across three runs, November 24 to 30, 2026, with the next step for each. Screenshot from Poliris Citations data." />
           </Section>
 
           <Section id="entity-clarity" title="Is it clear which company you are?">
             <p>Engines need to know which entity a page is about before they can recommend it. Inconsistent company descriptions, a name shared with another business, or missing Organization data can lead an engine to skip you or describe someone else. This is an entity problem, not a ranking problem, and it needs entity fixes.</p>
             <p>Describe your company the same way on your site, your profiles and directories. Publish Organization structured data with <code>sameAs</code> links to profiles you actually control. Our guide to <Link to={`/${lang}/blog/entity-based-seo`}>entity-based SEO</Link> explains the model.</p>
-            <p>We've hit this ourselves. In two signed-out Google searches for "poliris" with US settings on December 15, 2026, Google treated our name as a misspelling of "Polaris". In the first, the AI Overview described the French real-estate company that shares our name first and our platform second, citing our WordPress.org plugin listing rather than poliris.io. In the second, it described only Polaris Inc. and the North Star. Our own site wasn't on the first page either time.</p>
-            <Shot file="google-poliris-ai-overview-2026-12-15.webp" width="690" height="710" alt={'Google "poliris" search: "Including results for polaris", AI Overview on Polaris Inc. and North Star'} caption={'Figure 5. Google results for "poliris", US settings, signed out, December 15, 2026.'} />
-            <p>That's an entity gap, and no amount of ranking work on one page fixes it. Our fixes: one consistent description of Poliris on every page and profile, Organization data with <code>sameAs</code> links to profiles we control, and listings on the third-party sites engines already cite for software.</p>
+            <p>Brand X has this problem too. In two signed-out Google searches for its name with US settings on December 15, 2026, Google treated the name as a misspelling of a better-known brand. In the first, the AI Overview described a different company with a similar name first and Brand X second, citing a plugin directory listing rather than Brand X's own site. In the second, it described only the better-known brand. Brand X's site wasn't on the first page either time.</p>
+            <p>That's an entity gap, and no amount of ranking work on one page fixes it. The fixes: one consistent description of the brand on every page and profile, Organization data with <code>sameAs</code> links to profiles it controls, and listings on the third-party sites engines already cite for software.</p>
           </Section>
 
           <Section id="check-ai-citations" title="How do you check whether AI cites you today?">
