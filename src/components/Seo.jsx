@@ -5,9 +5,9 @@ import {
   canonicalUrl,
   SITE_NAME,
   SITE_URL,
-  LANGS,
   DEFAULT_LANG,
   hreflangCodes,
+  pageLangs,
 } from '../seo';
 import { buildPageGraph, serializeGraph } from '../lib/schema';
 import { postUpdatedOf } from '../content/posts-updated';
@@ -23,7 +23,8 @@ const OG_IMAGE = `${SITE_URL}/og-image.png`;
 // `schema`: extra JSON-LD nodes for this page (FAQPage, DefinedTermSet,
 // the product with offers...). `modified`: ISO date the content was last
 // reviewed, when the page shows one. See src/lib/schema.js.
-export default function Seo({ page, title: titleOverride, description: descriptionOverride, type = 'website', modified, schema = [] }) {
+// `ogDescription`: a share-card description when it differs from the meta one.
+export default function Seo({ page, title: titleOverride, description: descriptionOverride, type = 'website', modified, schema = [], ogDescription }) {
   const { lang, t } = useLang();
   // Pages generated from content (documentation chapters, blog posts) carry
   // their own title and description rather than having an entry in src/seo.js.
@@ -31,6 +32,11 @@ export default function Seo({ page, title: titleOverride, description: descripti
   const title = titleOverride || meta.title;
   const description = descriptionOverride || meta.description;
   const canonical = canonicalUrl(lang, page);
+  // Only languages the page exists in. A page in a single language (a post
+  // not translated yet) has no alternates, so no hreflang at all rather than
+  // one pointing at a missing /fr/ URL.
+  const langs = pageLangs(page);
+  const hasAlternates = langs.length > 1;
   const ogLocale = lang === 'fr' ? 'fr_FR' : 'en_US';
 
   // Blog posts: the publication date shown on /blog comes from blog.posts.
@@ -53,16 +59,16 @@ export default function Seo({ page, title: titleOverride, description: descripti
 
       {/* hreflang alternates: each language plus the markets it serves
           (HREFLANG_REGIONS in src/seo.js), then x-default. */}
-      {LANGS.flatMap((l) => hreflangCodes(l).map((code) => (
+      {hasAlternates && langs.flatMap((l) => hreflangCodes(l).map((code) => (
         <link key={code} rel="alternate" hrefLang={code} href={canonicalUrl(l, page)} />
       )))}
-      <link rel="alternate" hrefLang="x-default" href={canonicalUrl(DEFAULT_LANG, page)} />
+      {hasAlternates && <link rel="alternate" hrefLang="x-default" href={canonicalUrl(DEFAULT_LANG, page)} />}
 
       {/* Open Graph */}
       <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:type" content={type} />
       <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
+      <meta property="og:description" content={ogDescription || description} />
       <meta property="og:url" content={canonical} />
       <meta property="og:locale" content={ogLocale} />
       <meta property="og:image" content={OG_IMAGE} />
@@ -79,7 +85,7 @@ export default function Seo({ page, title: titleOverride, description: descripti
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
+      <meta name="twitter:description" content={ogDescription || description} />
       <meta name="twitter:image" content={OG_IMAGE} />
     </Head>
   );
