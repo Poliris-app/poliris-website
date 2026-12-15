@@ -71,6 +71,7 @@ const COVERS = {
   'ranking-on-google-but-not-cited-by-ai': {
     alt: {
       en: 'A row of wooden blocks by height, with a blue pin on a short block, not the tallest',
+      fr: 'Blocs de bois rangés par hauteur, une punaise bleue sur un bloc bas, pas le plus haut',
     },
   },
 };
