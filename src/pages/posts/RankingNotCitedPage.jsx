@@ -156,7 +156,7 @@ export default function RankingNotCitedPage() {
         </aside>
 
         {/* ── Article ── */}
-        <main className="bp-main">
+        <main className="bp-main bp-main--links">
 
           <Link to={`/${lang}/blog`} className="bp-back-link bp-back-mobile">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -359,12 +359,15 @@ export default function RankingNotCitedPage() {
           </Section>
 
           <Section id="faq" num="09" title="FAQ">
-            {FAQ_ITEMS.map((item) => (
-              <div key={item.q}>
-                <h3>{item.q}</h3>
-                <p>{item.a}</p>
-              </div>
-            ))}
+            {/* Same rows as the accordion FAQ on other posts, answers always shown. */}
+            <div className="bp-faq bp-faq--static">
+              {FAQ_ITEMS.map((item) => (
+                <div key={item.q} className="bp-faq-item">
+                  <h3 className="bp-faq-q">{item.q}</h3>
+                  <p>{item.a}</p>
+                </div>
+              ))}
+            </div>
             <p>Want to see where your brand stands across engines before you change anything? <strong><a href="https://cal.com/team/poliris/discovery-call" target="_blank" rel="noopener noreferrer">Book a demo</a></strong> and we'll walk through your prompts, citations and technical blockers.</p>
           </Section>
         </main>
