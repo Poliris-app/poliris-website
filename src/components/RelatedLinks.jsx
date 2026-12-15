@@ -52,7 +52,7 @@ export default function RelatedLinks({ page, variant = 'inline', comparison = fa
       items: (entry.posts ?? [])
         .map((p) => (typeof p === 'string' ? { slug: p } : p))
         .filter(({ slug }) => postTitle(slug))
-        .map(({ slug, anchor }) => ({ to: href(lang, `blog/${slug}`), text: anchor || postTitle(slug) })),
+        .map(({ slug, anchor }) => ({ to: href(lang, `blog/${slug}`), text: (typeof anchor === 'object' ? anchor?.[lang] : anchor) || postTitle(slug) })),
     },
     {
       label: t('relatedLinks.product'),
