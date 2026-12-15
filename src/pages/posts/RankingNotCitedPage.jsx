@@ -277,7 +277,7 @@ export default function RankingNotCitedPage() {
                   <tr><td>Answers that cited Brand X's site</td><td>1 of 52 (Grok, its homepage)</td></tr>
                   <tr><td>ChatGPT, Claude and Google AI Overview answers citing Brand X's site</td><td>0 of 13 each</td></tr>
                   <tr><td>The five most-named tools in the same answers</td><td>Named in 58% to 77% of answers</td></tr>
-                  <tr><td>Sites cited across three runs (November 24 to 30)</td><td>728, of which 300 cited competitors but not us</td></tr>
+                  <tr><td>Sites cited across three runs (November 24 to 30)</td><td>728, of which 300 cited competitors but not Brand X</td></tr>
                 </tbody>
               </table>
             </div>
