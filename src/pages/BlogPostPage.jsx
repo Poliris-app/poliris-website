@@ -18,6 +18,7 @@ import PolirisComparisonPage from './posts/PolirisComparisonPage';
 import PolirisComparisonFrPage from './posts/PolirisComparisonFrPage';
 import AiContentOptimizationPage from './posts/AiContentOptimizationPage';
 import AiContentOptimizationFrPage from './posts/AiContentOptimizationFrPage';
+import RankingNotCitedPage from './posts/RankingNotCitedPage';
 
 const POST_MAP = {
   en: {
@@ -29,6 +30,7 @@ const POST_MAP = {
     'ai-brand-visibility-strategies': AiBrandVisibilityPage,
     'poliris-comparison': PolirisComparisonPage,
     'ai-content-optimization-brand-visibility': AiContentOptimizationPage,
+    'ranking-on-google-but-not-cited-by-ai': RankingNotCitedPage,
   },
   fr: {
     'why-seo-is-the-cornerstone-of-geo-success': SeoGeoCornerstoneFrPage,
