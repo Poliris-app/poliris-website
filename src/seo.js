@@ -56,7 +56,21 @@ export const BLOG_POST_SLUGS = [
   'ai-brand-visibility-strategies',
   'poliris-comparison',
   'ai-content-optimization-brand-visibility',
+  'ranking-on-google-but-not-cited-by-ai',
 ];
+
+// Posts that exist in only some languages (no translation yet). Their other
+// language versions are not prerendered, not listed in hreflang, and the
+// language switcher sends readers to that language's blog index instead.
+export const POST_LANGS = {
+  'ranking-on-google-but-not-cited-by-ai': ['en'],
+};
+
+/** Languages a page exists in: every language, except for posts in POST_LANGS. */
+export function pageLangs(page) {
+  const slug = typeof page === 'string' && page.startsWith('blog/') ? page.slice(5) : null;
+  return (slug && POST_LANGS[slug]) || LANGS;
+}
 
 const META = {
   en: {
