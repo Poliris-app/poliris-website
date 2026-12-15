@@ -26,7 +26,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'How Soon Do Results Show After Setup?',
-    a: <p><strong>Short answer:</strong> Expect early signal from AI brand visibility within the first few cycles and compounding gains after that, as each step is measured rather than assumed. Rushing the setup delays the payoff.</p>,
+    a: <p>Your first AI Visibility run gives you a baseline as soon as it finishes. OpenAI and Perplexity say robots.txt changes reach their crawlers within about a day. How fast answers change after that varies by engine and prompt, so re-run the same prompts on a fixed schedule and compare like with like.</p>,
   },
   {
     q: 'What Has to Be in Place Before You Start?',
