@@ -50,8 +50,9 @@ export default function RelatedLinks({ page, variant = 'inline', comparison = fa
     {
       label: t('relatedLinks.posts'),
       items: (entry.posts ?? [])
-        .filter((slug) => postTitle(slug))
-        .map((slug) => ({ to: href(lang, `blog/${slug}`), text: postTitle(slug) })),
+        .map((p) => (typeof p === 'string' ? { slug: p } : p))
+        .filter(({ slug }) => postTitle(slug))
+        .map(({ slug, anchor }) => ({ to: href(lang, `blog/${slug}`), text: anchor || postTitle(slug) })),
     },
     {
       label: t('relatedLinks.product'),
