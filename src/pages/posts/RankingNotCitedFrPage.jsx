@@ -35,8 +35,8 @@ const SHARE_IMAGE = {
 
 const SLUG = 'ranking-on-google-but-not-cited-by-ai';
 const PAGE = `blog/${SLUG}`;
-const PUBLISHED = '2026-12-16';
-const UPDATED = '2026-12-16';
+const PUBLISHED = '2026-12-15';
+const UPDATED = '2026-12-15';
 
 const TITLE = "Positionné sur Google mais pas cité par les IA : pourquoi ?";
 const DESCRIPTION = "Bien positionné sur Google mais pas cité par l'IA ? Pourquoi ce sont deux décisions distinctes, ce qui bloque les citations et comment le corriger.";
@@ -202,9 +202,9 @@ export default function RankingNotCitedFrPage() {
               <span className="bp-dot" />
               <span>Équipe Poliris</span>
               <span className="bp-dot" />
-              <span><time dateTime={PUBLISHED}>16 déc. 2026</time></span>
+              <span><time dateTime={PUBLISHED}>15 déc. 2026</time></span>
               <span className="bp-dot" />
-              <span>Mis à jour le <time dateTime={UPDATED}>16 déc. 2026</time></span>
+              <span>Mis à jour le <time dateTime={UPDATED}>15 déc. 2026</time></span>
             </div>
             <h1 className="bp-title">{H1}</h1>
             <p className="bp-deck">Être bien classé et être cité sont deux décisions distinctes. Les fonctionnalités d'IA de Google sélectionnent les pages grâce à ses systèmes de classement principaux, puis lancent des recherches associées et choisissent des passages. ChatGPT, Perplexity, Claude et Copilot utilisent leurs propres robots et leurs propres index. Une 1re position aide, mais ne garantit rien. Vérifiez l'accès, les directives d'extrait, le HTML brut, les passages et les sources tierces.</p>
