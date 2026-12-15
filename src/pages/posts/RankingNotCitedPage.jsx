@@ -28,8 +28,7 @@ const SHARE_IMAGE = {
   height: 630,
 };
 
-// English only for now: no French twin yet, so src/seo.js POST_LANGS keeps
-// /fr/ from being prerendered or advertised in hreflang for this slug.
+// French version: RankingNotCitedFrPage.jsx (same sections, data and figures).
 const SLUG = 'ranking-on-google-but-not-cited-by-ai';
 const PAGE = `blog/${SLUG}`;
 const PUBLISHED = '2026-12-15';
