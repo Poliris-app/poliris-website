@@ -2,7 +2,8 @@
    POLIRIS — Vanilla CSS Design System
    ================================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chivo:wght@300;400;500;600;700&family=Geist:wght@400;500;600;700;800&display=swap');
+/* Google Fonts (Manrope, Chivo, Geist) load from index.html <head>, not an
+   @import here, so the browser finds them without waiting for this file. */
 
 /* Metric-matched fallbacks. Until Manrope and Chivo arrive (display=swap),
    text renders in Arial resized to the same width and line height, so the
@@ -6309,9 +6310,9 @@ button { cursor: pointer; border: none; background: none; }
 .footer__logo img { height: 24px; width: auto; }
 .footer__logo-text { font-family: var(--manrope); font-weight: 700; font-size: 14px; color: #000; }
 .footer__nav { display: flex; flex-wrap: wrap; gap: 8px 28px; flex: 1; }
-.footer__link { font-size: 14px; font-family: var(--chivo); color: var(--fg6); transition: color 0.2s; }
+.footer__link { font-size: 14px; font-family: var(--chivo); color: var(--fg4); transition: color 0.2s; }
 .footer__link:hover { color: var(--blue); }
-.footer__copy { font-size: 13px; color: var(--fg6); flex-shrink: 0; }
+.footer__copy { font-size: 13px; color: var(--fg4); flex-shrink: 0; }
 .cia-badge { display: inline-flex; flex-shrink: 0; }
 .cia-badge img { width: 140px; height: auto; }
 .toolradar-badge { display: inline-flex; flex-shrink: 0; }
