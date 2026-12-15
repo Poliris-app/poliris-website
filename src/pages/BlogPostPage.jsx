@@ -19,6 +19,7 @@ import PolirisComparisonFrPage from './posts/PolirisComparisonFrPage';
 import AiContentOptimizationPage from './posts/AiContentOptimizationPage';
 import AiContentOptimizationFrPage from './posts/AiContentOptimizationFrPage';
 import RankingNotCitedPage from './posts/RankingNotCitedPage';
+import RankingNotCitedFrPage from './posts/RankingNotCitedFrPage';
 
 const POST_MAP = {
   en: {
@@ -41,6 +42,7 @@ const POST_MAP = {
     'ai-brand-visibility-strategies': AiBrandVisibilityFrPage,
     'poliris-comparison': PolirisComparisonFrPage,
     'ai-content-optimization-brand-visibility': AiContentOptimizationFrPage,
+    'ranking-on-google-but-not-cited-by-ai': RankingNotCitedFrPage,
   },
 };
 
