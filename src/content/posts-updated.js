@@ -20,7 +20,7 @@ export const POSTS_UPDATED = {
     'entity-based-seo': '2026-12-09',
     'beyond-keywords-ai-content-generation': '2026-12-09',
     'blueprint-for-high-visibility-content': '2026-11-27',
-    'ai-brand-visibility-strategies': '2026-12-09',
+    'ai-brand-visibility-strategies': '2026-12-15',
     'ai-content-optimization-brand-visibility': '2026-12-09',
   },
 };
