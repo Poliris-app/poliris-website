@@ -24,7 +24,9 @@ const OG_IMAGE = `${SITE_URL}/og-image.png`;
 // the product with offers...). `modified`: ISO date the content was last
 // reviewed, when the page shows one. See src/lib/schema.js.
 // `ogDescription`: a share-card description when it differs from the meta one.
-export default function Seo({ page, title: titleOverride, description: descriptionOverride, type = 'website', modified, schema = [], ogDescription }) {
+// `image`: a page's own share image, { path, alt, width, height } with path
+// under public/ (1200x630). Used for Open Graph, X and the BlogPosting image.
+export default function Seo({ page, title: titleOverride, description: descriptionOverride, type = 'website', modified, schema = [], ogDescription, image }) {
   const { lang, t } = useLang();
   // Pages generated from content (documentation chapters, blog posts) carry
   // their own title and description rather than having an entry in src/seo.js.
@@ -48,7 +50,8 @@ export default function Seo({ page, title: titleOverride, description: descripti
   const features = Array.isArray(menu) ? menu.map((m) => m.label).filter(Boolean) : [];
   // A post that doesn't pass its own date uses src/content/posts-updated.js.
   const dateModified = modified || (slug ? postUpdatedOf(lang, slug) : null);
-  const graph = buildPageGraph({ lang, page, title, description, type, modified: dateModified, post, features, extra: schema });
+  const ogImage = image ? `${SITE_URL}${image.path}` : OG_IMAGE;
+  const graph = buildPageGraph({ lang, page, title, description, type, modified: dateModified, post, features, image: image ? ogImage : undefined, extra: schema });
 
   return (
     <Head>
@@ -71,10 +74,10 @@ export default function Seo({ page, title: titleOverride, description: descripti
       <meta property="og:description" content={ogDescription || description} />
       <meta property="og:url" content={canonical} />
       <meta property="og:locale" content={ogLocale} />
-      <meta property="og:image" content={OG_IMAGE} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content={SITE_NAME} />
+      <meta property="og:image" content={ogImage} />
+      <meta property="og:image:width" content={String(image?.width ?? 1200)} />
+      <meta property="og:image:height" content={String(image?.height ?? 630)} />
+      <meta property="og:image:alt" content={image?.alt || SITE_NAME} />
 
       {modified ? <meta property="article:modified_time" content={modified} /> : null}
       {type === 'article' && post?.dateValue ? <meta property="article:published_time" content={post.dateValue} /> : null}
@@ -86,7 +89,8 @@ export default function Seo({ page, title: titleOverride, description: descripti
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={ogDescription || description} />
-      <meta name="twitter:image" content={OG_IMAGE} />
+      <meta name="twitter:image" content={ogImage} />
+      <meta name="twitter:image:alt" content={image?.alt || SITE_NAME} />
     </Head>
   );
 }
