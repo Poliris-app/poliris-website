@@ -227,6 +227,22 @@
   border-radius: 4px;
   white-space: nowrap;
 }
+/* Code block (a command to copy): scrolls sideways rather than wrapping. */
+.bp-code {
+  margin: 0.6rem 0 0.2rem;
+  padding: 0.85rem 1rem;
+  background: #0d1020;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+.bp-section .bp-code code {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #e8ebf5;
+  font-size: 0.8rem;
+  white-space: pre;
+}
 .bp-section p a,
 .bp-note p a,
 .bp-faq-body-inner a {
