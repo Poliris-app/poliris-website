@@ -8,6 +8,8 @@ import '../../blog-post.css';
 import RelatedLinks from '../../components/RelatedLinks';
 import { faqPageNode } from '../../lib/schema';
 import { canonicalUrl } from '../../seo';
+import CitationPathDiagram from '../../components/blog/CitationPathDiagram';
+import CitationSourcesChart from '../../components/blog/CitationSourcesChart';
 
 // English only for now: no French twin yet, so src/seo.js POST_LANGS keeps
 // /fr/ from being prerendered or advertised in hreflang for this slug.
@@ -35,6 +37,7 @@ const Ext = ({ href, children }) => <a href={href} target="_blank" rel="noopener
 
 const SECTIONS = [
   { id: 'why-ranking-is-not-citation', label: 'Why ranking #1 is not a citation' },
+  { id: 'citation-gap-data',           label: 'The citation gap in real data' },
   { id: 'eligibility',                 label: 'Is your page eligible?' },
   { id: 'javascript',                  label: 'Reading without JavaScript' },
   { id: 'quotable-passages',           label: 'Passages AI can quote' },
@@ -60,6 +63,10 @@ const FAQ_ITEMS = [
     a: "That's a training decision, not a visibility one. OpenAI says GPTBot collects content that may be used to train its models, while OAI-SearchBot surfaces sites in ChatGPT search, and the two are controlled independently. You can block GPTBot and still allow OAI-SearchBot, so your pages stay eligible for ChatGPT search answers.",
   },
   {
+    q: 'Can I stop Google from using my page in AI Overviews?',
+    a: "Yes, partly. Google says the nosnippet rule keeps a page's content from being used as a direct input for AI Overviews and AI Mode, and max-snippet limits how much can be used. Both also shrink your regular search snippet, and noindex removes the page from Search entirely, so most sites shouldn't use them.",
+  },
+  {
     q: 'How long do robots.txt changes take to apply?',
     a: "OpenAI says changes for OAI-SearchBot can take about 24 hours, and Perplexity says changes can take up to 24 hours. Anthropic says its crawlers honor robots.txt. After a change, check your server logs for the crawler's next visit before you measure answers again.",
   },
@@ -71,7 +78,8 @@ const FAQ_ITEMS = [
 
 const CURL_EXAMPLE = 'curl -s -A "Mozilla/5.0 (compatible; OAI-SearchBot/1.0)" https://example.com/your-page | grep -c "<h2"';
 
-function Section({ id, num, title, children }) {
+function Section({ id, title, children }) {
+  const num = String(SECTIONS.findIndex((x) => x.id === id) + 1).padStart(2, '0');
   return (
     <section className="bp-section" id={id} style={{ scrollMarginTop: '90px' }}>
       <div className="bp-section-header">
@@ -169,7 +177,7 @@ export default function RankingNotCitedPage() {
             <div className="bp-meta">
               <span className="bp-category">AI Visibility</span>
               <span className="bp-dot" />
-              <span>10 min read</span>
+              <span>13 min read</span>
               <span className="bp-dot" />
               <span>Poliris Team</span>
               <span className="bp-dot" />
@@ -185,9 +193,10 @@ export default function RankingNotCitedPage() {
             <p>If you are ranking on Google but not cited by AI, the cause is usually one of five things, and most of them can be tested in an afternoon. This guide walks through each one, shows how to check it, and ends with a diagnostic you can run this week. For the wider picture of how brands earn mentions in AI answers, start with <Link to={`/${lang}/blog/ai-brand-visibility-strategies`}>how brands get mentioned and cited by AI</Link>.</p>
           </div>
 
-          <Section id="why-ranking-is-not-citation" num="01" title="Why doesn't ranking #1 on Google mean AI will cite you?">
+          <Section id="why-ranking-is-not-citation" title="Why doesn't ranking #1 on Google mean AI will cite you?">
             <p>A ranking is a judgment about a whole page for one query. An AI citation is a judgment about a passage, often for a set of related queries the engine generated itself. Google's AI features start from the same index as regular results, but they look wider than the original results page. Other AI engines run their own retrieval entirely.</p>
             <p>Google says its generative AI features "are rooted in our core Search ranking and quality systems." It also describes query fan-out: a set of concurrent, related queries the model generates to fetch more results (<Ext href={SRC.google}>Google Search Central</Ext>). Your page can win the query you track and still lose the fan-out queries the answer is built from.</p>
+            <CitationPathDiagram />
             <p>The gap shows up in the data. In a study of 863,000 keyword results and 4 million cited URLs, Ahrefs found that 37.9% of URLs cited in AI Overviews also appeared in the top 10 for the same query (published March 2026, updated May 2026). Its July 2025 study had found about 76%, though Ahrefs notes the two aren't fully comparable because its parsing changed (<Ext href={SRC.ahrefs}>Ahrefs</Ext>).</p>
             <p>Outside Google, each engine finds pages its own way:</p>
             <div className="bp-table-wrap">
@@ -236,7 +245,33 @@ export default function RankingNotCitedPage() {
             </div>
           </Section>
 
-          <Section id="eligibility" num="02" title="Is your page eligible to be cited at all?">
+          <Section id="citation-gap-data" title="What does the citation gap look like in real data?">
+            <p>We track poliris.io in our own product. In a November 30, 2026 run of 13 buyer questions across ChatGPT, Claude, Google AI Overview and Grok, 52 answers in total for the United States, no answer named Poliris and only one cited our site. Most citations went to media sites and best-of lists, not to vendors' own pages.</p>
+            <div className="bp-table-wrap">
+              <table className="bp-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Measure (AI Visibility, United States, run of November 30, 2026)</th>
+                    <th scope="col">Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Answers that named Poliris</td><td>0 of 52</td></tr>
+                  <tr><td>Answers that cited poliris.io</td><td>1 of 52 (Grok, our homepage)</td></tr>
+                  <tr><td>ChatGPT, Claude and Google AI Overview answers citing poliris.io</td><td>0 of 13 each</td></tr>
+                  <tr><td>The five most-named tools in the same answers</td><td>Named in 58% to 77% of answers</td></tr>
+                  <tr><td>Sites cited across three runs (November 24 to 30)</td><td>728, of which 300 cited competitors but not us</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <CitationSourcesChart />
+            <p>Google AI Overview behaved differently from the other three engines. In the same project's source data it drew 17% of its citations from community sites such as forums, against 1% or less for ChatGPT, Claude and Grok. One engine's sources aren't another's, so check each engine on its own.</p>
+            <p>On Google, the same product isn't on page one for any of the 18 non-branded searches we track (Poliris Keywords, last updated November 24, 2026). So we don't have the "ranking but not cited" problem; we have both gaps. The data still makes the point of this article: answers in our category are decided mostly by third-party pages, and a ranking alone wouldn't change that. You can see <Link to={`/${lang}/docs/ai-reputation`}>how AI Visibility runs prompts across engines</Link> in the docs.</p>
+            <h3>Cited but not named</h3>
+            <p>The one answer that cited poliris.io didn't mention Poliris by name. A page can be used as a source while the brand stays out of the answer text, so track mentions and citations as two separate measures.</p>
+          </Section>
+
+          <Section id="eligibility" title="Is your page eligible to be cited at all?">
             <p>Before content quality matters, the page has to be reachable and quotable. Google requires a page to be indexed and eligible to show with a snippet before it can appear in its AI features. Other engines need their search crawler to be allowed in. One blocking rule or snippet directive can remove a ranking page from AI answers entirely.</p>
             <div className="bp-table-wrap">
               <table className="bp-table">
@@ -285,7 +320,7 @@ export default function RankingNotCitedPage() {
             {/* TODO: link "robots.txt rules for each AI crawler" to /en/blog/robots-txt-ai-crawlers once published */}
           </Section>
 
-          <Section id="javascript" num="03" title="Can AI crawlers read your page without JavaScript?">
+          <Section id="javascript" title="Can AI crawlers read your page without JavaScript?">
             <p>Only trust what is in the HTML your server sends. Google renders JavaScript, but unless an AI crawler's own documentation says it runs scripts, assume it reads the raw response. If your main copy, headings or JSON-LD are injected client-side, a ranking page can look empty to the engine that is building the answer.</p>
             <p>Test it in two minutes:</p>
             <ol className="bp-steps">
@@ -300,22 +335,22 @@ export default function RankingNotCitedPage() {
             {/* TODO: link "whether AI crawlers run JavaScript" to /en/blog/ai-crawlers-javascript once published */}
           </Section>
 
-          <Section id="quotable-passages" num="04" title="Does your page answer the question in a passage AI can quote?">
+          <Section id="quotable-passages" title="Does your page answer the question in a passage AI can quote?">
             <p>AI answers are built from passages, not whole pages. A page can rank on overall relevance while burying the actual answer under an introduction, a story or a product pitch. Engines lift short, self-contained passages that state the answer, its conditions and its source in the first sentences of a section.</p>
             <p>Microsoft's guidance for earning citations in Copilot and Bing's AI summaries points the same way: build depth on topics you already cover well, use clear headings, tables and FAQ sections, support claims with examples, data and cited sources, and keep content fresh (<Ext href={SRC.bing}>Bing Webmaster Blog</Ext>). Google puts it simply: optimizing for generative AI search "is optimizing for the search experience, and thus still SEO."</p>
-            <p>An illustration of the difference (example copy, not a real page):</p>
+            <p>Here's a real example from our own blog. Our guide to AI brand visibility answered "How soon do results show after setup?" with the first version below. It names no timeframe, no step and no source, so an engine has nothing it can quote with confidence.</p>
             <div className="bp-table-wrap">
               <table className="bp-table">
                 <thead>
                   <tr>
-                    <th scope="col">Hard to quote</th>
-                    <th scope="col">Easy to quote</th>
+                    <th scope="col">Before (published)</th>
+                    <th scope="col">After (quotable on its own)</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td>"Pricing is something every team thinks about, and over the years we have seen many approaches. Let's look at what matters."</td>
-                    <td>"The plan costs $X per month, billed monthly, and includes Y. Annual billing lowers the price by Z%."</td>
+                    <td>"Expect early signal from AI brand visibility within the first few cycles and compounding gains after that, as each step is measured rather than assumed. Rushing the setup delays the payoff."</td>
+                    <td>"Your first AI Visibility run gives you a baseline as soon as it finishes. OpenAI and Perplexity say robots.txt changes reach their crawlers within about a day. How fast answers change after that varies by engine and prompt, so re-run the same prompts on a fixed schedule and compare like with like."</td>
                   </tr>
                 </tbody>
               </table>
@@ -323,18 +358,24 @@ export default function RankingNotCitedPage() {
             <p>Rewrite the sections that should be cited so each one opens with a direct answer. Our guide to <Link to={`/${lang}/blog/ai-content-optimization-brand-visibility`}>rewriting sections so AI can quote them</Link> covers the process, and Poliris Content Writing can rewrite flagged sections against the same criteria.</p>
           </Section>
 
-          <Section id="third-party-sources" num="05" title="Are other sites vouching for you?">
+          <Section id="third-party-sources" title="Are other sites vouching for you?">
             <p>AI answers often cite third-party pages rather than the brand's own site, especially for comparisons and recommendations. If the pages an engine trusts for your topic never mention you, a strong ranking on your own domain won't make up for it. Finding those sources is a separate job from on-page work.</p>
             <p>Video is one example. Among AI Overview citations that didn't rank in Google's top 100 for the query, Ahrefs found 18.2% were YouTube URLs (<Ext href={SRC.ahrefs}>Ahrefs</Ext>). The sources that matter differ by topic, so measure your own category instead of copying someone else's list.</p>
             <p>In Poliris, Citations shows the sites AI assistants use for your prompts. "Review Citation" lists pages that already mention you, and "Acquire Citation" lists trusted sources where you're missing. "Prepare outreach" drafts the email to ask for a link, correct a fact or claim a listing. Poliris doesn't send it for you. You can <Link to={`/${lang}/docs/citations`}>find the sources AI cites for your topic</Link> in the docs.</p>
           </Section>
 
-          <Section id="entity-clarity" num="06" title="Is it clear which company you are?">
+          <Section id="entity-clarity" title="Is it clear which company you are?">
             <p>Engines need to know which entity a page is about before they can recommend it. Inconsistent company descriptions, a name shared with another business, or missing Organization data can lead an engine to skip you or describe someone else. This is an entity problem, not a ranking problem, and it needs entity fixes.</p>
             <p>Describe your company the same way on your site, your profiles and directories. Publish Organization structured data with <code>sameAs</code> links to profiles you actually control. Our guide to <Link to={`/${lang}/blog/entity-based-seo`}>entity-based SEO</Link> explains the model.</p>
+            <p>We've hit this ourselves. On December 15, 2026, a signed-out Google search for "poliris" with US settings returned "Did you mean: polaris". The AI Overview described the French real-estate company that shares our name first and our platform second, and it cited our WordPress.org plugin listing rather than poliris.io. Our own site wasn't on the first page. A search for "what is poliris" was corrected to "Polaris" and answered with the North Star.</p>
+            <figure className="bp-figure bp-figure--shot">
+              <img src={`${import.meta.env.BASE_URL}Blogs/ranking-not-cited/google-poliris-serp-2026-12-15.webp`} alt={'Google "poliris" results: "Did you mean: polaris" and an AI Overview naming the French Poliris first'} width="420" height="560" loading="lazy" decoding="async" />
+              <figcaption>Figure 3. Google results for "poliris", US settings, signed out, December 15, 2026.</figcaption>
+            </figure>
+            <p>That's an entity gap, and no amount of ranking work on one page fixes it. Our fixes: one consistent description of Poliris on every page and profile, Organization data with <code>sameAs</code> links to profiles we control, and listings on the third-party sites engines already cite for software.</p>
           </Section>
 
-          <Section id="check-ai-citations" num="07" title="How do you check whether AI cites you today?">
+          <Section id="check-ai-citations" title="How do you check whether AI cites you today?">
             <p>Use the reports the platforms provide, then add prompt tracking across engines. Google Search Console and Bing Webmaster Tools now report AI citations for their own surfaces. Neither covers ChatGPT, Perplexity or Claude, so you also need a repeatable set of prompts run across engines on a schedule.</p>
             <ul className="bp-prose-list">
               <li><strong>Google Search Console:</strong> the Generative AI performance report shows clicks and impressions from AI experiences, and impression share shows how often responses linked to your site (<Ext href={SRC.google}>Google Search Central</Ext>).</li>
@@ -344,7 +385,7 @@ export default function RankingNotCitedPage() {
             {/* TODO: link "track whether AI cites you over time" to /en/blog/track-brand-in-ai-search once published */}
           </Section>
 
-          <Section id="diagnostic" num="08" title="Ranking on Google but not cited by AI: a diagnostic you can run this week">
+          <Section id="diagnostic" title="Ranking on Google but not cited by AI: a diagnostic you can run this week">
             <p>Work from access to authority. First confirm engines can reach and quote the page, then check how the page reads in raw HTML, then fix the answer passages, then look at outside sources and entity signals. Re-test the same prompts after each change, so you can see which fix coincided with a new citation.</p>
             <ol className="bp-steps">
               <li><strong>List the gap.</strong> Pick 10 to 20 queries where you rank in the top 3. For each, record whether the AI Overview and two other engines cite you.</li>
@@ -358,7 +399,7 @@ export default function RankingNotCitedPage() {
             <p>You can run steps 2 to 4 and 6 to 7 in one place. <strong><a href="https://app.poliris.io/en" target="_blank" rel="noopener noreferrer">Start free</a></strong> with a 7-day trial that includes a 100-page Technical Audit and an AI visibility audit on two AI models.</p>
           </Section>
 
-          <Section id="faq" num="09" title="FAQ">
+          <Section id="faq" title="FAQ">
             {/* Same rows as the accordion FAQ on other posts, answers always shown. */}
             <div className="bp-faq bp-faq--static">
               {FAQ_ITEMS.map((item) => (
