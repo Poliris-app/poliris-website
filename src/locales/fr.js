@@ -1244,7 +1244,7 @@ export default {
         id: 19, label: 'VISIBILITÉ IA', category: 'VISIBILITÉ',
         title: "Bien positionné sur Google mais pas cité par l'IA : pourquoi et comment y remédier",
         desc: "Bien positionné sur Google mais pas cité par l'IA ? Pourquoi ce sont deux décisions distinctes, ce qui bloque les citations et comment le corriger.",
-        date: '16 déc. 2026', dateValue: '2026-12-16',
+        date: '15 déc. 2026', dateValue: '2026-12-15',
         slug: 'ranking-on-google-but-not-cited-by-ai',
       },
     ],
