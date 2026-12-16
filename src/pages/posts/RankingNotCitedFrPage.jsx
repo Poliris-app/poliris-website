@@ -79,7 +79,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Le balisage schema fait-il citer ma page par l'IA ?",
-    a: "Aucun balisage ne garantit une citation. Google indique qu'aucun balisage propre à l'IA n'est nécessaire pour apparaître dans ses fonctionnalités d'IA, et que les données structurées ne sont pas obligatoires, même si elles restent utiles pour les résultats enrichis. Utilisez schema pour décrire fidèlement ce qui est visible sur la page et votre organisation, puis comptez sur l'accès, des passages clairs et des sources externes pour obtenir des citations.",
+    a: "Aucun balisage ne garantit une citation. Selon Google, aucun balisage propre à l'IA n'est nécessaire pour apparaître dans ses fonctionnalités d'IA, et les données structurées ne sont pas obligatoires, même si elles servent aux résultats enrichis. Utilisez schema pour décrire fidèlement la page visible et votre organisation, puis misez sur l'accès, des passages clairs et des sources externes.",
   },
   {
     q: "Le fichier llms.txt aide-t-il les moteurs d'IA à me citer ?",
@@ -95,7 +95,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Puis-je empêcher Google d'utiliser ma page dans les AI Overviews ?",
-    a: "Oui, en partie. Selon Google, la règle nosnippet empêche le contenu d'une page d'être utilisé comme source directe pour les AI Overviews et AI Mode, et max-snippet limite la quantité de contenu utilisable. Les deux réduisent aussi votre extrait dans les résultats classiques, et noindex retire complètement la page de la recherche : la plupart des sites ne devraient donc pas les utiliser.",
+    a: "Oui, en partie. Selon Google, la règle nosnippet empêche d'utiliser le contenu d'une page comme source directe pour les AI Overviews et AI Mode, et max-snippet limite la quantité utilisable. Les deux réduisent aussi votre extrait dans les résultats classiques, et noindex retire la page de la recherche : la plupart des sites ne devraient donc pas les utiliser.",
   },
   {
     q: "Combien de temps faut-il pour qu'une modification du robots.txt s'applique ?",
@@ -103,7 +103,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Une page qui n'est pas classée sur Google peut-elle quand même être citée par l'IA ?",
-    a: "Oui. Dans l'étude 2026 d'Ahrefs, de nombreuses pages citées dans les AI Overviews ne figuraient pas dans le top 100 pour la requête d'origine, car les réponses s'appuient sur des requêtes associées (query fan-out) et sur d'autres formats comme la vidéo. Les moteurs extérieurs à Google utilisent leur propre index : une page peut donc y être citée sans être classée du tout sur Google.",
+    a: "Oui. Dans l'étude 2026 d'Ahrefs, de nombreuses pages citées dans les AI Overviews n'étaient pas dans le top 100 pour la requête d'origine, car les réponses s'appuient sur des requêtes associées (query fan-out) et d'autres formats comme la vidéo. Hors de Google, les moteurs ont leur propre index : une page peut y être citée sans être classée sur Google.",
   },
 ];
 
@@ -217,7 +217,7 @@ export default function RankingNotCitedFrPage() {
               <span>Mis à jour le <time dateTime={UPDATED}>16 déc. 2026</time></span>
             </div>
             <h1 className="bp-title">{H1}</h1>
-            <p className="bp-deck">Être bien classé et être cité sont deux décisions distinctes. Les fonctionnalités d'IA de Google sélectionnent les pages grâce à ses systèmes de classement principaux, puis lancent des recherches associées et choisissent des passages. ChatGPT, Perplexity, Claude et Copilot utilisent leurs propres robots et leurs propres index. Une 1re position aide, mais ne garantit rien. Vérifiez l'accès des robots, le HTML brut, les passages citables, les sources tierces et la clarté de l'entité.</p>
+            <p className="bp-deck">Être classé et être cité&nbsp;: deux décisions distinctes. L'IA de Google s'appuie sur son classement, puis lance des recherches associées et choisit des passages. ChatGPT, Perplexity, Claude et Copilot ont leurs propres robots et index. Une 1re place aide, sans garantie. Vérifiez l'accès des robots, le HTML brut, les passages citables, les sources tierces et la clarté de l'entité.</p>
           </header>
 
           <div className="bp-section">
@@ -225,7 +225,7 @@ export default function RankingNotCitedFrPage() {
           </div>
 
           <Section id="why-ranking-is-not-citation" title="Pourquoi être 1er sur Google ne garantit-il pas une citation par l'IA ?">
-            <p>Un classement est un jugement porté sur une page entière, pour une requête. Une citation par l'IA est un jugement porté sur un passage, souvent pour un ensemble de requêtes associées que le moteur a lui-même générées. Les fonctionnalités d'IA de Google partent du même index que les résultats classiques, mais elles regardent plus large que la page de résultats d'origine. Les autres moteurs d'IA utilisent entièrement leur propre système de recherche.</p>
+            <p>Un classement juge une page entière, pour une requête. Une citation par l'IA juge un passage, souvent pour des requêtes associées que le moteur a lui-même générées. Les fonctionnalités d'IA de Google partent du même index que les résultats classiques, mais regardent au-delà de la page de résultats d'origine. Les autres moteurs d'IA ont leur propre système de recherche.</p>
             <p>Deux notions comptent ici. Une citation par l'IA est un lien vers une source affiché avec une réponse. Une mention, c'est votre marque nommée dans le texte de la réponse. Vous pouvez obtenir l'une sans l'autre&nbsp;: mesurez donc les deux.</p>
             <p>Google indique que ses fonctionnalités d'IA générative «&nbsp;reposent sur nos systèmes principaux de classement et de qualité de la recherche&nbsp;» (notre traduction). Il décrit aussi le query fan-out&nbsp;: un ensemble de requêtes associées, lancées en parallèle, que le modèle génère pour obtenir davantage de résultats (<Ext href={SRC.google}>Google Search Central</Ext>). Votre page peut gagner la requête que vous suivez et perdre les requêtes associées à partir desquelles la réponse est construite.</p>
             <CitationPathDiagram lang="fr" />
@@ -284,7 +284,7 @@ export default function RankingNotCitedFrPage() {
           </Section>
 
           <Section id="citation-gap-data" title="À quoi ressemble l'écart de citation dans des données réelles ?">
-            <p>Nous suivons une marque de logiciels B2B, appelée ici Marque X («&nbsp;Brand X&nbsp;» sur les captures d'écran, dont l'interface est en anglais), dans Visibilité IA de Poliris. Lors d'une analyse du 30 novembre 2026 portant sur 13 questions d'acheteurs posées à ChatGPT, Claude, Google AI Overview et Grok aux États-Unis, aucune des 52 réponses n'a nommé Marque X et une seule a cité son site. Les sites médias et les classements de type «&nbsp;meilleurs outils&nbsp;» ont reçu la plupart des citations.</p>
+            <p>Nous suivons une marque de logiciels B2B, Marque X («&nbsp;Brand X&nbsp;» sur les captures), dans Visibilité IA de Poliris. Le 30 novembre 2026, aucune des 52 réponses de ChatGPT, Claude, Google AI Overview et Grok à 13 questions d'acheteurs (États-Unis) n'a nommé Marque X&nbsp;; une seule a cité son site. Médias et classements «&nbsp;meilleurs outils&nbsp;» ont reçu l'essentiel des citations.</p>
             <div className="bp-table-wrap">
               <table className="bp-table">
                 <thead>
@@ -311,7 +311,7 @@ export default function RankingNotCitedFrPage() {
           </Section>
 
           <Section id="eligibility" title="Votre page peut-elle seulement être citée ?">
-            <p>Avant que la qualité du contenu entre en jeu, la page doit être accessible et citable. Google exige qu'une page soit indexée et éligible à l'affichage avec un extrait pour pouvoir apparaître dans ses fonctionnalités d'IA. Les autres moteurs ont besoin que leur robot de recherche soit autorisé. Une seule règle de blocage ou directive d'extrait peut faire disparaître une page bien classée des réponses de l'IA.</p>
+            <p>Avant la qualité du contenu, la page doit être accessible et citable. Google exige qu'elle soit indexée et éligible à un extrait pour apparaître dans ses fonctionnalités d'IA. Les autres moteurs exigent que leur robot de recherche soit autorisé. Une seule règle de blocage ou directive d'extrait peut retirer une page bien classée des réponses de l'IA.</p>
             <div className="bp-table-wrap">
               <table className="bp-table">
                 <thead>
@@ -359,7 +359,7 @@ export default function RankingNotCitedFrPage() {
           </Section>
 
           <Section id="javascript" title="Les robots IA peuvent-ils lire votre page sans JavaScript ?">
-            <p>Ne vous fiez qu'à ce qui figure dans le HTML envoyé par votre serveur. Google exécute le JavaScript, mais à moins que la documentation d'un robot IA n'indique qu'il exécute les scripts, partez du principe qu'il lit la réponse brute. Si votre texte principal, vos titres ou votre JSON-LD sont injectés côté client, une page bien classée peut sembler vide au moteur qui construit la réponse.</p>
+            <p>Ne vous fiez qu'au HTML envoyé par votre serveur. Google exécute le JavaScript, mais sauf si la documentation d'un robot IA indique qu'il exécute les scripts, partez du principe qu'il lit la réponse brute. Si votre texte principal, vos titres ou votre JSON-LD sont injectés côté client, une page bien classée peut paraître vide au moteur qui construit la réponse.</p>
             <p>Faites le test en deux minutes&nbsp;:</p>
             <ol className="bp-steps">
               <li>
@@ -373,7 +373,7 @@ export default function RankingNotCitedFrPage() {
           </Section>
 
           <Section id="quotable-passages" title="Votre page répond-elle à la question dans un passage que l'IA peut citer ?">
-            <p>Les réponses de l'IA sont construites à partir de passages, pas de pages entières. Une page peut se classer grâce à sa pertinence globale tout en enfouissant la vraie réponse sous une introduction, une anecdote ou un argumentaire commercial. Les moteurs reprennent des passages courts et autonomes qui donnent la réponse, ses conditions et sa source dès les premières phrases d'une section.</p>
+            <p>Les réponses de l'IA sont construites à partir de passages, pas de pages entières. Une page peut se classer par sa pertinence globale tout en enfouissant la réponse sous une introduction, une anecdote ou un argumentaire commercial. Les moteurs reprennent des passages courts et autonomes qui donnent la réponse, ses conditions et sa source dès le début d'une section.</p>
             <p>Les recommandations de Microsoft pour obtenir des citations dans Copilot et dans les résumés IA de Bing vont dans le même sens&nbsp;: approfondir les sujets que vous couvrez déjà bien, utiliser des titres clairs, des tableaux et des FAQ, étayer vos affirmations par des exemples, des données et des sources citées, et garder vos contenus à jour (<Ext href={SRC.bing}>Blog Bing Webmaster</Ext>). Google le résume simplement&nbsp;: optimiser pour la recherche par IA générative, «&nbsp;c'est optimiser pour l'expérience de recherche, donc toujours du SEO&nbsp;» (notre traduction).</p>
             <p>Voici un exemple réel tiré de notre propre blog. Notre guide sur la visibilité de marque IA répondait à la question «&nbsp;En combien de temps les résultats apparaissent-ils après la mise en place&nbsp;?&nbsp;» avec la première version ci-dessous. Elle ne donne ni délai, ni étape, ni source&nbsp;: un moteur n'a rien qu'il puisse citer avec confiance.</p>
             <div className="bp-table-wrap">
