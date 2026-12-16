@@ -309,9 +309,9 @@ export default function GeoToolsPage() {
           </Section>
 
           <Section id="what-ai-engines-recommend" title="Which GEO tools do AI engines recommend right now?">
-            <p>On 30 November 2026 we asked ChatGPT, Claude, Google AI Overview and Grok 13 buyer questions about AI visibility tools, in the United States. Profound and Semrush were mentioned most, followed by Otterly.AI, Peec AI and Ahrefs. Poliris, our own product, was not mentioned in any of the 52 answers.</p>
-            <Shot file="visibility-ranking-2026-11-30.webp" width="368" height="400" center alt="AI visibility ranking: Profound and Semrush 77%, Otterly AI and Peec AI 73%, Ahrefs 58%, Poliris 0%" caption="Visibility Ranking from a Poliris AI Visibility run on 30 November 2026, United States: 13 prompts on 4 engines, 52 answers. Each score is how often the models mentioned the brand, out of 100." />
-            <p>We publish our own 0 because it shows what a GEO tool is for. A Google ranking for a brand name means little if AI answers to category questions never name you, and you only see that gap by running the questions. One run is a snapshot, not a verdict: answers shift between runs, engines and markets, so read the trend across runs before you act.</p>
+            <p>On 30 November 2026 we asked ChatGPT, Claude, Google AI Overview and Grok 13 buyer questions about AI visibility tools, in the United States, for a brand we track, here called Brand X. Two competitors were each named in 77% of answers, two more in 73% and a fifth in 58%. Brand X was not mentioned in any of the 52 answers.</p>
+            <Shot file="visibility-ranking-2026-11-30.webp" width="368" height="400" center alt="AI visibility ranking: Competitors 1 and 2 at 77%, 3 and 4 at 73%, 5 at 58%, Brand X not mentioned" caption="Visibility Ranking from a Poliris AI Visibility run on 30 November 2026, United States: 13 prompts on 4 engines, 52 answers. Each score is how often the models mentioned the brand, out of 100. Brand names are replaced with generic labels." />
+            <p>We publish Brand X's 0 because it shows what a GEO tool is for. A Google ranking for a brand name means little if AI answers to category questions never name you, and you only see that gap by running the questions. One run is a snapshot, not a verdict: answers shift between runs, engines and markets, so read the trend across runs before you act.</p>
           </Section>
 
           <Section id="best-geo-tools-2026" title="What are the best generative engine optimization tools in 2026?">
@@ -472,7 +472,7 @@ export default function GeoToolsPage() {
                 </tbody>
               </table>
             </div>
-            <Shot file="ai-visibility-overview-2026-11-30.webp" width="1126" height="484" alt="AI Visibility overview: score 0/100; 2% of 52 answers cite the site; Selection is 51% of cited pages" caption="AI Visibility overview for the same run. Source intelligence breaks citations down by source type and page type." />
+            <Shot file="ai-visibility-overview-2026-11-30.webp" width="1126" height="484" alt="Brand X in AI Visibility: 0/100; 2% of 52 answers cite its site; Selection is 51% of cited pages" caption="AI Visibility overview for the same run. Source intelligence breaks citations down by source type and page type. Site names are replaced with generic labels." />
             <p>The source view is where the next action comes from. In this run, pages Poliris classes as Selection, such as shortlists and comparisons, were 51% of the page types the models cited, which tells you the shortlists to get onto are as important as your own site. Our guide to <Link to={`/${lang}/docs/citations`}>finding the sources AI cites for your topic</Link> shows how to work through that list.</p>
           </Section>
 
@@ -539,7 +539,7 @@ export default function GeoToolsPage() {
           </Section>
 
           <Section id="methodology" title="Methodology and sources">
-            <p>We checked every price and feature on the vendor's own pricing or product page on 15 and 16 December 2026, in US dollars unless the page showed another currency. We did not test each competitor's product; claims about them describe what their pages state. We also checked Google AI Overviews and AI Mode for four tool-selection searches on 16 December 2026, signed out, in the United States. The Poliris data comes from our own account: one AI Visibility run on 30 November 2026, United States, 13 prompts on ChatGPT, Claude, Google AI Overview and Grok.</p>
+            <p>We checked every price and feature on the vendor's own pricing or product page on 15 and 16 December 2026, in US dollars unless the page showed another currency. We did not test each competitor's product; claims about them describe what their pages state. We also checked Google AI Overviews and AI Mode for four tool-selection searches on 16 December 2026, signed out, in the United States. The Brand X data comes from our own Poliris account: one AI Visibility run on 30 November 2026, United States, 13 prompts on ChatGPT, Claude, Google AI Overview and Grok.</p>
             <div className="bp-table-wrap">
               <table className="bp-table">
                 <thead>
