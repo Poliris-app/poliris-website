@@ -26,7 +26,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'En combien de temps les résultats apparaissent-ils après la mise en place ?',
-    a: <p>Votre première analyse AI Visibility vous donne un point de référence dès qu'elle est terminée. OpenAI et Perplexity indiquent que leurs robots prennent en compte une modification du robots.txt en un jour environ. Le délai avant que les réponses évoluent dépend ensuite du moteur et du prompt. Relancez donc les mêmes prompts à intervalle fixe pour comparer ce qui est comparable.</p>,
+    a: <p>Votre première analyse AI Visibility vous donne un point de référence dès qu'elle est terminée. OpenAI et Perplexity indiquent que leurs robots prennent en compte une modification du robots.txt dans un délai d'environ 24&nbsp;heures. Le délai avant que les réponses évoluent dépend ensuite du moteur et du prompt. Relancez donc les mêmes prompts à intervalle fixe pour comparer ce qui est comparable.</p>,
   },
   {
     q: 'Que faut-il avoir en place avant de commencer ?',
