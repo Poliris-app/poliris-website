@@ -36,7 +36,7 @@ const SHARE_IMAGE = {
 const SLUG = 'ranking-on-google-but-not-cited-by-ai';
 const PAGE = `blog/${SLUG}`;
 const PUBLISHED = '2026-12-15';
-const UPDATED = '2026-12-15';
+const UPDATED = '2026-12-16';
 
 const TITLE = "Positionné sur Google mais pas cité par les IA : pourquoi ?";
 const DESCRIPTION = "Bien positionné sur Google mais pas cité par l'IA ? Pourquoi ce sont deux décisions distinctes, ce qui bloque les citations et comment le corriger.";
@@ -53,6 +53,8 @@ const SRC = {
   perplexity: 'https://docs.perplexity.ai/guides/bots',
   anthropic: 'https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler',
   bing: 'https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview',
+  gemini: 'https://support.google.com/gemini/answer/14143489?hl=fr',
+  firebase: 'https://firebase.google.com/docs/ai-logic/grounding-google-search?hl=fr',
 };
 const Ext = ({ href, children }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
 
@@ -72,6 +74,10 @@ const SECTIONS = [
 // Shown in full on the page (no accordion) and published as FAQPage.
 const FAQ_ITEMS = [
   {
+    q: "Pourquoi l'IA cite-t-elle mes concurrents plutôt que moi ?",
+    a: "En général parce que les pages que les moteurs d'IA récupèrent sur votre sujet nomment vos concurrents, pas vous. Dans les données de Marque X, les sites médias et les classements « meilleurs outils » ont reçu la plupart des citations, et ces pages listaient des concurrents. Vérifiez les sources citées par chaque moteur pour vos prompts, puis visez celles qui comptent.",
+  },
+  {
     q: "Le balisage schema fait-il citer ma page par l'IA ?",
     a: "Aucun balisage ne garantit une citation. Google indique qu'aucun balisage propre à l'IA n'est nécessaire pour apparaître dans ses fonctionnalités d'IA, et que les données structurées ne sont pas obligatoires, même si elles restent utiles pour les résultats enrichis. Utilisez schema pour décrire fidèlement ce qui est visible sur la page et votre organisation, puis comptez sur l'accès, des passages clairs et des sources externes pour obtenir des citations.",
   },
@@ -82,6 +88,10 @@ const FAQ_ITEMS = [
   {
     q: "Faut-il bloquer GPTBot ?",
     a: "C'est une décision sur l'entraînement, pas sur la visibilité. OpenAI indique que GPTBot collecte du contenu susceptible de servir à entraîner ses modèles, tandis qu'OAI-SearchBot fait apparaître les sites dans la recherche ChatGPT, et que les deux se contrôlent indépendamment. Vous pouvez bloquer GPTBot et autoriser OAI-SearchBot : vos pages restent alors éligibles aux réponses de la recherche ChatGPT.",
+  },
+  {
+    q: "Faut-il bloquer Google-Extended ?",
+    a: "Seulement si vous ne voulez pas que Gemini utilise vos pages. Selon la documentation de Google, l'ancrage avec la recherche Google n'utilise pas les pages qui interdisent Google-Extended : le bloquer peut donc vous exclure des réponses de Gemini construites sur cet ancrage. Google-Extended est un jeton de contrôle que vous définissez dans le robots.txt, pas un robot distinct.",
   },
   {
     q: "Puis-je empêcher Google d'utiliser ma page dans les AI Overviews ?",
@@ -204,18 +214,19 @@ export default function RankingNotCitedFrPage() {
               <span className="bp-dot" />
               <span><time dateTime={PUBLISHED}>15 déc. 2026</time></span>
               <span className="bp-dot" />
-              <span>Mis à jour le <time dateTime={UPDATED}>15 déc. 2026</time></span>
+              <span>Mis à jour le <time dateTime={UPDATED}>16 déc. 2026</time></span>
             </div>
             <h1 className="bp-title">{H1}</h1>
-            <p className="bp-deck">Être bien classé et être cité sont deux décisions distinctes. Les fonctionnalités d'IA de Google sélectionnent les pages grâce à ses systèmes de classement principaux, puis lancent des recherches associées et choisissent des passages. ChatGPT, Perplexity, Claude et Copilot utilisent leurs propres robots et leurs propres index. Une 1re position aide, mais ne garantit rien. Vérifiez l'accès, les directives d'extrait, le HTML brut, les passages et les sources tierces.</p>
+            <p className="bp-deck">Être bien classé et être cité sont deux décisions distinctes. Les fonctionnalités d'IA de Google sélectionnent les pages grâce à ses systèmes de classement principaux, puis lancent des recherches associées et choisissent des passages. ChatGPT, Perplexity, Claude et Copilot utilisent leurs propres robots et leurs propres index. Une 1re position aide, mais ne garantit rien. Vérifiez l'accès des robots, le HTML brut, les passages citables, les sources tierces et la clarté de l'entité.</p>
           </header>
 
           <div className="bp-section">
-            <p>Si vous êtes bien positionné sur Google mais pas cité par l'IA, la cause tient généralement à l'un de cinq points, et la plupart se testent en un après-midi. Ce guide les passe en revue un par un, montre comment vérifier chacun et se termine par un diagnostic à faire cette semaine. Pour une vue d'ensemble de la façon dont les marques obtiennent des mentions dans les réponses de l'IA, commencez par notre guide sur <Link to={`/${lang}/blog/ai-brand-visibility-strategies`}>la visibilité de marque IA et les citations par les IA</Link>.</p>
+            <p>Si vous êtes bien positionné sur Google mais pas cité par l'IA, ou si ChatGPT et les AI Overviews recommandent sans cesse vos concurrents plutôt que vous, la cause tient généralement à l'un de cinq points. La plupart se testent en un après-midi. Voici chacun d'eux, comment le vérifier, et un diagnostic à faire cette semaine. Pour une vue d'ensemble de la façon dont les marques obtiennent des mentions dans les réponses de l'IA, commencez par notre guide sur <Link to={`/${lang}/blog/ai-brand-visibility-strategies`}>la visibilité de marque IA et les citations par les IA</Link>.</p>
           </div>
 
           <Section id="why-ranking-is-not-citation" title="Pourquoi être 1er sur Google ne garantit-il pas une citation par l'IA ?">
             <p>Un classement est un jugement porté sur une page entière, pour une requête. Une citation par l'IA est un jugement porté sur un passage, souvent pour un ensemble de requêtes associées que le moteur a lui-même générées. Les fonctionnalités d'IA de Google partent du même index que les résultats classiques, mais elles regardent plus large que la page de résultats d'origine. Les autres moteurs d'IA utilisent entièrement leur propre système de recherche.</p>
+            <p>Deux notions comptent ici. Une citation par l'IA est un lien vers une source affiché avec une réponse. Une mention, c'est votre marque nommée dans le texte de la réponse. Vous pouvez obtenir l'une sans l'autre&nbsp;: mesurez donc les deux.</p>
             <p>Google indique que ses fonctionnalités d'IA générative «&nbsp;reposent sur nos systèmes principaux de classement et de qualité de la recherche&nbsp;» (notre traduction). Il décrit aussi le query fan-out&nbsp;: un ensemble de requêtes associées, lancées en parallèle, que le modèle génère pour obtenir davantage de résultats (<Ext href={SRC.google}>Google Search Central</Ext>). Votre page peut gagner la requête que vous suivez et perdre les requêtes associées à partir desquelles la réponse est construite.</p>
             <CitationPathDiagram lang="fr" />
             <p>L'écart se voit dans les données. Dans une étude portant sur 863&nbsp;000 résultats de mots-clés et 4 millions d'URL citées, Ahrefs a constaté que 37,9&nbsp;% des URL citées dans les AI Overviews figuraient aussi dans le top 10 pour la même requête (étude publiée en mars 2026, mise à jour en mai 2026). Son étude de juillet 2025 avait trouvé environ 76&nbsp;%, mais Ahrefs précise que les deux ne sont pas entièrement comparables, car sa méthode d'analyse a changé (<Ext href={SRC.ahrefs}>Ahrefs</Ext>).</p>
@@ -236,6 +247,12 @@ export default function RankingNotCitedFrPage() {
                     <td>L'index et les systèmes de classement principaux de Google, plus le query fan-out</td>
                     <td>Indexation, éligibilité à l'extrait, directives d'extrait</td>
                     <td><Ext href={SRC.google}>Google Search Central</Ext></td>
+                  </tr>
+                  <tr>
+                    <td>Gemini</td>
+                    <td>L'application Gemini affiche des liens vers les sources quand une réponse en comporte. L'ancrage avec la recherche Google ignore les pages qui interdisent Google-Extended</td>
+                    <td>Indexation Google, et Google-Extended dans le robots.txt</td>
+                    <td><Ext href={SRC.gemini}>Aide Applications Gemini</Ext>, <Ext href={SRC.firebase}>documentation Google Firebase</Ext></td>
                   </tr>
                   <tr>
                     <td>Recherche ChatGPT</td>
@@ -267,7 +284,7 @@ export default function RankingNotCitedFrPage() {
           </Section>
 
           <Section id="citation-gap-data" title="À quoi ressemble l'écart de citation dans des données réelles ?">
-            <p>Nous suivons une marque de logiciels B2B dans Visibilité IA de Poliris&nbsp;; appelons-la Marque X («&nbsp;Brand X&nbsp;» sur les captures d'écran, dont l'interface est en anglais). Lors d'une analyse du 30 novembre 2026 portant sur 13 questions d'acheteurs posées à ChatGPT, Claude, Google AI Overview et Grok, soit 52 réponses au total pour les États-Unis, aucune réponse n'a nommé Marque X et une seule a cité son site. La plupart des citations sont allées à des sites médias et à des classements de type «&nbsp;meilleurs outils&nbsp;», pas aux pages des éditeurs eux-mêmes.</p>
+            <p>Nous suivons une marque de logiciels B2B, appelée ici Marque X («&nbsp;Brand X&nbsp;» sur les captures d'écran, dont l'interface est en anglais), dans Visibilité IA de Poliris. Lors d'une analyse du 30 novembre 2026 portant sur 13 questions d'acheteurs posées à ChatGPT, Claude, Google AI Overview et Grok aux États-Unis, aucune des 52 réponses n'a nommé Marque X et une seule a cité son site. Les sites médias et les classements de type «&nbsp;meilleurs outils&nbsp;» ont reçu la plupart des citations.</p>
             <div className="bp-table-wrap">
               <table className="bp-table">
                 <thead>
@@ -288,7 +305,7 @@ export default function RankingNotCitedFrPage() {
             <Shot file="answers-citing-the-site-2026-11-30.webp" width="1126" height="446" alt="Visibilité IA : 1 réponse sur 52 cite Marque X, 0 sur 13 pour ChatGPT, Claude et AI Overview" caption="Figure 2. Réponses citant le site de Marque X lors de l'analyse du 30 novembre 2026, États-Unis. Les noms de marques sont remplacés par des libellés génériques. Capture d'écran de Visibilité IA de Poliris (interface en anglais)." />
             <p>Google AI Overview s'est comporté différemment des trois autres moteurs. Dans les données de sources du même projet, il a tiré 17&nbsp;% de ses citations de sites communautaires comme les forums, contre 1&nbsp;% ou moins pour ChatGPT, Claude et Grok. Les sources d'un moteur ne sont pas celles d'un autre&nbsp;: vérifiez donc chaque moteur séparément.</p>
             <Shot file="sources-by-ai-model-2026-11-30.webp" width="746" height="504" alt="Sources par modèle d'IA : Google AI Overview en tire 17 % des communautés, les autres 1 % ou moins" caption="Figure 3. Où chaque moteur d'IA a trouvé ses sources, par type de site. Capture d'écran de Visibilité IA de Poliris (interface en anglais)." />
-            <p>Sur Google, Marque X n'apparaît en première page sur aucune des 18 recherches hors marque suivies pour elle (Mots-clés de Poliris, dernière mise à jour le 24 novembre 2026). Elle n'a donc pas le problème «&nbsp;positionnée mais pas citée&nbsp;»&nbsp;: elle cumule les deux écarts. Ces données illustrent tout de même le propos de cet article&nbsp;: dans sa catégorie, les réponses sont surtout déterminées par des pages tierces, et un bon classement à lui seul n'y changerait rien. La documentation explique <Link to={`/${lang}/docs/ai-reputation`}>comment Visibilité IA lance les prompts sur les différents moteurs</Link>.</p>
+            <p>Sur Google, Marque X n'apparaît en première page sur aucune des 18 recherches hors marque suivies pour elle (Mots-clés de Poliris, dernière mise à jour le 24 novembre 2026). Marque X cumule donc les deux écarts, pas un seul. La leçon n'en est que plus claire&nbsp;: dans cette catégorie, ce sont les pages tierces qui déterminent la plupart des réponses, et une place en première page ne suffirait pas, à elle seule, à changer cela. La documentation explique <Link to={`/${lang}/docs/ai-reputation`}>comment Visibilité IA lance les prompts sur les différents moteurs</Link>.</p>
             <h3>Citée mais pas nommée</h3>
             <p>La seule réponse qui a cité le site de Marque X ne mentionnait pas Marque X par son nom. Une page peut servir de source sans que la marque apparaisse dans le texte de la réponse&nbsp;: suivez donc les mentions et les citations comme deux mesures distinctes.</p>
           </Section>
@@ -370,7 +387,7 @@ export default function RankingNotCitedFrPage() {
                 <tbody>
                   <tr>
                     <td>«&nbsp;Réponse courte&nbsp;: attendez-vous à un premier signal de la visibilité de marque IA dès les premiers cycles, puis à des gains cumulatifs par la suite, puisque chaque étape est mesurée plutôt que supposée. Précipiter la mise en place retarde le retour sur investissement.&nbsp;»</td>
-                    <td>«&nbsp;Votre première analyse AI Visibility vous donne un point de référence dès qu'elle est terminée. OpenAI et Perplexity indiquent que leurs robots prennent en compte une modification du robots.txt en un jour environ. Le délai avant que les réponses évoluent dépend ensuite du moteur et du prompt. Relancez donc les mêmes prompts à intervalle fixe pour comparer ce qui est comparable.&nbsp;»</td>
+                    <td>«&nbsp;Votre première analyse AI Visibility vous donne un point de référence dès qu'elle est terminée. OpenAI et Perplexity indiquent que leurs robots prennent en compte une modification du robots.txt dans un délai d'environ 24&nbsp;heures. Le délai avant que les réponses évoluent dépend ensuite du moteur et du prompt. Relancez donc les mêmes prompts à intervalle fixe pour comparer ce qui est comparable.&nbsp;»</td>
                   </tr>
                 </tbody>
               </table>
@@ -412,7 +429,7 @@ export default function RankingNotCitedFrPage() {
               <li><strong>Cartographiez les sources citées.</strong> Notez les pages tierces que les moteurs citent à votre place, et planifiez une prise de contact ou des inscriptions.</li>
               <li><strong>Relancez les mêmes prompts</strong> à intervalle fixe et comparez ce qui est comparable.</li>
             </ol>
-            <p>Vous pouvez mener les étapes 2 à 4 et 6 à 7 au même endroit. <strong><a href="https://app.poliris.io" target="_blank" rel="noopener noreferrer">Commencez gratuitement</a></strong> avec un essai de 7 jours qui comprend un Audit Technique de 100 pages et un audit de visibilité IA sur deux modèles d'IA.</p>
+            <p>Poliris couvre les étapes 2 à 4 avec l'Audit Technique et les étapes 6 et 7 avec Visibilité IA, dans un seul espace de travail. <strong><a href="https://app.poliris.io" target="_blank" rel="noopener noreferrer">Commencez gratuitement</a></strong> avec un essai de 7&nbsp;jours&nbsp;: 200 crédits, un Audit Technique de 100 pages et un audit de visibilité IA sur deux modèles d'IA.</p>
           </Section>
 
           <Section id="faq" title="FAQ">

@@ -10,9 +10,9 @@ export const POSTS_UPDATED = {
     'entity-based-seo': '2026-12-09',
     'beyond-keywords-ai-content-generation': '2026-12-09',
     'blueprint-for-high-visibility-content': '2026-11-27',
-    'ai-brand-visibility-strategies': '2026-12-15',
+    'ai-brand-visibility-strategies': '2026-12-16',
     'ai-content-optimization-brand-visibility': '2026-12-09',
-    'ranking-on-google-but-not-cited-by-ai': '2026-12-15',
+    'ranking-on-google-but-not-cited-by-ai': '2026-12-16',
   },
   fr: {
     'why-seo-is-the-cornerstone-of-geo-success': '2026-12-15',
@@ -20,9 +20,9 @@ export const POSTS_UPDATED = {
     'entity-based-seo': '2026-12-09',
     'beyond-keywords-ai-content-generation': '2026-12-09',
     'blueprint-for-high-visibility-content': '2026-11-27',
-    'ai-brand-visibility-strategies': '2026-12-15',
+    'ai-brand-visibility-strategies': '2026-12-16',
     'ai-content-optimization-brand-visibility': '2026-12-09',
-    'ranking-on-google-but-not-cited-by-ai': '2026-12-15',
+    'ranking-on-google-but-not-cited-by-ai': '2026-12-16',
   },
 };
 
