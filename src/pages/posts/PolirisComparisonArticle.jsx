@@ -339,16 +339,20 @@ const keepTogether = (text) => String(text)
 
 // Wraps the first occurrence of a phrase in a section lede in an internal
 // link; the phrase and path come from content.ledeLinks, keyed by section id.
+// A section can have one link, [phrase, path], or several: [[phrase, path], ...].
 const linkify = (text, link, lang) => {
-  const i = link ? text.indexOf(link[0]) : -1;
-  if (i < 0) return text;
-  return (
-    <>
-      {text.slice(0, i)}
-      <Link to={`/${lang}/${link[1]}`}>{link[0]}</Link>
-      {text.slice(i + link[0].length)}
-    </>
-  );
+  const links = !link ? [] : Array.isArray(link[0]) ? link : [link];
+  let parts = [text];
+  for (const [phrase, path] of links) {
+    let done = false;
+    parts = parts.flatMap((part) => {
+      const i = done || typeof part !== 'string' ? -1 : part.indexOf(phrase);
+      if (i < 0) return [part];
+      done = true;
+      return [part.slice(0, i), <Link key={path} to={`/${lang}/${path}`}>{phrase}</Link>, part.slice(i + phrase.length)];
+    });
+  }
+  return parts.length === 1 ? parts[0] : <>{parts}</>;
 };
 
 export default function PolirisComparisonArticle({ content: c }) {
