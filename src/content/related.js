@@ -16,7 +16,12 @@
 export const RELATED = {
   visibility: {
     docs: ['ai-reputation', 'citations', 'glossary'],
-    posts: ['ai-brand-visibility-strategies', 'ai-content-optimization-brand-visibility', 'entity-based-seo'],
+    posts: [
+      'ai-brand-visibility-strategies',
+      { slug: 'ranking-on-google-but-not-cited-by-ai', anchor: { en: 'Why a page that ranks isn\'t cited by AI', fr: "Pourquoi une page bien classée n'est pas citée par l'IA" } },
+      'ai-content-optimization-brand-visibility',
+      'entity-based-seo',
+    ],
   },
   sentiment: {
     docs: ['ai-reputation', 'key-concepts'],
@@ -25,7 +30,7 @@ export const RELATED = {
   'technical-audit': {
     docs: ['technical-audit', 'technical-fixes', 'test-reference'],
     posts: [
-      { slug: 'ranking-on-google-but-not-cited-by-ai', anchor: { en: 'ranking but not cited by AI', fr: "positionné mais pas cité par l'IA" } },
+      { slug: 'ranking-on-google-but-not-cited-by-ai', anchor: { en: 'Ranking but not cited by AI', fr: "Positionné mais pas cité par l'IA" } },
       'why-seo-is-the-cornerstone-of-geo-success',
       'entity-based-seo',
     ],
@@ -56,7 +61,11 @@ export const RELATED = {
   'blog/entity-based-seo': {
     product: 'visibility',
     docs: ['citations'],
-    posts: ['why-seo-is-the-cornerstone-of-geo-success', 'blueprint-for-high-visibility-content'],
+    posts: [
+      'why-seo-is-the-cornerstone-of-geo-success',
+      { slug: 'ranking-on-google-but-not-cited-by-ai', anchor: { en: 'Ranking on Google but not cited by AI', fr: "Positionné sur Google mais pas cité par l'IA" } },
+      'blueprint-for-high-visibility-content',
+    ],
   },
   'blog/beyond-keywords-ai-content-generation': {
     product: 'content-writing',
@@ -81,7 +90,12 @@ export const RELATED = {
   'blog/ai-content-optimization-brand-visibility': {
     product: 'content-writing',
     docs: ['content'],
-    posts: ['ai-brand-visibility-strategies', 'beyond-keywords-ai-content-generation', 'blueprint-for-high-visibility-content'],
+    posts: [
+      'ai-brand-visibility-strategies',
+      { slug: 'ranking-on-google-but-not-cited-by-ai', anchor: { en: 'Why ranking pages still miss AI citations', fr: "Pourquoi une page bien positionnée n'est pas citée" } },
+      'beyond-keywords-ai-content-generation',
+      'blueprint-for-high-visibility-content',
+    ],
   },
   'blog/ranking-on-google-but-not-cited-by-ai': {
     product: 'technical-audit',
