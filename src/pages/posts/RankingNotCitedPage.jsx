@@ -32,7 +32,7 @@ const SHARE_IMAGE = {
 const SLUG = 'ranking-on-google-but-not-cited-by-ai';
 const PAGE = `blog/${SLUG}`;
 const PUBLISHED = '2026-12-15';
-const UPDATED = '2026-12-15';
+const UPDATED = '2026-12-16';
 
 const TITLE = 'Ranking on Google but Not Cited by AI? Causes and Fixes';
 const DESCRIPTION = 'Ranking on Google but not cited by AI? See why the two are separate decisions, the eligibility checks that block citations, and how to test and fix each.';
@@ -48,6 +48,8 @@ const SRC = {
   perplexity: 'https://docs.perplexity.ai/guides/bots',
   anthropic: 'https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler',
   bing: 'https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview',
+  gemini: 'https://support.google.com/gemini/answer/14143489?hl=en',
+  firebase: 'https://firebase.google.com/docs/ai-logic/grounding-google-search',
 };
 const Ext = ({ href, children }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
 
@@ -67,6 +69,10 @@ const SECTIONS = [
 // Shown in full on the page (no accordion) and published as FAQPage.
 const FAQ_ITEMS = [
   {
+    q: 'Why does AI cite my competitors instead of me?',
+    a: "Usually because the pages AI engines retrieve for your topic name them and not you. In the Brand X data above, media sites and best-of lists took most citations, and those pages listed competitors. Check which sources each engine cites for your prompts, then work on getting included in the ones that matter.",
+  },
+  {
     q: 'Does schema markup make AI cite my page?',
     a: "No markup guarantees a citation. Google says you don't need AI-specific markup to appear in its AI features, and structured data isn't required, though it still helps with rich results. Use schema to describe what's visibly on the page and your organization accurately, then rely on access, clear passages and outside sources to earn citations.",
   },
@@ -77,6 +83,10 @@ const FAQ_ITEMS = [
   {
     q: 'Should I block GPTBot?',
     a: "That's a training decision, not a visibility one. OpenAI says GPTBot collects content that may be used to train its models, while OAI-SearchBot surfaces sites in ChatGPT search, and the two are controlled independently. You can block GPTBot and still allow OAI-SearchBot, so your pages stay eligible for ChatGPT search answers.",
+  },
+  {
+    q: 'Should I block Google-Extended?',
+    a: "Only if you don't want Gemini to use your pages. Google's documentation says Grounding with Google Search doesn't use pages that disallow Google-Extended, so blocking it can keep you out of Gemini answers built on that grounding. Google-Extended is a control token you set in robots.txt, not a separate crawler.",
   },
   {
     q: 'Can I stop Google from using my page in AI Overviews?',
@@ -199,18 +209,19 @@ export default function RankingNotCitedPage() {
               <span className="bp-dot" />
               <span><time dateTime={PUBLISHED}>Dec 15, 2026</time></span>
               <span className="bp-dot" />
-              <span>Updated <time dateTime={UPDATED}>Dec 15, 2026</time></span>
+              <span>Updated <time dateTime={UPDATED}>Dec 16, 2026</time></span>
             </div>
             <h1 className="bp-title">{H1}</h1>
-            <p className="bp-deck">Ranking and being cited are two separate decisions. Google's AI features pull pages through its core ranking systems, then fan out into related searches and choose passages. ChatGPT, Perplexity, Claude and Copilot use their own crawlers and indexes. A #1 ranking helps, but it guarantees nothing. Check access, snippet controls, raw HTML, passages and third-party sources.</p>
+            <p className="bp-deck">Ranking and being cited are two separate decisions. Google's AI features pull pages through its core ranking systems, then fan out into related searches and choose passages. ChatGPT, Perplexity, Claude and Copilot use their own crawlers and indexes. A #1 ranking helps, but it guarantees nothing. Check crawler access, raw HTML, quotable passages, third-party sources and entity clarity.</p>
           </header>
 
           <div className="bp-section">
-            <p>If you are ranking on Google but not cited by AI, the cause is usually one of five things, and most of them can be tested in an afternoon. This guide walks through each one, shows how to check it, and ends with a diagnostic you can run this week. For the wider picture of how brands earn mentions in AI answers, start with <Link to={`/${lang}/blog/ai-brand-visibility-strategies`}>how brands get mentioned and cited by AI</Link>.</p>
+            <p>If you are ranking on Google but not cited by AI, or ChatGPT and AI Overviews keep recommending competitors instead of you, the cause is usually one of five things. Most can be tested in an afternoon. Below is each one, how to check it, and a diagnostic you can run this week. For the wider picture of how brands earn mentions in AI answers, start with <Link to={`/${lang}/blog/ai-brand-visibility-strategies`}>how brands get mentioned and cited by AI</Link>.</p>
           </div>
 
           <Section id="why-ranking-is-not-citation" title="Why doesn't ranking #1 on Google mean AI will cite you?">
             <p>A ranking is a judgment about a whole page for one query. An AI citation is a judgment about a passage, often for a set of related queries the engine generated itself. Google's AI features start from the same index as regular results, but they look wider than the original results page. Other AI engines run their own retrieval entirely.</p>
+            <p>Two terms matter here. An AI citation is a source link shown with an answer. A mention is your brand named in the answer text. You can earn one without the other, so measure both.</p>
             <p>Google says its generative AI features "are rooted in our core Search ranking and quality systems." It also describes query fan-out: a set of concurrent, related queries the model generates to fetch more results (<Ext href={SRC.google}>Google Search Central</Ext>). Your page can win the query you track and still lose the fan-out queries the answer is built from.</p>
             <CitationPathDiagram />
             <p>The gap shows up in the data. In a study of 863,000 keyword results and 4 million cited URLs, Ahrefs found that 37.9% of URLs cited in AI Overviews also appeared in the top 10 for the same query (published March 2026, updated May 2026). Its July 2025 study had found about 76%, though Ahrefs notes the two aren't fully comparable because its parsing changed (<Ext href={SRC.ahrefs}>Ahrefs</Ext>).</p>
@@ -231,6 +242,12 @@ export default function RankingNotCitedPage() {
                     <td>Google's index and core ranking systems, plus query fan-out</td>
                     <td>Indexing, snippet eligibility, snippet controls</td>
                     <td><Ext href={SRC.google}>Google Search Central</Ext></td>
+                  </tr>
+                  <tr>
+                    <td>Gemini</td>
+                    <td>The Gemini app shows source links when a response has them. Grounding with Google Search skips pages that disallow Google-Extended</td>
+                    <td>Google indexing, and Google-Extended in robots.txt</td>
+                    <td><Ext href={SRC.gemini}>Gemini Apps Help</Ext>, <Ext href={SRC.firebase}>Google Firebase docs</Ext></td>
                   </tr>
                   <tr>
                     <td>ChatGPT search</td>
@@ -262,7 +279,7 @@ export default function RankingNotCitedPage() {
           </Section>
 
           <Section id="citation-gap-data" title="What does the citation gap look like in real data?">
-            <p>We track a B2B software brand in Poliris AI Visibility; we'll call it Brand X. In a November 30, 2026 run of 13 buyer questions across ChatGPT, Claude, Google AI Overview and Grok, 52 answers in total for the United States, no answer named Brand X and only one cited its site. Most citations went to media sites and best-of lists, not to vendors' own pages.</p>
+            <p>We track a B2B software brand, here called Brand X, in Poliris AI Visibility. In a November 30, 2026 run of 13 buyer questions across ChatGPT, Claude, Google AI Overview and Grok in the United States, none of the 52 answers named Brand X and one cited its site. Media sites and best-of lists took most citations.</p>
             <div className="bp-table-wrap">
               <table className="bp-table">
                 <thead>
@@ -283,7 +300,7 @@ export default function RankingNotCitedPage() {
             <Shot file="answers-citing-the-site-2026-11-30.webp" width="1126" height="446" alt="AI Visibility: 1 of 52 answers cited Brand X; ChatGPT, Claude and Google AI Overview 0 of 13 each" caption="Figure 2. Answers citing Brand X's site in the November 30, 2026 run, United States. Brand names are replaced with generic labels. Screenshot from Poliris AI Visibility." />
             <p>Google AI Overview behaved differently from the other three engines. In the same project's source data it drew 17% of its citations from community sites such as forums, against 1% or less for ChatGPT, Claude and Grok. One engine's sources aren't another's, so check each engine on its own.</p>
             <Shot file="sources-by-ai-model-2026-11-30.webp" width="746" height="504" alt="Citation sources by AI model: Google AI Overview takes 17% from communities, others 1% or less" caption="Figure 3. Where each AI engine found its sources, by type of site. Screenshot from Poliris AI Visibility." />
-            <p>On Google, Brand X isn't on page one for any of the 18 non-branded searches tracked for it (Poliris Keywords, last updated November 24, 2026). So it doesn't have the "ranking but not cited" problem; it has both gaps. The data still makes the point of this article: answers in its category are decided mostly by third-party pages, and a ranking alone wouldn't change that. You can see <Link to={`/${lang}/docs/ai-reputation`}>how AI Visibility runs prompts across engines</Link> in the docs.</p>
+            <p>On Google, Brand X isn't on page one for any of the 18 non-branded searches tracked for it (Poliris Keywords, last updated November 24, 2026). So Brand X has both gaps, not just one. That makes the lesson clearer: in this category, third-party pages decide most answers, and a page-one ranking on its own wouldn't change that. You can see <Link to={`/${lang}/docs/ai-reputation`}>how AI Visibility runs prompts across engines</Link> in the docs.</p>
             <h3>Cited but not named</h3>
             <p>The one answer that cited Brand X's site didn't mention Brand X by name. A page can be used as a source while the brand stays out of the answer text, so track mentions and citations as two separate measures.</p>
           </Section>
@@ -367,7 +384,7 @@ export default function RankingNotCitedPage() {
                 <tbody>
                   <tr>
                     <td>"Expect early signal from AI brand visibility within the first few cycles and compounding gains after that, as each step is measured rather than assumed. Rushing the setup delays the payoff."</td>
-                    <td>"Your first AI Visibility run gives you a baseline as soon as it finishes. OpenAI and Perplexity say robots.txt changes reach their crawlers within about a day. How fast answers change after that varies by engine and prompt, so re-run the same prompts on a fixed schedule and compare like with like."</td>
+                    <td>"Your first AI Visibility run gives you a baseline as soon as it finishes. OpenAI and Perplexity say robots.txt changes reach their crawlers within about 24 hours. How fast answers change after that varies by engine and prompt, so re-run the same prompts on a fixed schedule and compare like with like."</td>
                   </tr>
                 </tbody>
               </table>
@@ -410,7 +427,7 @@ export default function RankingNotCitedPage() {
               <li><strong>Map the cited sources.</strong> Note which third-party pages the engines cite instead of you, and plan outreach or listings.</li>
               <li><strong>Re-run the same prompts</strong> on a fixed schedule and compare like with like.</li>
             </ol>
-            <p>You can run steps 2 to 4 and 6 to 7 in one place. <strong><a href="https://app.poliris.io/en" target="_blank" rel="noopener noreferrer">Start free</a></strong> with a 7-day trial that includes a 100-page Technical Audit and an AI visibility audit on two AI models.</p>
+            <p>Poliris covers steps 2 to 4 in Technical Audit and steps 6 and 7 in AI Visibility, in one workspace. <strong><a href="https://app.poliris.io/en" target="_blank" rel="noopener noreferrer">Start free</a></strong> with a 7-day trial: 200 credits, a 100-page Technical Audit and an AI visibility audit on two AI models.</p>
           </Section>
 
           <Section id="faq" title="FAQ">
