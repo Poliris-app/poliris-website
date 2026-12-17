@@ -62,8 +62,8 @@ hides itself, so the pages stay clean until a screenshot arrives.
 | S56 | `s56-keywords-pages.webp` | keywords | The Pages tab: the same data, page by page. | 2026-11-06 |
 | S57 | `s57-find-keywords.webp` | keywords | The Find keywords drawer, with its four tabs. | 2026-11-06 |
 | S58 | `s58-ads-overview.webp` | ads | The Overview of Ads: live ads, and each competitor's active ads month by month. | 2026-12-17 |
-| S59 | `s59-ads-wall.webp` | ads | The Ads tab, filtered on Google: one card per ad, with its run and its preview. | 2026-12-17 |
-| S60 | `s60-ads-advertiser.webp` | ads | A competitor's panel: live ads on Google and Meta, how long its ads run, and its history. | 2026-12-17 |
+| S59 | `s59-ads-wall.webp` | ads | The Ads tab, on two brands, longest running first: one card per ad, with its run and its preview. | 2026-12-17 |
+| S60 | `s60-ads-advertiser.webp` | ads | A competitor's panel: its live ads, how long they run, and its history. | 2026-12-17 |
 | S61 | `s61-ads-ad-detail.webp` | ads | An ad's panel: its preview, its run and its advertiser. | 2026-12-17 |
 
 59 screenshots, all in place. S42 shows the three connection options (WordPress plugin, Webflow, SEO Pixel). S31 (Keyword Audit) and S39 (Technical Fixes) were taken out until those features reach production. Each file is a WebP under 100 kB (the build's SEO check fails above that), and the width and height in the docs match its real size, so the page holds the right space before it loads. The PNG originals of S53 to S57 are in .backups/keywords-screenshots-2026-11-06/originals-png/. The original, uncropped screenshots were moved out of public/ to .backups/cleanup-2026-10-26/public/docs-assets/.
