@@ -41,6 +41,10 @@ export const RELATED = {
     docs: ['keywords', 'ai-reputation'],
     posts: ['beyond-keywords-ai-content-generation', 'why-seo-is-the-cornerstone-of-geo-success'],
   },
+  ads: {
+    docs: ['credits', 'keywords'],
+    posts: ['ai-brand-visibility-strategies'],
+  },
   'content-writing': {
     docs: ['content', 'keywords'],
     posts: ['ai-content-optimization-brand-visibility', 'ai-brand-visibility-strategies', 'beyond-keywords-ai-content-generation'],

@@ -13,6 +13,7 @@ export const PAGE_SLUGS = {
   'technical-audit': 'technical-audit',
   'content-writing': 'content-writing',
   keywords: 'keywords',
+  ads: 'ads',
   blog: 'blog',
   faqs: 'faqs',
   glossary: 'glossary',
@@ -105,6 +106,11 @@ const META = {
       description:
         'See the searches your customers make, where you and your competitors rank in each country, and what to do next to win them on Google and in AI.',
     },
+    ads: {
+      title: 'Competitor Ad Spy for Google and Meta Ads | Poliris',
+      description:
+        'See every ad your competitors run on Google, Facebook and Instagram: what they say, how long they run, who they reach and what they spend.',
+    },
     blog: {
       title: 'AI Visibility & GEO Insights, AI SEO Blog | Poliris',
       description:
@@ -180,6 +186,11 @@ const META = {
       title: 'Mots-clés et suivi de positions Google et IA | Poliris',
       description:
         'Les recherches de vos clients, votre position et celle des concurrents dans chaque pays, et quoi faire pour les gagner sur Google et dans les IA.',
+    },
+    ads: {
+      title: 'Les pubs Google et Meta de vos concurrents | Poliris',
+      description:
+        'Les pubs de vos concurrents sur Google, Facebook et Instagram : ce qu\'elles disent, depuis quand elles tournent et qui elles touchent.',
     },
     blog: {
       title: 'Blog GEO et SEO IA : stratégies de visibilité | Poliris',
