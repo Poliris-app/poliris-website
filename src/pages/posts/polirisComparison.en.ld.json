@@ -31,7 +31,7 @@
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web",
     "url": "https://poliris.io",
-    "description": "Search visibility platform for Google and AI engines: technical audit with AI crawler checks, Google keywords, links, content, tracking of 10 AI engines, live fixes and a dated action plan.",
+    "description": "Search visibility platform for Google and AI engines: technical audit with AI crawler checks, Google keywords, links, content, tracking of 9+ AI engines, live fixes and a dated action plan.",
     "offers": [
       {
         "@type": "Offer",
@@ -84,7 +84,7 @@
         "name": "Is Poliris an AI visibility tracker like Peec AI or Profound?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, and it goes further. Poliris tracks 10 AI engines using prompts built from your offers, measures sentiment by buying criterion and identifies cited sources. It then acts on these results with the audit, live fixes, content, links and the action plan."
+          "text": "Yes, and it goes further. Poliris tracks 9+ AI engines using prompts built from your offers, measures sentiment by buying criterion and identifies cited sources. It then acts on these results with the audit, live fixes, content, links and the action plan."
         }
       },
       {
@@ -100,7 +100,7 @@
         "name": "Which AI engines does Poliris track?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "ChatGPT, Gemini, Perplexity, Claude, Microsoft Copilot, Grok, Mistral, DeepSeek, Google AI Overviews and Google AI Mode, on every paid plan."
+          "text": "ChatGPT, Gemini, Perplexity, Claude, Grok, Mistral, DeepSeek, Google AI Overviews and Google AI Mode, on every paid plan."
         }
       },
       {
