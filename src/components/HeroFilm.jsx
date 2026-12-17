@@ -55,6 +55,8 @@ const STILL_QUERY = '(max-width: 768px), (prefers-reduced-motion: reduce)';
 // laptop screens never match this and play the film as they did. poliris.css
 // repeats this query to turn pinch-zoom and the play/seek controls off.
 const PHONE_QUERY = '(max-width: 767px), (pointer: coarse) and (max-height: 500px)';
+// Phones and tablets, the screens a page is pinch-zoomed on.
+const TOUCH_QUERY = '(pointer: coarse)';
 const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
 // How many px of the film may sit off screen and still count as "fits".
 // The film keeps playing while any of it is still on screen; it stops
@@ -415,13 +417,45 @@ export default function HeroFilm() {
     return () => el.removeEventListener('gesturestart', block);
   }, []);
 
+  // Touch screens: blocking the pinch over the film is not enough, a pinch
+  // anywhere else on the page zooms the film with it, and iOS still drew it
+  // at the zoomed size and reloaded the tab (Tristan, 17 Dec 2026: "as soon
+  // as I zoom a little the page reloads"). While the page is zoomed in, the
+  // film is paused and taken out of the layout behind its poster; back to
+  // 100 %, it comes back and plays again if it is on screen.
+  const [zoomed, setZoomed] = useState(false);
+  const zoomedRef = useRef(false);
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv || !window.matchMedia(TOUCH_QUERY).matches) return undefined;
+    let was = false;
+    const onZoom = () => {
+      const now = vv.scale > 1.01;
+      if (now === was) return;
+      was = now;
+      zoomedRef.current = now;
+      setZoomed(now);
+      if (!live.current) return;
+      if (now) {
+        const player = playerRef.current;
+        setPlaying(false);
+        if (player && !player.paused) player.pause();
+      } else if (onScreen.current) {
+        autoPlay();
+      }
+    };
+    vv.addEventListener('resize', onZoom);
+    return () => vv.removeEventListener('resize', onZoom);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Start playback on its own. The film plays while any of it is on screen
   // and pauses once it has been scrolled past; a pause the visitor chose
   // outranks that until they press play again. Reduced motion never
   // autoplays. Sound is never forced here: browsers only allow a muted start.
   function autoPlay() {
     const player = playerRef.current;
-    if (!live.current || !player || userPaused.current) return;
+    if (!live.current || !player || userPaused.current || zoomedRef.current) return;
     if (window.matchMedia(REDUCED_QUERY).matches) return;
     softPlay();
   }
@@ -706,7 +740,7 @@ export default function HeroFilm() {
   }
 
   return (
-    <section className="hfilm" ref={ref} aria-label={f.label}>
+    <section className={`hfilm${zoomed ? ' hfilm--zoomed' : ''}`} ref={ref} aria-label={f.label}>
       <div className="hfilm__glow" aria-hidden="true" />
       <div className="hfilm__stage">
         {/* Sized from the stage, so the rings keep their proportions around
@@ -746,8 +780,8 @@ export default function HeroFilm() {
                   playing film. Back at once on a language switch, while the
                   new film loads. */}
               <img
-                className={`hfilm__poster${filmShown ? ' is-gone' : ''}`}
-                aria-hidden={filmShown}
+                className={`hfilm__poster${filmShown && !zoomed ? ' is-gone' : ''}`}
+                aria-hidden={filmShown && !zoomed}
                 src={`${FILM}/${FILM_DIR[lang]}/poster.webp`}
                 alt={f.label}
                 width="1920"

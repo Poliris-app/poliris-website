@@ -2152,6 +2152,10 @@ button { cursor: pointer; border: none; background: none; }
   .hfilm__seek,
   .hfilm__time { display: none; }
 }
+/* A page zoomed in on a touch screen: the film is out of the layout behind
+   its poster (HeroFilm.jsx, `zoomed`), so iOS has nothing heavy to draw at
+   the zoomed size. */
+.hfilm--zoomed .hfilm__player { display: none; }
 
 /* Dashboard mockup */
 .hero__dashboard {
