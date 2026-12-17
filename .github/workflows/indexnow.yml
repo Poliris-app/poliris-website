@@ -1,0 +1,51 @@
+name: IndexNow
+
+# After each successful Vercel production deploy, tell IndexNow engines
+# (Bing, Yandex, Seznam, Naver...) which pages changed in that deploy.
+# "Changed" = pages whose content hash or lastmod moved in scripts/sitemap-lastmod.json
+# between the deployed commit and its first parent. See scripts/indexnow.mjs.
+#
+# Also runnable by hand: Actions tab -> IndexNow -> Run workflow, with
+# "all" to resubmit every page in the sitemap.
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'changed = pages changed in the latest main commit, all = every sitemap page'
+        type: choice
+        options: [changed, all]
+        default: changed
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha || github.sha }}
+          fetch-depth: 2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Submit changed pages
+        if: github.event_name == 'deployment_status' || inputs.mode == 'changed'
+        run: node scripts/indexnow.mjs --from HEAD^1 --to HEAD
+
+      - name: Submit every sitemap page
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'all'
+        run: node scripts/indexnow.mjs --all
