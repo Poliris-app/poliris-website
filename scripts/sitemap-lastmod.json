@@ -4,7 +4,7 @@
     "lastmod": "2026-12-17"
   },
   "https://poliris.io/en/ads": {
-    "hash": "4aaa0b39e0ffa113eeb707feb2213045eadbd4cf5e2554b376b8359654c6fb8b",
+    "hash": "9b918dc1b6266150cccb235e1f9a398edc302c7dd683c19628700226b5e40020",
     "lastmod": "2026-12-17"
   },
   "https://poliris.io/en/blog": {
@@ -60,8 +60,12 @@
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/en/docs": {
-    "hash": "bd40fffc7dce2abed29b5b8a11c37aad59309119e38919e9f8d0e1ca25b00e9e",
-    "lastmod": "2026-12-09"
+    "hash": "c1b414c30c61326792d2f81fdf42d9c8ea8d4fca83ea11a41aeb78e9143e53fa",
+    "lastmod": "2026-12-17"
+  },
+  "https://poliris.io/en/docs/ads": {
+    "hash": "874a58c393e046312844589c9fffaf6f4e63e5c5e706f55e607b4d8d06bb79cc",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/en/docs/ai-reputation": {
     "hash": "9deab11b95c5d5c416a3ca75efc4a31cf83a9d732bdfbd54894bfe448d4f101c",
@@ -76,8 +80,8 @@
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/en/docs/credits": {
-    "hash": "18cfc5f9eddb6ee423baadcd67066477be6d9ce937d44fa6634f552049083bd5",
-    "lastmod": "2026-12-09"
+    "hash": "65395e6d097647a4fe43d29c182af202a4410b603c390290fe40c790b1958dc7",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/en/docs/faq": {
     "hash": "084547cc6e1be6cd8141713fbdec0bc194e4bcd6d2d247d7572b768e4d74cdde",
@@ -100,8 +104,8 @@
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/en/docs/keywords": {
-    "hash": "04bc5d39466d2d2c181f7dd46e52ab7eaa3ebf892cf981e7dced994eda5b9925",
-    "lastmod": "2026-12-09"
+    "hash": "e5396e76a5af36fc4554de95df2e1853e9141868d3fa9eb0add43509dc867336",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/en/docs/poli-ai": {
     "hash": "6a8408fc1078a0b1bb711dc468246ab1354a4467554052e78a4940dd83bab576",
@@ -124,8 +128,8 @@
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/en/docs/technical-audit": {
-    "hash": "0d7c230cdadf741a6f4ad68215ec9d2d53e199d7a3a0521fcfe3d22c127fe90b",
-    "lastmod": "2026-12-09"
+    "hash": "f9ca794e1523b116deac8ecf09882531b085407ccc6b572ca22fbd299ca08959",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/en/docs/technical-fixes": {
     "hash": "b240779a9cbb74a15cabd3e16e3a52b6a5663542936beb4c67ed5682aacc6495",
@@ -136,8 +140,8 @@
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/en/docs/whats-new": {
-    "hash": "827644426e0dfb519a34d1235696e03a89331699a0181e40500bd1420f438e22",
-    "lastmod": "2026-12-09"
+    "hash": "19d27035f8741a6d7821e042c1b596ffc370aa7e61c0bdf009cb2545b2377e3c",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/en/faqs": {
     "hash": "c885dfc0d692ae354d70d0ab7e5b77653e52f28676f6d0e56a1247b67dbd01ce",
@@ -184,7 +188,7 @@
     "lastmod": "2026-12-17"
   },
   "https://poliris.io/fr/ads": {
-    "hash": "bd8e6e6cfaddc84709c76ddc8538e78787856c26d2275aa6a030b2fc1fe4dffa",
+    "hash": "e8f90e10d33e46a8f5f7b03b5fb67d468add292614b41670aed6bd2736958f34",
     "lastmod": "2026-12-17"
   },
   "https://poliris.io/fr/blog": {
@@ -240,8 +244,12 @@
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/fr/docs": {
-    "hash": "58e4c284e99f531114e73569e3140b895a8ea116841a4c8136f20b26da170945",
-    "lastmod": "2026-12-09"
+    "hash": "935099bae9022f0a136dd28dba7dd4997fa44a3f7bd85bcda2ceb734942c48fb",
+    "lastmod": "2026-12-17"
+  },
+  "https://poliris.io/fr/docs/ads": {
+    "hash": "8d73d64307ad0236b891a5fe9119c8a062bd66a3d552358ff27b3eda0decd6d8",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/fr/docs/ai-reputation": {
     "hash": "2c0037b731fef5c67e2879f264bbf2145929c93737982836c750b5996558ad00",
@@ -256,8 +264,8 @@
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/fr/docs/credits": {
-    "hash": "a6edd4b4c202b8b92d655d13f1887598b8afe319a23ce79785f774c5b61553d2",
-    "lastmod": "2026-12-09"
+    "hash": "325585022d475670f7d1c6c3cc3705ea2b5309284e575125217a42ecfea63198",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/fr/docs/faq": {
     "hash": "70b71b542738bd5d21e272cf27f3c439b0c772f33b7f60440455a0c7cb1ffd69",
@@ -280,8 +288,8 @@
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/fr/docs/keywords": {
-    "hash": "ab9ce41425c39afe0dbac9cc752ea40923bdb2dd2d37fe6edefdf0233ceacf0e",
-    "lastmod": "2026-12-09"
+    "hash": "8ef7cf6a83248bcbbd0cb009137932ef30f811d0445edc1b71aa8d7d6916417b",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/fr/docs/poli-ai": {
     "hash": "2c3e5bb13be8e7f3b83cd6cb6b50e1abf5cc5352cf5aab2573ce44f1e17103f4",
@@ -304,8 +312,8 @@
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/fr/docs/technical-audit": {
-    "hash": "6d52fdcf5760459b42350e2ede29bdf6d3408382d0ca71437ff7ea974c911947",
-    "lastmod": "2026-12-09"
+    "hash": "f5b4b7af8143f07a5811f01898d285a6282b1b42c711266b08a329266a1fa6ba",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/fr/docs/technical-fixes": {
     "hash": "22728a906e5a4f91ee88bc232f20073a01ac70dbabb749d6b35a04bec4159557",
@@ -316,8 +324,8 @@
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/fr/docs/whats-new": {
-    "hash": "579512e57ebfc25feac55baeaddda5c18a5cf168cafabb951b40729d6e906f6e",
-    "lastmod": "2026-12-09"
+    "hash": "9e0e609412c8877018d0f451126d39b45c73c578069907b96bb3dfec0e0e30fc",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/fr/faqs": {
     "hash": "1a6d70b9b62c63c55229ef60f2f863e46d72cc87e8b998e161789a6183eb43a8",

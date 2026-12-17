@@ -31,6 +31,7 @@ const META = {
   'credits':         'coins',
   'ai-reputation':   'sparkles',
   'keywords':        'search',
+  'ads':             'megaphone',
   'technical-audit': 'wrench',
   'roadmap':         'map',
   'content':         'pen',

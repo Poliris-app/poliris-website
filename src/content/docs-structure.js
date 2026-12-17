@@ -81,6 +81,21 @@ export const DOC_CHAPTERS = [
     ]
   },
   {
+    "id": "feature-ads",
+    "slug": "ads",
+    "kind": "prose",
+    "blocks": [
+      "feature-ads",
+      "ads-reads",
+      "ads-overview",
+      "ads-wall",
+      "ads-advertiser",
+      "ads-analyse",
+      "ads-competitors",
+      "ads-figures"
+    ]
+  },
+  {
     "id": "feature-technical",
     "slug": "technical-audit",
     "kind": "prose",
@@ -1017,6 +1032,7 @@ export const DOC_CHAPTERS = [
     "kind": "prose",
     "blocks": [
       "release-notes",
+      "release-notes-0",
       "release-notes-1",
       "release-notes-2",
       "release-notes-3",
