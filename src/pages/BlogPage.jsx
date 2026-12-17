@@ -74,6 +74,13 @@ const COVERS = {
       fr: 'Blocs de bois rangés par hauteur, une punaise bleue sur un bloc bas, pas le plus haut',
     },
   },
+  'generative-engine-optimization-tools': {
+    pos: '60% 50%',
+    alt: {
+      en: 'Five wooden magnifying glasses in a row, one with a blue lens set slightly apart',
+      fr: 'Cinq loupes en bois alignées, dont une à verre bleu légèrement à l’écart',
+    },
+  },
 };
 
 // The post's cover image, or for a post without one, a flat ink panel with
