@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLang } from '../contexts/LangContext';
 
 /* ================================================================
@@ -63,8 +63,14 @@ export default function KpiStats() {
   const rootRef = useRef(null);
   const locale = lang === 'fr' ? 'fr-FR' : 'en-US';
   const fmt = (k) => FALLBACK[k].toLocaleString(locale);
-  // The snapshot's date, in the page language, for the "as of" line.
-  const asOf = new Date(`${SNAPSHOT.date}T00:00:00Z`).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  // The "as of" line: the snapshot's date in the prerendered HTML (and when
+  // the live call fails), then today's date once live figures have landed,
+  // so it moves with the numbers instead of staying on the build day.
+  const [liveAt, setLiveAt] = useState(null);
+  const dateFmt = { day: 'numeric', month: 'long', year: 'numeric' };
+  const asOf = liveAt
+    ? liveAt.toLocaleDateString(locale, dateFmt)
+    : new Date(`${SNAPSHOT.date}T00:00:00Z`).toLocaleDateString(locale, { ...dateFmt, timeZone: 'UTC' });
   // The counting writes the numbers straight into their spans, as the
   // original block did: a 30s tick on six numbers stays out of React.
   //
@@ -130,7 +136,15 @@ export default function KpiStats() {
       demo.pages_crawled += Math.floor(Math.random() * 5);
       return Promise.resolve({ ...demo });
     }
-    const load = () => (isPreview ? demoStats() : fetchStats());
+    // Every answer from the live source also moves the "as of" date to today
+    // (polls included, so a page left open past midnight follows).
+    const load = () => (isPreview ? demoStats() : fetchStats()).then((live) => {
+      if (live && !gone) {
+        const now = new Date();
+        setLiveAt((prev) => (prev?.toDateString() === now.toDateString() ? prev : now));
+      }
+      return live;
+    });
     const keys = (data) => Object.keys(els).filter((k) => typeof data?.[k] === 'number');
 
     function startPolling() {
