@@ -10,6 +10,7 @@
     "sitemap:update": "node scripts/generate-sitemap.mjs --update-manifest",
     "seo:check": "node scripts/seo-check.mjs",
     "links:check": "node scripts/check-external-links.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "build:standalone": "vite build --config vite.standalone.config.js && node scripts/build-standalone.mjs",
     "lint": "eslint .",
     "preview": "vite preview --outDir dist"
