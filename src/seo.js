@@ -63,9 +63,7 @@ export const BLOG_POST_SLUGS = [
 // Posts that exist in only some languages (no translation yet). Their other
 // language versions are not prerendered, not listed in hreflang, and the
 // language switcher sends readers to that language's blog index instead.
-export const POST_LANGS = {
-  'generative-engine-optimization-tools': ['en'],
-};
+export const POST_LANGS = {};
 
 /** Languages a page exists in: every language, except for posts in POST_LANGS. */
 export function pageLangs(page) {

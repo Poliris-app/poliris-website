@@ -21,6 +21,7 @@ import AiContentOptimizationFrPage from './posts/AiContentOptimizationFrPage';
 import RankingNotCitedPage from './posts/RankingNotCitedPage';
 import RankingNotCitedFrPage from './posts/RankingNotCitedFrPage';
 import GeoToolsPage from './posts/GeoToolsPage';
+import GeoToolsFrPage from './posts/GeoToolsFrPage';
 
 const POST_MAP = {
   en: {
@@ -33,7 +34,6 @@ const POST_MAP = {
     'poliris-comparison': PolirisComparisonPage,
     'ai-content-optimization-brand-visibility': AiContentOptimizationPage,
     'ranking-on-google-but-not-cited-by-ai': RankingNotCitedPage,
-    // English only (src/seo.js POST_LANGS).
     'generative-engine-optimization-tools': GeoToolsPage,
   },
   fr: {
@@ -46,6 +46,7 @@ const POST_MAP = {
     'poliris-comparison': PolirisComparisonFrPage,
     'ai-content-optimization-brand-visibility': AiContentOptimizationFrPage,
     'ranking-on-google-but-not-cited-by-ai': RankingNotCitedFrPage,
+    'generative-engine-optimization-tools': GeoToolsFrPage,
   },
 };
 

@@ -1247,6 +1247,13 @@ export default {
         date: '15 déc. 2026', dateValue: '2026-12-15',
         slug: 'ranking-on-google-but-not-cited-by-ai',
       },
+      {
+        id: 20, label: 'VISIBILITÉ IA', category: 'VISIBILITÉ',
+        title: 'Outils GEO : comment choisir le bon',
+        desc: 'Comparatif des outils GEO par type, moteurs IA suivis et prix d’entrée (vérifiés en déc. 2026), ce que couvrent les rapports gratuits et comment choisir.',
+        date: '17 déc. 2026', dateValue: '2026-12-17',
+        slug: 'generative-engine-optimization-tools',
+      },
     ],
     cta: {
       heading: 'Découvrez comment l\'IA décrit votre marque',

@@ -19,8 +19,7 @@ export const RELATED = {
     posts: [
       'ai-brand-visibility-strategies',
       { slug: 'ranking-on-google-but-not-cited-by-ai', anchor: { en: 'Why a page that ranks isn\'t cited by AI', fr: "Pourquoi une page bien classée n'est pas citée par l'IA" } },
-      // English only: skipped on /fr/visibility (src/seo.js POST_LANGS).
-      { slug: 'generative-engine-optimization-tools', anchor: { en: "Generative engine optimization tools: a buyer's guide" } },
+      { slug: 'generative-engine-optimization-tools', anchor: { en: "Generative engine optimization tools: a buyer's guide", fr: 'Outils GEO : le guide pour bien choisir' } },
       'ai-content-optimization-brand-visibility',
       'entity-based-seo',
     ],

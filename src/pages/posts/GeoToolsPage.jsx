@@ -9,8 +9,7 @@ import RelatedLinks from '../../components/RelatedLinks';
 import { faqPageNode } from '../../lib/schema';
 import { canonicalUrl, SITE_URL } from '../../seo';
 
-// English only for now (src/seo.js POST_LANGS): no French version, so no
-// hreflang and no /fr/ route.
+// French version: GeoToolsFrPage.jsx (same facts, keep the two in sync).
 
 // Real screenshot figure: own width/height, lazy, never upscaled.
 function Shot({ file, alt, width, height, caption, center = false }) {
