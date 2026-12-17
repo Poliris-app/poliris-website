@@ -88,7 +88,7 @@ const META = {
     sentiment: {
       title: 'AI Brand Sentiment & Reputation Analytics | Poliris',
       description:
-        'See how ChatGPT, Perplexity, Gemini and DeepSeek describe your brand. Track AI sentiment, monitor your reputation and fix perception gaps.',
+        'Track AI brand sentiment: see how ChatGPT, Gemini and other AI models describe your brand, topic by topic, and fix negative or wrong answers.',
     },
     'technical-audit': {
       title: 'AI Technical SEO Audit & Automated Site Fixes | Poliris',
@@ -121,12 +121,12 @@ const META = {
         "AI search and GEO terms in plain English: AEO, AI Overviews, citations, entities, RAG, structured data, zero-click search and Poliris's own vocabulary.",
     },
     demo: {
-      title: 'Book a 1-Hour Live Demo: See How AI Describes Your Brand',
+      title: 'Book a Live Demo of the AI Visibility Platform | Poliris',
       description:
         'See how ChatGPT, Gemini and Perplexity describe your brand in a 1-hour live demo, or run a free GEO audit first. Agency partnerships are available too.',
     },
     pricing: {
-      title: 'Poliris Pricing: Start Free, Then Starter, Growth or Pro',
+      title: 'Pricing for AI Visibility Tracking: Start Free | Poliris',
       description:
         'Start free, then pay $29, $99 or $189 a month for Starter, Growth or Pro, or less billed yearly. Every paid plan has all features; they differ by credits.',
     },
@@ -197,12 +197,12 @@ const META = {
         'Les termes de la recherche IA et du GEO expliqués simplement : AEO, AI Overviews, citations, entités, RAG, données structurées et vocabulaire de Poliris.',
     },
     demo: {
-      title: 'Démo Poliris d’1 heure : voyez comment l’IA vous décrit',
+      title: 'Démo de Poliris, la plateforme de visibilité IA',
       description:
         'Découvrez en 1 heure comment ChatGPT, Gemini et Perplexity décrivent votre marque, ou lancez d’abord un audit GEO gratuit. Offre agences possible.',
     },
     pricing: {
-      title: 'Tarifs Poliris : gratuit, puis Starter, Growth ou Pro',
+      title: 'Tarifs du suivi de la visibilité IA : plan gratuit | Poliris',
       description:
         'Commencez gratuitement, puis 27, 92 ou 175 € par mois pour Starter, Growth ou Pro, moins en annuel. Toutes les fonctionnalités dans chaque forfait payant.',
     },
