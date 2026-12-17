@@ -2,7 +2,49 @@
    POLIRIS — Vanilla CSS Design System
    ================================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chivo:wght@300;400;500;600;700&family=Geist:wght@400;500;600;700;800&display=swap');
+/* Google Fonts (Manrope, Chivo, Geist) load from index.html <head>, not an
+   @import here, so the browser finds them without waiting for this file. */
+
+/* Metric-matched fallbacks. Until Manrope and Chivo arrive (display=swap),
+   text renders in Arial resized to the same width and line height, so the
+   swap doesn't reflow headings and paragraphs (CLS). Values measured
+   against the real fonts; they only affect the moment before the swap. */
+@font-face {
+  font-family: "Manrope Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  font-weight: 100 500;
+  size-adjust: 101.4%;
+  ascent-override: 105.13%;
+  descent-override: 29.59%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Manrope Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  font-weight: 600 900;
+  size-adjust: 101.4%;
+  ascent-override: 105.13%;
+  descent-override: 29.59%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Chivo Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  font-weight: 100 500;
+  size-adjust: 106.49%;
+  ascent-override: 88.27%;
+  descent-override: 23.48%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Chivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  font-weight: 600 900;
+  size-adjust: 101.29%;
+  ascent-override: 92.80%;
+  descent-override: 24.68%;
+  line-gap-override: 0%;
+}
 
 /* ── Design Tokens ────────────────────────────────────────────── */
 :root {
@@ -23,8 +65,8 @@
   --positive:      #22c55e;
   --warning:       #d98a2b;
   --negative:      #d2453a;
-  --manrope:       'Manrope', Arial, sans-serif;
-  --chivo:         'Chivo', system-ui, sans-serif;
+  --manrope:       'Manrope', 'Manrope Fallback', Arial, sans-serif;
+  --chivo:         'Chivo', 'Chivo Fallback', system-ui, sans-serif;
 
   /* ── Sentiment tier tokens ──────────────────────────────────── */
   --tier-vs-color: rgb(21, 128, 61);
@@ -50,8 +92,8 @@
   --poliris-blue:            #0062FF;
   --poliris-blue-300:        #7AADFF;
   --poliris-black:           #0b0b0c;
-  --font-display:            'Manrope', Arial, sans-serif;
-  --font-body:               'Chivo', system-ui, sans-serif;
+  --font-display:            'Manrope', 'Manrope Fallback', Arial, sans-serif;
+  --font-body:               'Chivo', 'Chivo Fallback', system-ui, sans-serif;
   --r-pill:                  9999px;
   --poliris-highlight:       rgba(177, 204, 255, 0.35);
   --poliris-highlight-solid: #93b4fc;
@@ -605,6 +647,7 @@ button { cursor: pointer; border: none; background: none; }
   gap: 10px;
   transition: background 0.12s;
 }
+.nav__lang-opt, .nav__mobile-lang-btn { text-decoration: none; box-sizing: border-box; }
 .nav__lang-opt:hover { background: #f5f7fc; }
 .nav__lang-opt.active { color: var(--poliris-blue); font-weight: 600; }
 
@@ -1044,6 +1087,10 @@ button { cursor: pointer; border: none; background: none; }
   color: #000;
   margin: 0 0 22px;
 }
+/* Even lines: no single word left alone on the last line. Headlines with
+   their own <br> already choose where to break; balancing would split
+   their first half too. */
+.hero__h1:not(:has(br)) { text-wrap: balance; }
 /* The French headline is about a quarter wider than the English one
    ("La plateforme d’intelligence de recherche"), so it needs its own,
    smaller scale to hold the same single line across this band. The
@@ -6267,9 +6314,9 @@ button { cursor: pointer; border: none; background: none; }
 .footer__logo img { height: 24px; width: auto; }
 .footer__logo-text { font-family: var(--manrope); font-weight: 700; font-size: 14px; color: #000; }
 .footer__nav { display: flex; flex-wrap: wrap; gap: 8px 28px; flex: 1; }
-.footer__link { font-size: 14px; font-family: var(--chivo); color: var(--fg6); transition: color 0.2s; }
+.footer__link { font-size: 14px; font-family: var(--chivo); color: var(--fg4); transition: color 0.2s; }
 .footer__link:hover { color: var(--blue); }
-.footer__copy { font-size: 13px; color: var(--fg6); flex-shrink: 0; }
+.footer__copy { font-size: 13px; color: var(--fg4); flex-shrink: 0; }
 .cia-badge { display: inline-flex; flex-shrink: 0; }
 .cia-badge img { width: 140px; height: auto; }
 .toolradar-badge { display: inline-flex; flex-shrink: 0; }

@@ -1,11 +1,11 @@
 {
-  "date": "2026-10-27",
+  "date": "2026-12-17",
   "values": {
-    "brands": 261,
-    "countries": 32,
-    "offers": 946,
-    "ai_answers": 8858,
-    "technical_checks": 4041945,
-    "pages_crawled": 47048
+    "brands": 556,
+    "countries": 60,
+    "offers": 1525,
+    "ai_answers": 19132,
+    "technical_checks": 6172028,
+    "pages_crawled": 69930
   }
 }

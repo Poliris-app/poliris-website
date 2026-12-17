@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useLang } from '../contexts/LangContext';
 import { RELATED } from '../content/related';
 import { DOC_SEO_TITLES } from '../content/docs-seo';
+import { withBlogCards } from '../content/blog-cards';
 import { PAGE_SLUGS } from '../seo';
 import { stripBrand } from '../lib/schema';
 import '../related-links.css';
@@ -17,10 +18,8 @@ const href = (lang, path) => `/${lang}/${path}`;
  * chapters, blog posts and the matching product page (src/content/related.js).
  * Plain links in the prerendered HTML, so crawlers follow them without JS.
  * `page`: a product page key ("visibility") or "blog/<slug>".
- * `variant`: "inline" (end of a blog post, in the article column) or "band"
- *   (product pages and pricing: a full-width band of link cards placed after
- *   the closing CTA, right above the footer, so the CTA follows the page
- *   content directly).
+ * `variant`: "band" (product pages, pricing and blog posts: a full-width band
+ *   of link cards near the footer) or "inline" (plain links inside a column).
  * `comparison`: adds the comparison post as its own column.
  */
 export default function RelatedLinks({ page, variant = 'inline', comparison = false }) {
@@ -29,7 +28,7 @@ export default function RelatedLinks({ page, variant = 'inline', comparison = fa
   if (!entry) return null;
 
   const docTitles = DOC_SEO_TITLES[lang] ?? DOC_SEO_TITLES.en;
-  const posts = t('blog.posts');
+  const posts = withBlogCards(t('blog.posts'), lang);
   const postTitle = (slug) => {
     const p = Array.isArray(posts) ? posts.find((x) => x.slug === slug) : null;
     return p?.title ? String(p.title).replace(/\.\s*$/, '') : null;
@@ -51,8 +50,9 @@ export default function RelatedLinks({ page, variant = 'inline', comparison = fa
     {
       label: t('relatedLinks.posts'),
       items: (entry.posts ?? [])
-        .filter((slug) => postTitle(slug))
-        .map((slug) => ({ to: href(lang, `blog/${slug}`), text: postTitle(slug) })),
+        .map((p) => (typeof p === 'string' ? { slug: p } : p))
+        .filter(({ slug }) => postTitle(slug))
+        .map(({ slug, anchor }) => ({ to: href(lang, `blog/${slug}`), text: (typeof anchor === 'object' ? anchor?.[lang] : anchor) || postTitle(slug) })),
     },
     {
       label: t('relatedLinks.product'),

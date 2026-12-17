@@ -1,4 +1,4 @@
-# Terms of Service
+# Poliris Terms of Service
 
 **Last updated: November 23, 2026**
 

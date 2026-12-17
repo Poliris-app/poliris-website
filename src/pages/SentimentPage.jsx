@@ -8,6 +8,10 @@ import CtaBand from '../components/CtaBand';
 import RelatedLinks from '../components/RelatedLinks';
 import DashSidebar from '../components/DashSidebar';
 import { useLang } from '../contexts/LangContext';
+import { Link } from 'react-router-dom';
+import { heroH1 } from '../content/hero-h1';
+import { SENTIMENT_FAQ } from '../content/sentiment-faq';
+import { faqPageNode } from '../lib/schema';
 
 const HL = ({ children }) => <span className="hl">{children}</span>;
 
@@ -273,7 +277,9 @@ const COMPETITORS = [
 ];
 
 export default function SentimentPage() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const h1 = heroH1(lang, 'sentiment');
+  const faq = SENTIMENT_FAQ[lang] ?? SENTIMENT_FAQ.en;
   const md = t('sentiment.mockDash');
   const PF_AXES = t('sentiment.perAxis.axes');
   /* Exclusive prefix sum of question counts, so each axis's connector
@@ -309,13 +315,13 @@ export default function SentimentPage() {
 
   return (
     <div className="vis-page sent-page">
-      <Seo page="sentiment" />
+      <Seo page="sentiment" schema={[faqPageNode(lang, 'sentiment', faq.items)]} />
       <Navbar />
       <main>
         {/* ===== HERO ===== */}
         <Hero
           eyebrow={t('sentiment.hero.eyebrow')}
-          title={<>{t('sentiment.hero.titlePre')} <HL>{t('sentiment.hero.titleHl')}</HL> {t('sentiment.hero.titlePost')}</>}
+          title={h1 ? <>{h1.pre} <HL>{h1.hl}</HL></> : <>{t('sentiment.hero.titlePre')} <HL>{t('sentiment.hero.titleHl')}</HL> {t('sentiment.hero.titlePost')}</>}
           lead={t('sentiment.hero.lead')}
           primaryCta={t('sentiment.hero.primaryCta')}
           secondaryCta={t('sentiment.hero.secondaryCta')}
@@ -1078,6 +1084,26 @@ export default function SentimentPage() {
           </div>
         </section>
 
+        <section className="home-faq" id="faq">
+          <div className="container home-faq__inner">
+            <div className="sec-head reveal">
+              <div className="eyebrow">{faq.eyebrow}</div>
+              <h2 className="sec-h2">{faq.h2Pre} <HL>{faq.h2Hl}</HL></h2>
+            </div>
+            <div className="home-faq__list reveal">
+              {faq.items.map((item) => (
+                <details key={item.q} className="home-faq__item">
+                  <summary className="home-faq__q">
+                    <span>{item.q}</span>
+                    <span className="home-faq__icon" aria-hidden="true">+</span>
+                  </summary>
+                  <p className="home-faq__a">{item.a}</p>
+                </details>
+              ))}
+            </div>
+            <Link to={`/${lang}/faqs`} className="home-faq__all">{t('home.faq').allLink} →</Link>
+          </div>
+        </section>
 
         <RelatedLinks page="sentiment" variant="band" comparison />
 

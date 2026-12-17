@@ -1,4 +1,4 @@
-# Mentions légales
+# Mentions légales de poliris.io
 
 *Dernière mise à jour : 13 octobre 2026*
 

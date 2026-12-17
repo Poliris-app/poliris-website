@@ -11,8 +11,8 @@ export default {
   jsonLd,
 
   seo: {
-    title: 'Poliris vs Semrush, Ahrefs et outils IA : comparatif 2026',
-    description: 'Audit technique, mots-clés, liens, contenus et 10 moteurs IA : Poliris face à 18 outils SEO et GEO. Prix publics relevés en octobre 2026.',
+    title: 'Poliris vs Semrush, Ahrefs et outils IA : prix et fonctions',
+    description: 'Poliris face à 18 outils SEO et GEO, fonction par fonction : audit technique, mots-clés, liens, contenus et 10 moteurs IA. Prix publics d’octobre 2026.',
   },
 
   ui: {
@@ -395,7 +395,7 @@ export default {
         ['AthenaHQ, documentation', 'https://docs.athenahq.ai/guides/site-health.md'],
         ['Lumar, tarifs', 'https://lumar.io/pricing/'],
         ['Sitebulb, tarifs', 'https://sitebulb.com/subscriptions/pricing/index/'],
-        ['Similarweb, tarifs', 'https://www.similarweb.com/corp/pricing-homepage/'],
+        ['Similarweb, tarifs', 'https://www.similarweb.com/corp/pricing/'],
         ['Scrunch', 'https://scrunch.com/faqs/category/pricing'],
         ['Meteoria', 'https://meteoria.ai/'],
         ['GetMint, documentation', 'https://docs.getmint.ai/docs'],
@@ -404,6 +404,15 @@ export default {
 
     { id: 'faq', nav: 'FAQ', eyebrow: 'Questions fréquentes', title: 'Questions fréquentes' },
   ],
+
+  // Internal links in the section ledes: section id -> [phrase in the lede, path].
+  ledeLinks: {
+    overview: ["outils de suivi IA", 'blog/ai-brand-visibility-strategies'],
+    audit: ["l'accès des robots des IA", 'glossary#bots-de-recherche-crawl'],
+    keywords: ["base de mots-clés", 'keywords'],
+    ai: ["l'audit du site", 'technical-audit'],
+    content: ["l'agent de rédaction de Poliris", 'content-writing'],
+  },
 
   faq: {
     items: [

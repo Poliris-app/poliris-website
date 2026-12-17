@@ -6,6 +6,7 @@ import Footer from '../../components/Footer';
 import { useLang } from '../../contexts/LangContext';
 import '../../blog-post.css';
 import RelatedLinks from '../../components/RelatedLinks';
+import PostUpdated from '../../components/PostUpdated';
 
 const SECTIONS = [
   { id: 's-what-is',    label: "Qu'est-ce que l'optimisation de contenu par l'IA ?" },
@@ -86,7 +87,7 @@ export default function AiContentOptimizationFrPage() {
 
   return (
     <div className="bp-page">
-      <Seo page="blog/ai-content-optimization-brand-visibility" type="article" title="Optimiser les contenus avec l'IA : renforcer efficacement la visibilité de votre marque" description="Découvrez des techniques d'optimisation de contenu par l'IA pour améliorer la visibilité de votre marque et toucher le bon public. Apprenez à mieux vous positionner et à convertir efficacement." />
+      <Seo page="blog/ai-content-optimization-brand-visibility" type="article" title="Optimiser vos contenus pour être cités par les IA | Poliris" description="Comment optimiser vos contenus pour que les assistants IA les citent&nbsp;: réponse en tête de page, ton de marque, mots-clés naturels et relecture humaine." />
       <Navbar />
 
       <div className="bp-layout">
@@ -140,15 +141,16 @@ export default function AiContentOptimizationFrPage() {
               <span>Équipe Poliris</span>
               <span className="bp-dot" />
               <span>23 nov. 2026</span>
+              <PostUpdated slug="ai-content-optimization-brand-visibility" />
             </div>
-            <h1 className="bp-title">Optimiser les contenus avec l'IA pour maximiser la visibilité de votre marque</h1>
-            <p className="bp-deck">L'optimisation de contenu par l'IA consiste à utiliser des outils d'intelligence artificielle pour planifier, produire et améliorer des contenus afin qu'ils obtiennent de meilleures performances sur les moteurs de recherche et atteignent davantage de personnes pertinentes. Pour les spécialistes du marketing digital et du SEO, c'est le moyen le plus direct de transformer des efforts de création de contenu dispersés en une visibilité de marque mesurable.</p>
+            <h1 className="bp-title">Optimiser vos contenus pour être cités par les assistants IA</h1>
+            <p className="bp-deck">L’optimisation de contenu par l’IA consiste à utiliser l’IA pour planifier, rédiger et améliorer des pages afin que les moteurs de recherche et les assistants IA les comprennent et les citent dans leurs réponses. En pratique&nbsp;: répondez tôt à la question, gardez votre ton de marque, placez les mots-clés naturellement, faites relire chaque brouillon et suivez les pages reprises.</p>
           </header>
 
           {/* Intro */}
           <div className="bp-section">
             <p>Le problème auquel la plupart des équipes sont confrontées n'est pas un manque de contenu. C'est un contenu qui ne se positionne pas dans les résultats de recherche, qui ne convertit pas et qui ne crée pas de lien avec le public auquel il est destiné. L'IA change la donne en analysant des tendances à une échelle qu'aucun éditeur humain ne peut égaler.</p>
-            <p>Ce que vous trouverez dans ce guide : des étapes pratiques d'intégration, une présentation honnête des compromis éthiques et un cadre opérationnel pour améliorer les performances des contenus de marketing digital, tout en préservant le regard humain indispensable à leur qualité.</p>
+            <p>Ce que vous trouverez dans ce guide : des étapes pratiques d'intégration, une présentation honnête des compromis éthiques et un cadre opérationnel pour améliorer les performances des contenus de marketing digital, tout en préservant le regard humain indispensable à leur qualité. Pour une vue d’ensemble, comment les marques sont mentionnées par les assistants IA et comment le mesurer, lisez notre guide sur <Link to={`/${lang}/blog/ai-brand-visibility-strategies`}>la visibilité de marque IA</Link>.</p>
           </div>
 
           {/* 01 */}
@@ -212,7 +214,7 @@ export default function AiContentOptimizationFrPage() {
             <p>Pour approfondir la manière dont les plateformes d'IA mettent en avant les marques dans les résultats de recherche, la <Link to={`/${lang}/visibility`}><em>Visibility Page</em></Link> mérite d'être consultée.</p>
             <div className="bp-note">
               <div className="bp-note-label">💡 CONSEIL D'EXPERT</div>
-              <p>Les marques qui constatent les améliorations de visibilité les plus rapides sont celles qui appliquent dès le départ les principes du Generative Engine Optimization (GEO), en structurant leurs contenus sous forme de réponses directes et facilement citables, plutôt que de simples paragraphes saturés de mots-clés. Les moteurs de recherche d'IA extraient précisément ces fragments pour leurs citations.</p>
+              <p>Les marques qui constatent les améliorations de visibilité les plus rapides sont celles qui appliquent dès le départ les principes du <Link to={`/${lang}/glossary#generative-engine-optimization-geo`}>Generative Engine Optimization (GEO)</Link>, en structurant leurs contenus sous forme de réponses directes et facilement citables, plutôt que de simples paragraphes saturés de mots-clés. Les moteurs de recherche d'IA extraient précisément ces fragments pour leurs citations.</p>
             </div>
           </section>
 
@@ -325,10 +327,9 @@ export default function AiContentOptimizationFrPage() {
             </div>
             <p className="bp-takeaways-outro">La meilleure approche consiste à considérer l'IA comme une couche de production, et non comme un remplacement du jugement éditorial. Commencez par auditer vos pages les plus performantes, identifiez les domaines dans lesquels l'optimisation de contenu peut apporter les améliorations les plus importantes, puis développez votre stratégie à partir de ces résultats. C'est une prochaine étape que vous pouvez entreprendre dès aujourd'hui.</p>
           </div>
-
-          <RelatedLinks page="blog/ai-content-optimization-brand-visibility" />
         </main>
       </div>
+      <RelatedLinks page="blog/ai-content-optimization-brand-visibility" variant="band" />
       <Footer />
     </div>
   );

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { trackEvent } from '../lib/analytics';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -7,6 +8,8 @@ import Hero from '../components/Hero';
 import CtaBand from '../components/CtaBand';
 import useReveal from '../hooks/useReveal';
 import { useLang } from '../contexts/LangContext';
+import { heroH1 } from '../content/hero-h1';
+import { DEMO_COVERS } from '../content/demo-covers';
 import '../demo.css';
 
 const LOCK_ICON = (
@@ -55,6 +58,7 @@ const CARD_ICONS = {
 export default function GetaDemoPage() {
   useReveal();
   const { lang, t } = useLang();
+  const covers = DEMO_COVERS[lang] ?? DEMO_COVERS.en;
 
   useEffect(() => { trackEvent('demo_page_viewed'); }, []);
   const d = t('demo');
@@ -101,7 +105,7 @@ export default function GetaDemoPage() {
       <main>
         <Hero
           eyebrow={d.hero.eyebrow}
-          title={d.hero.title}
+          title={heroH1(lang, 'demo') ?? d.hero.title}
           lead={d.hero.lead}
           primaryCta={d.hero.primaryCta}
           secondaryCta={d.hero.secondaryCta}
@@ -233,6 +237,26 @@ export default function GetaDemoPage() {
             })}
           </div>
 
+        </section>
+
+        {/* ── What the demo covers ── */}
+        <section className="demo-covers" aria-labelledby="demo-covers-heading">
+          <p className="demo-eyebrow">{covers.eyebrow}</p>
+          <h2 id="demo-covers-heading" className="demo-heading">{covers.heading}</h2>
+          <p className="demo-lead">{covers.lead}</p>
+          <div className="demo-covers-grid">
+            {covers.items.map((item) => (
+              <div key={item.to} className="demo-card">
+                <h3 className="demo-card-title">
+                  <Link to={`/${lang}/${item.to}`}>{item.title}</Link>
+                </h3>
+                <p className="demo-card-desc">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+          <p className="demo-covers-self">
+            {covers.selfServe} <Link to={`/${lang}/pricing`}>{covers.selfServeLink}</Link>
+          </p>
         </section>
 
         <CtaBand

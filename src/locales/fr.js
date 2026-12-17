@@ -10,6 +10,37 @@ export default {
     volume: 'Volume',
     seek: 'Avancer ou reculer',
   },
+  /* Keywords page, Florian's design (new keys so older Tolgee values don't override them). */
+  kwd: {
+    hero: {
+      eyebrow: 'Poliris Keywords',
+      titlePre: "L'analyse de mots-clés",
+      titleHl: 'pensée pour votre marché',
+      lead: "Identifiez les recherches Google liées à vos produits, suivez vos positions face à vos concurrents et sachez quelles pages corriger en priorité.",
+      primaryCta: 'Obtenez votre essai gratuit',
+      secondaryCta: 'Réserver une démo',
+    },
+    faq: {
+      eyebrow: 'FAQ',
+      h2Pre: 'Vos questions,',
+      h2Hl: 'nos réponses',
+      items: [
+        { q: "J'utilise déjà un outil de mots-clés. Pourquoi changer ?", a: "Parce que vos clients ne cherchent plus seulement sur Google. Poliris part aussi des questions qu'ils posent aux IA, vous compare aux marques que les IA recommandent à côté de vous, et vous corrigez la page depuis la même plateforme. Un seul outil pour Google et pour les IA." },
+        { q: "Je n'ai pas le temps de construire une liste de mots-clés.", a: "Vous n'avez rien à construire. Votre liste est prête dès le départ avec les recherches sur lesquelles votre site se classe déjà, puis Poliris vous propose de nouvelles idées que vous ajoutez en un clic." },
+        { q: "Je ne suis pas expert en SEO. Je saurai quoi faire des chiffres ?", a: "Oui. Chaque mot-clé reçoit un signal clair (Quick win, Gap, Defend) et les actions sont classées selon les visites qu'elles peuvent rapporter. Un clic ouvre le bon module pour rédiger l'article ou corriger la page." },
+        { q: "Mes positions bougent sans arrêt. Les chiffres seront-ils à jour ?", a: "Toute votre liste est mise à jour chaque mois, et vos mots-clés prioritaires sont vérifiés en direct chaque semaine. Un doute sur une recherche ? Vous la vérifiez sur-le-champ." },
+        { q: "Je vends dans plusieurs pays.", a: "Ajoutez chaque pays où vous vendez : vos positions et les volumes de recherche sont suivis pays par pays, dans la même liste." },
+        { q: "Combien ça va me coûter ?", a: "Keywords utilise les crédits Poliris, comme le reste de la plateforme. Les suggestions et l'ajout à votre liste sont gratuits, et le coût de chaque action s'affiche avant que vous la validiez. Vous pouvez commencer par l'essai gratuit." },
+        { q: "Et si je veux arrêter de suivre un mot-clé ?", a: "Vous l'arrêtez en un clic, quand vous voulez. Son historique reste sur la courbe." },
+      ],
+    },
+    cta: {
+      heading: 'Analysez gratuitement vos positions Google',
+      lead: 'Comparez vos positions à celles de vos concurrents, mot-clé par mot-clé et page par page.',
+      primaryCta: 'Obtenez votre essai gratuit',
+      secondaryCta: 'Parler à un expert',
+    },
+  },
   nav: {
     products: 'Produits',
     resources: 'Ressources',
@@ -65,6 +96,8 @@ export default {
   },
   // Ligne de date sous les chiffres de l'accueil (KpiStats.jsx). Nouvelle clé, hors Tolgee.
   kpiAsOf: 'Chiffres de la plateforme au {date}, mis à jour en direct.',
+  // H1 de /pricing (le petit libellé au-dessus du titre). Nouvelle clé, hors Tolgee.
+  pricingH1: 'Tarifs et forfaits Poliris',
   home: {
     hero: {
       eyebrow: 'Gestion de marque IA, au-delà du monitoring',
@@ -488,8 +521,8 @@ export default {
         { name: 'Nora', role: 'Analyste Visibilité',           desc: 'Suit votre présence dans les réponses des IA, mesure vos performances et identifie les opportunités d\'amélioration.' },
         { name: 'Tom',  role: 'Audit SEO Technique',           desc: 'Analyse votre site, détecte les problèmes qui freinent votre visibilité et recommande les corrections prioritaires.' },
         { name: 'Kate', role: 'Contenu Stratégique',            desc: 'Transforme les opportunités identifiées en contenus optimisés pour renforcer votre visibilité dans les IA.' },
-        { name: 'Ivy',  role: 'Mots-clés',                      desc: 'Trouve les recherches que font vos clients, suit vos positions et montre celles que vos concurrents vous prennent.' },
-        { name: 'Emma', role: 'Liens & Autorité',               desc: 'Fait citer et lier votre marque sur des sites de confiance, ceux sur lesquels les IA s’appuient pour décider qui recommander.' },
+        { name: 'Ivy',  role: 'Mots-clés',         desc: 'Trouve les recherches que font vos clients, suit vos positions et montre celles que vos concurrents vous prennent.' },
+        { name: 'Emma', role: 'Liens & Autorité', desc: 'Fait citer et lier votre marque sur des sites de confiance, ceux sur lesquels les IA s’appuient pour décider qui recommander.' },
       ],
     },
     // Cartes KPI avant la section Plateforme. Les chiffres sont dans
@@ -1698,6 +1731,13 @@ export default {
         date: '23 nov. 2026', dateValue: '2026-11-23',
         slug: 'ai-content-optimization-brand-visibility',
       },
+      {
+        id: 19, label: 'VISIBILITÉ IA', category: 'VISIBILITÉ',
+        title: "Bien positionné sur Google mais pas cité par l'IA : pourquoi et comment y remédier",
+        desc: "Bien positionné sur Google mais pas cité par l'IA ? Pourquoi ce sont deux décisions distinctes, ce qui bloque les citations et comment le corriger.",
+        date: '15 déc. 2026', dateValue: '2026-12-15',
+        slug: 'ranking-on-google-but-not-cited-by-ai',
+      },
     ],
     cta: {
       heading: 'Découvrez comment l\'IA décrit votre marque',
@@ -2900,7 +2940,7 @@ export default {
       step1: 'Étape 1 · Votre espace agence',
       packTitle: 'Pack agence',
       perMonth: 'par mois, HT',
-      promo: { strong: '3 premiers mois offerts', rest: 'pour les agences partenaires' },
+      promo: { strong: '2 premiers mois offerts', rest: 'pour les agences partenaires' },
       packDesc: 'Un tarif unique pour toute votre équipe, quel que soit le nombre de clients.',
       cta: 'Réserver un appel avec notre équipe partenaires',
       ctaNote: "Pas de paiement en ligne : nous ouvrons votre espace agence et le configurons avec vous pendant l'appel.",

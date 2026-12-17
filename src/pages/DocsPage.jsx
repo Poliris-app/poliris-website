@@ -6,6 +6,7 @@ import ChapterIcon from '../components/docs/ChapterIcon';
 import { useLang } from '../contexts/LangContext';
 import { getChapter, getNavGroups } from '../content/docs-content';
 import { trackEvent } from '../lib/analytics';
+import HubIntro from '../components/HubIntro';
 
 // The line under a chapter's name on the docs home. Each chapter carries a
 // summary written for the card; cutting the opening copy at 120 characters,
@@ -73,11 +74,13 @@ export default function DocsPage() {
         </ul>
       </header>
 
+      <HubIntro hub="docs" />
+
       {shown.map((g) => (
         <section key={g.label} id={g.label ? groupId(g.label) : undefined} className="docs-index__group">
           {g.label ? (
             <h2 className="docs-index__group-title">
-              {g.label} <span>{g.chapters.length}</span>
+              {g.label}<span aria-hidden="true" data-count={g.chapters.length} />
             </h2>
           ) : null}
           <ul className="docs-index__cards">

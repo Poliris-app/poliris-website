@@ -115,7 +115,10 @@ export function websiteNode() {
   return {
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
-    url: `${SITE_URL}/`,
+    // The canonical home page, like Organization.url: the bare root only
+    // redirects (307 to /en/ or /fr/), and site names are read from the
+    // home page's canonical URL.
+    url: canonicalUrl('en', 'home'),
     name: SITE_NAME,
     inLanguage: ['en', 'fr'],
     publisher: { '@id': ORG_ID },
@@ -229,7 +232,7 @@ function breadcrumbNode(lang, page, title) {
  * pages, BlogPosting on blog posts, TechArticle on docs chapters, plus any
  * nodes the page passes in.
  */
-export function buildPageGraph({ lang, page, title, description, type, modified, post, features, extra = [] }) {
+export function buildPageGraph({ lang, page, title, description, type, modified, post, features, image, extra = [] }) {
   const url = canonicalUrl(lang, page);
   const isHome = page === 'home';
   const isPost = type === 'article' && page.startsWith('blog/');
@@ -262,7 +265,8 @@ export function buildPageGraph({ lang, page, title, description, type, modified,
       url,
       inLanguage: lang,
       mainEntityOfPage: { '@id': `${url}#webpage` },
-      image: `${SITE_URL}/og-image.png`,
+      // The post's own share image when it has one, else the site default.
+      image: image || `${SITE_URL}/og-image.png`,
       // The byline on every post reads "Poliris Team".
       author: { '@type': 'Organization', name: 'Poliris Team', url: `${SITE_URL}/`, parentOrganization: { '@id': ORG_ID } },
       publisher: { '@id': ORG_ID },
