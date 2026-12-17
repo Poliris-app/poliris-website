@@ -24,6 +24,7 @@ export const POSTS_UPDATED = {
     'ai-brand-visibility-strategies': '2026-12-17',
     'ai-content-optimization-brand-visibility': '2026-12-09',
     'ranking-on-google-but-not-cited-by-ai': '2026-12-16',
+    'generative-engine-optimization-tools': '2026-12-17',
   },
 };
 
