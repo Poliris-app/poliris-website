@@ -31,7 +31,7 @@
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web",
     "url": "https://poliris.io",
-    "description": "Plateforme de référencement sur Google et dans les moteurs IA : audit technique avec contrôle des robots des IA, mots-clés Google, liens, contenus, suivi de 10 moteurs IA, corrections mises en ligne et plan d'action daté.",
+    "description": "Plateforme de référencement sur Google et dans les moteurs IA : audit technique avec contrôle des robots des IA, mots-clés Google, liens, contenus, suivi de 9+ moteurs IA, corrections mises en ligne et plan d'action daté.",
     "offers": [
       {
         "@type": "Offer",
@@ -84,7 +84,7 @@
         "name": "Poliris est-il un outil de suivi IA comme Peec AI ou Profound ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Oui, et il va plus loin. Poliris suit 10 moteurs IA à partir de questions tirées de vos offres, mesure le sentiment par critère d'achat et identifie les sources citées. Il agit ensuite sur ces résultats avec l'audit, les corrections, les contenus, les liens et le plan d'action."
+          "text": "Oui, et il va plus loin. Poliris suit 9+ moteurs IA à partir de questions tirées de vos offres, mesure le sentiment par critère d'achat et identifie les sources citées. Il agit ensuite sur ces résultats avec l'audit, les corrections, les contenus, les liens et le plan d'action."
         }
       },
       {
@@ -100,7 +100,7 @@
         "name": "Quels moteurs IA Poliris suit-il ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "ChatGPT, Gemini, Perplexity, Claude, Microsoft Copilot, Grok, Mistral, DeepSeek, Google AI Overviews et Google AI Mode, dans toutes les offres payantes."
+          "text": "ChatGPT, Gemini, Perplexity, Claude, Grok, Mistral, DeepSeek, Google AI Overviews et Google AI Mode, dans toutes les offres payantes."
         }
       },
       {

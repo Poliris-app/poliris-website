@@ -17,7 +17,6 @@ const MODELS = [
   { name: 'Mistral', logo: 'mistral-transparent.png' },
   { name: 'DeepSeek', logo: 'deepseek.png' },
   { name: 'Grok', logo: 'grok-com-logo.png' },
-  { name: 'Copilot', logo: 'copilot-transparent.png' },
 ];
 
 const TRIAL_URL = 'https://app.poliris.io';
