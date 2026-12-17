@@ -54,7 +54,7 @@ const Vendor = ({ href, children }) => <a href={href} target="_blank" rel="nofol
 const SECTIONS = [
   { id: 'what-is-a-geo-tool',       label: 'What a GEO tool is' },
   { id: 'types-of-geo-tools',       label: 'Types of GEO tools' },
-  { id: 'what-ai-engines-recommend', label: 'What AI engines recommend' },
+  { id: 'what-ai-engines-recommend', label: 'What a real run shows' },
   { id: 'best-geo-tools-2026',      label: 'The ten tools compared' },
   { id: 'what-to-measure',          label: 'What to measure' },
   { id: 'how-to-choose',            label: 'How to choose' },
@@ -310,8 +310,8 @@ export default function GeoToolsPage() {
             </div>
           </Section>
 
-          <Section id="what-ai-engines-recommend" title="Which GEO tools do AI engines recommend right now?">
-            <p>On 30 November 2026 we asked ChatGPT, Claude, Google AI Overview and Grok 13 buyer questions about AI visibility tools, in the United States, for a brand we track, here called Brand X. Two competitors were each named in 77% of answers, two more in 73% and a fifth in 58%. Brand X was not mentioned in any of the 52 answers.</p>
+          <Section id="what-ai-engines-recommend" title="What does a real GEO tool run show?">
+            <p>On 30 November 2026 we ran 13 buyer questions about AI visibility tools through ChatGPT, Claude, Google AI Overview and Grok in the United States, for a brand we track, here called Brand X. Two competitors were named in 77% of the 52 answers, two in 73% and a fifth in 58%. Brand X was named in none.</p>
             <Shot file="visibility-ranking-2026-11-30.webp" width="368" height="400" center alt="AI visibility ranking: Competitors 1 and 2 at 77%, 3 and 4 at 73%, 5 at 58%, Brand X not mentioned" caption="Visibility Ranking from a Poliris AI Visibility run on 30 November 2026, United States: 13 prompts on 4 engines, 52 answers. Each score is how often the models mentioned the brand, out of 100. Brand names are replaced with generic labels." />
             <p>We publish Brand X's 0 because it shows what a GEO tool is for. A Google ranking for a brand name means little if AI answers to category questions never name you, and you only see that gap by running the questions. One run is a snapshot, not a verdict: answers shift between runs, engines and markets, so read the trend across runs before you act.</p>
           </Section>
