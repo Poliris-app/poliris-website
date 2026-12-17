@@ -484,6 +484,9 @@
   border-bottom: 1px solid #e4e8f2;
 }
 .bp-table tr:last-child td { border-bottom: none; }
+/* Many-column tables (6+): wider minimum so columns don't squash; the
+   frame scrolls sideways on narrow screens. */
+.bp-table--wide { min-width: 820px; }
 .bp-table td strong { color: #0d1020; font-weight: 600; }
 
 /* ── Figure (inline SVG diagram or screenshot, with caption) ── */
@@ -507,6 +510,8 @@
   border: 1.5px solid #e4e8f2;
   border-radius: 12px;
 }
+.bp-figure--center img { margin-inline: auto; }
+.bp-figure--center figcaption { text-align: center; }
 .bp-figure figcaption {
   margin-top: 0.6rem;
   font-size: 0.82rem;

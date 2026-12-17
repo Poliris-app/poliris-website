@@ -19,6 +19,8 @@ export const RELATED = {
     posts: [
       'ai-brand-visibility-strategies',
       { slug: 'ranking-on-google-but-not-cited-by-ai', anchor: { en: 'Why a page that ranks isn\'t cited by AI', fr: "Pourquoi une page bien classée n'est pas citée par l'IA" } },
+      // English only: skipped on /fr/visibility (src/seo.js POST_LANGS).
+      { slug: 'generative-engine-optimization-tools', anchor: { en: "Generative engine optimization tools: a buyer's guide" } },
       'ai-content-optimization-brand-visibility',
       'entity-based-seo',
     ],
@@ -85,7 +87,7 @@ export const RELATED = {
   'blog/poliris-comparison': {
     product: 'pricing',
     docs: ['getting-started'],
-    posts: ['ai-brand-visibility-strategies'],
+    posts: ['generative-engine-optimization-tools', 'ai-brand-visibility-strategies'],
   },
   'blog/ai-content-optimization-brand-visibility': {
     product: 'content-writing',
@@ -101,5 +103,10 @@ export const RELATED = {
     product: 'technical-audit',
     docs: ['test-reference', 'citations'],
     posts: ['ai-brand-visibility-strategies', 'entity-based-seo', 'ai-content-optimization-brand-visibility'],
+  },
+  'blog/generative-engine-optimization-tools': {
+    product: 'visibility',
+    docs: ['citations', 'ai-reputation'],
+    posts: ['poliris-comparison', 'ranking-on-google-but-not-cited-by-ai', 'ai-brand-visibility-strategies'],
   },
 };

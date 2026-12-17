@@ -16,7 +16,7 @@ export default {
 
   seo: {
     title: 'Poliris vs Semrush, Ahrefs & AI Trackers: 2026 Comparison',
-    description: 'Technical audit, keywords, links, content and 10 AI engines: how Poliris compares with 18 SEO and GEO tools. Public prices checked in October 2026.',
+    description: 'Technical audit, keywords, links, content and AI visibility: 19 SEO and GEO tools compared, Poliris included. Public prices checked in October 2026.',
   },
 
   ui: {
@@ -256,7 +256,7 @@ export default {
       nav: 'AI visibility',
       eyebrow: 'AI visibility',
       title: 'AI visibility: Poliris vs Peec AI, Profound, Qwairy, Otterly.AI and Semrush',
-      lede: 'Poliris tracks the ten engines below on every paid plan, with no extra cost per engine or per user. It adds Google rank tracking, a full-site audit and live fixes.',
+      lede: 'Poliris tracks the ten engines below on every paid plan, with no extra cost per engine or per user. It adds Google rank tracking, a full-site audit and live fixes. For the wider market, see how to choose a generative engine optimization tool.',
       engines: ['ChatGPT', 'Gemini', 'Perplexity', 'Claude', 'Microsoft Copilot', 'Grok', 'Mistral', 'DeepSeek', 'Google AI Overviews', 'Google AI Mode'],
       tableLabel: 'AI visibility: comparison',
       table: {
@@ -414,7 +414,7 @@ export default {
     overview: ["AI visibility trackers", 'blog/ai-brand-visibility-strategies'],
     audit: ["AI crawler access", 'glossary#search-crawl-bots'],
     keywords: ["keyword database", 'keywords'],
-    ai: ["a full-site audit", 'technical-audit'],
+    ai: [["a full-site audit", 'technical-audit'], ['how to choose a generative engine optimization tool', 'blog/generative-engine-optimization-tools']],
     content: ["the Poliris writing agent", 'content-writing'],
   },
 
