@@ -565,7 +565,7 @@ export default {
         { label: 'Fixes pushed live',            cells: ['y', 'n', 'n', 'n', 'n'] },
         { label: 'Google keywords and rankings', cells: ['y', 'n', 'y', 'n', ['p', 'Partial']] },
         { label: 'Links on AI-cited sites',      cells: ['y', 'n', ['p', 'Add-on'], ['p', 'Partial'], 'n'] },
-        { label: 'AI visibility',                cells: [['y', '9+ engines'], 'n', ['p', 'Add-on'], ['y', '3 engines'], ['p', 'Higher plan']] },
+        { label: 'AI visibility',                cells: [['y', '10 engines'], 'n', ['p', 'Add-on'], ['y', '3 engines'], ['p', 'Higher plan']] },
         { label: 'Content writing',              cells: ['y', 'n', ['p', 'Add-on'], ['p', 'Optimization'], 'y'] },
         { label: 'Dated action plan',            cells: ['y', 'n', ['p', 'Partial'], ['p', 'Partial'], 'n'] },
       ],

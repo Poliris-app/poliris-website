@@ -566,7 +566,7 @@ export default {
         { label: 'Corrections mises en ligne',           cells: ['y', 'n', 'n', 'n', 'n'] },
         { label: 'Mots-clés et positions Google',        cells: ['y', 'n', 'y', 'n', ['p', 'Partiel']] },
         { label: 'Liens sur les sites cités par les IA', cells: ['y', 'n', ['p', 'Option'], ['p', 'Partiel'], 'n'] },
-        { label: 'Visibilité dans les IA',               cells: [['y', '9+ moteurs'], 'n', ['p', 'Option'], ['y', '3 moteurs'], ['p', 'Offre supérieure']] },
+        { label: 'Visibilité dans les IA',               cells: [['y', '10 moteurs'], 'n', ['p', 'Option'], ['y', '3 moteurs'], ['p', 'Offre supérieure']] },
         { label: 'Rédaction de contenus',                cells: ['y', 'n', ['p', 'Option'], ['p', 'Optimisation'], 'y'] },
         { label: "Plan d'action daté",                   cells: ['y', 'n', ['p', 'Partiel'], ['p', 'Partiel'], 'n'] },
       ],
