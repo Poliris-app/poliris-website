@@ -1253,6 +1253,13 @@ export default {
         date: 'Dec 15, 2026', dateValue: '2026-12-15',
         slug: 'ranking-on-google-but-not-cited-by-ai',
       },
+      {
+        id: 20, label: 'AI VISIBILITY', category: 'VISIBILITY',
+        title: 'Generative Engine Optimization Tools: How to Choose the Right One',
+        desc: 'Compare generative engine optimization tools by type, AI engines tracked and entry price (checked Dec 2026), see what free reports cover, and choose well.',
+        date: 'Dec 17, 2026', dateValue: '2026-12-17',
+        slug: 'generative-engine-optimization-tools',
+      },
     ],
     cta: {
       heading: 'Know where your brand stands on Google and in AI.',

@@ -57,12 +57,15 @@ export const BLOG_POST_SLUGS = [
   'poliris-comparison',
   'ai-content-optimization-brand-visibility',
   'ranking-on-google-but-not-cited-by-ai',
+  'generative-engine-optimization-tools',
 ];
 
 // Posts that exist in only some languages (no translation yet). Their other
 // language versions are not prerendered, not listed in hreflang, and the
 // language switcher sends readers to that language's blog index instead.
-export const POST_LANGS = {};
+export const POST_LANGS = {
+  'generative-engine-optimization-tools': ['en'],
+};
 
 /** Languages a page exists in: every language, except for posts in POST_LANGS. */
 export function pageLangs(page) {
