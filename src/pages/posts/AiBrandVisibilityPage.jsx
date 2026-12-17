@@ -204,7 +204,7 @@ export default function AiBrandVisibilityPage() {
                 </tbody>
               </table>
             </div>
-            <p>For Google, two sources work together. The Search Console report on generative AI features shows how <em>your own pages</em> appear in AI Overviews and AI Mode, but not your competitors or other assistants. A tool such as <Link to={`/${lang}/visibility`}>Poliris AI Visibility</Link> asks your questions to ChatGPT, Gemini, Perplexity, Claude, Grok, Google AI Mode and Google AI Overview, and calculates these metrics for you and your competitors. To pick one, see <Link to={`/${lang}/blog/generative-engine-optimization-tools`}>how to choose a generative engine optimization tool</Link>.</p>
+            <p>For Google, two sources work together. The Search Console report on generative AI features shows how <em>your own pages</em> appear in AI Overviews and AI Mode, but not your competitors or other assistants. A tool such as <Link to={`/${lang}/visibility`}>Poliris AI Visibility</Link> asks your questions to ChatGPT, Gemini, Perplexity, Claude, Grok, Google AI Mode and Google AI Overview, and calculates these metrics for you and your competitors. To set them against your classic Google positions on the same topics, <Link to={`/${lang}/keywords`}>track your Google rankings</Link> alongside. To pick one, see <Link to={`/${lang}/blog/generative-engine-optimization-tools`}>how to choose a generative engine optimization tool</Link>.</p>
           </section>
 
           {/* 04 */}

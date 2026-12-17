@@ -166,7 +166,10 @@ export default function GeoToolsPage() {
       '@type': 'BlogPosting',
       '@id': `${url}#article`,
       headline: H1,
-      image: { '@type': 'ImageObject', url: `${SITE_URL}${SHARE_IMAGE.path}`, width: SHARE_IMAGE.width, height: SHARE_IMAGE.height },
+      image: [
+        { '@type': 'ImageObject', url: `${SITE_URL}${SHARE_IMAGE.path}`, width: SHARE_IMAGE.width, height: SHARE_IMAGE.height },
+        { '@type': 'ImageObject', url: `${SITE_URL}/Blogs/covers/${SLUG}-1100.webp`, width: 1100, height: 619 },
+      ],
       articleSection: 'AI Visibility',
       keywords: 'generative engine optimization tools, GEO tools, AI visibility tools, AI search tracking',
       about: { '@type': 'Thing', name: 'Generative engine optimization' },
@@ -185,7 +188,7 @@ export default function GeoToolsPage() {
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: canonicalUrl(lang, 'home') },
         { '@type': 'ListItem', position: 2, name: 'Blog', item: canonicalUrl(lang, 'blog') },
-        { '@type': 'ListItem', position: 3, name: TITLE, item: url },
+        { '@type': 'ListItem', position: 3, name: 'Generative engine optimization tools', item: url },
       ],
     },
     {
