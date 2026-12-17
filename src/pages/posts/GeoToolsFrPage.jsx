@@ -56,7 +56,7 @@ const Vendor = ({ href, children }) => <a href={href} target="_blank" rel="nofol
 const SECTIONS = [
   { id: 'qu-est-ce-qu-un-outil-geo',     label: 'Qu’est-ce qu’un outil GEO' },
   { id: 'types-d-outils-geo',            label: 'Les types d’outils GEO' },
-  { id: 'ce-que-recommandent-les-ia',    label: 'Ce que recommandent les IA' },
+  { id: 'ce-que-recommandent-les-ia',    label: 'Ce que montre un vrai audit' },
   { id: 'meilleurs-outils-geo-2026',     label: 'Les dix outils comparés' },
   { id: 'que-mesurer',                   label: 'Que mesurer' },
   { id: 'comment-choisir',               label: 'Comment choisir' },
@@ -72,7 +72,7 @@ const FAQ_ITEMS = [
   {
     id: 'faq-meilleur-outil-geo-gratuit',
     q: 'Quel est le meilleur outil GEO gratuit ?',
-    a: 'Commencez par les deux rapports officiels : le rapport sur les performances de l’IA générative de la Search Console pour les AI Overviews et l’AI Mode, et AI Performance dans Bing Webmaster Tools pour Copilot. Les deux sont gratuits et portent sur vos propres pages. Pour voir gratuitement vos concurrents et d’autres moteurs, prenez un outil avec un plan gratuit, comme Poliris ou AthenaHQ.',
+    a: 'Commencez par les deux rapports officiels : le rapport sur les performances de l’IA générative de la Search Console (AI Overviews et AI Mode) et AI Performance dans Bing Webmaster Tools (Copilot). Les deux sont gratuits et portent sur vos pages. Pour voir vos concurrents et d’autres moteurs gratuitement, prenez un outil avec un plan gratuit, comme Poliris ou AthenaHQ.',
   },
   {
     id: 'faq-prix-outil-geo',
@@ -82,17 +82,17 @@ const FAQ_ITEMS = [
   {
     id: 'faq-outils-geo-vs-seo',
     q: 'Quelle différence entre un outil GEO et un outil SEO ?',
-    a: 'Un outil SEO suit des positions dans une liste de liens. Un outil GEO vérifie si les réponses des IA citent votre marque, renvoient vers votre site et vous décrivent correctement, sur plusieurs moteurs. Les deux se recoupent sur la santé technique et le contenu : les suites SEO vendent désormais des modules IA et les plateformes GEO ajoutent des audits techniques.',
+    a: 'Un outil SEO suit des positions dans une liste de liens. Un outil GEO vérifie si les réponses des IA citent votre marque, renvoient vers votre site et vous décrivent correctement, sur plusieurs moteurs. Les deux se recoupent sur la technique et le contenu : les suites SEO ajoutent des modules IA, les plateformes GEO des audits techniques.',
   },
   {
     id: 'faq-combien-de-prompts',
     q: 'Combien de prompts faut-il suivre ?',
-    a: 'Pour un produit sur un marché, 20 à 50 prompts couvrent en général les questions de catégorie, de comparaison et de problème. Ajoutez des prompts par marché et par langue plutôt que de répéter la même liste. Mieux vaut peu de prompts bien choisis suivis dans le temps qu’une longue liste lancée une fois, car une tendance demande des passages répétés.',
+    a: 'Pour un produit sur un marché, 20 à 50 prompts couvrent en général les questions de catégorie, de comparaison et de problème. Ajoutez des prompts par marché et par langue plutôt que de répéter la même liste. Peu de prompts bien choisis, suivis dans le temps, valent mieux qu’une longue liste lancée une fois.',
   },
   {
     id: 'faq-schema-llms-txt',
     q: 'Faut-il des données structurées ou un fichier llms.txt pour le GEO ?',
-    a: 'Google indique que les AI Overviews et l’AI Mode ne demandent aucun balisage particulier, aucun type schema.org spécial ni de fichier llms.txt. Les données structurées aident toujours les moteurs à lire une page et à rester éligible aux résultats enrichis, et l’effet de llms.txt n’est guère démontré publiquement. L’accès des robots, des réponses claires et les mentions sur des sites tiers comptent davantage.',
+    a: 'Google indique que les AI Overviews et l’AI Mode ne demandent ni balisage particulier, ni type schema.org spécial, ni fichier llms.txt. Les données structurées aident toujours les moteurs à lire une page et à rester éligible aux résultats enrichis ; l’effet de llms.txt n’est guère démontré. L’accès des robots, des réponses claires et les mentions tierces comptent davantage.',
   },
   {
     id: 'faq-frequence',
@@ -257,7 +257,7 @@ export default function GeoToolsFrPage() {
               <span><time dateTime={PUBLISHED}>17 déc. 2026</time></span>
             </div>
             <h1 className="bp-title">{H1}</h1>
-            <p className="bp-deck">Les outils GEO montrent comment les moteurs IA comme ChatGPT, Gemini, Perplexity, Claude et les AI Overviews de Google mentionnent et citent votre marque. Ils se rangent en quatre familles&nbsp;: les outils de suivi dédiés, les suites SEO avec un module IA, les rapports gratuits des moteurs et les plateformes qui aident aussi à corriger. Choisissez selon vos moteurs, vos marchés et vos prochaines actions.</p>
+            <p className="bp-deck">Les outils GEO montrent comment ChatGPT, Gemini, Perplexity, Claude et les AI Overviews de Google mentionnent et citent votre marque. Ils se rangent en quatre familles&nbsp;: outils de suivi dédiés, suites SEO avec module IA, rapports gratuits des moteurs et plateformes qui aident aussi à corriger. Choisissez selon vos moteurs, vos marchés et vos prochaines actions.</p>
           </header>
 
           <div className="bp-section">
@@ -265,13 +265,13 @@ export default function GeoToolsFrPage() {
           </div>
 
           <Section id="qu-est-ce-qu-un-outil-geo" title="Qu’est-ce qu’un outil GEO&nbsp;?">
-            <p>Un outil de GEO (Generative Engine Optimization, ou optimisation pour les moteurs génératifs) pose régulièrement de vraies questions d’acheteurs aux moteurs IA, relève les marques que chaque réponse cite et les sites qu’elle donne comme sources, puis suit l’évolution dans le temps. Les meilleurs montrent aussi pourquoi un concurrent l’emporte et quoi changer, sur votre site ou sur les sources auxquelles l’IA se fie.</p>
+            <p>Un outil de GEO (Generative Engine Optimization, ou optimisation pour les moteurs génératifs) pose régulièrement de vraies questions d’acheteurs aux moteurs IA, relève les marques citées et les sites donnés comme sources, puis suit leur évolution. Les meilleurs montrent aussi pourquoi un concurrent l’emporte et quoi changer, sur votre site ou sur les sources auxquelles l’IA se fie.</p>
             <p>Le terme vient de <Ext href={SRC.paper}>GEO: Generative Engine Optimization</Ext>, un article d’Aggarwal et de ses coauteurs accepté à KDD 2024. Les auteurs ont mesuré dans leurs tests des gains de visibilité allant jusqu’à 40&nbsp;% dans les réponses des moteurs génératifs, avec des résultats variables selon le domaine. Notre glossaire donne une <Link to={`/${lang}/glossary#generative-engine-optimization-geo`}>définition courte du GEO</Link>.</p>
             <p>Un outil GEO n’est pas un outil de suivi de positions. Une réponse d’IA n’a pas de positions fixes de 1 à 10, et la même question peut citer des marques différentes d’un passage à l’autre. C’est pourquoi ces outils relancent les prompts plusieurs fois et donnent des taux&nbsp;: la fréquence à laquelle vous êtes cité, celle à laquelle votre site sert de source, et votre part de voix face aux concurrents.</p>
           </Section>
 
           <Section id="types-d-outils-geo" title="Quels sont les types d’outils GEO&nbsp;?">
-            <p>Il en existe quatre&nbsp;: les outils de suivi de la visibilité IA, les suites SEO qui ont ajouté un suivi IA, les rapports gratuits de Google et Bing, et les plateformes qui suivent, auditent et aident à agir. La plupart des équipes associent un outil payant aux rapports gratuits, car aucune source ne voit à la fois tous les moteurs, tous les marchés et tous les concurrents.</p>
+            <p>Il en existe quatre&nbsp;: les outils de suivi de la visibilité IA, les suites SEO avec un suivi IA, les rapports gratuits de Google et Bing, et les plateformes qui suivent, auditent et aident à agir. La plupart des équipes associent un outil payant aux rapports gratuits, car aucune source ne voit tous les moteurs, marchés et concurrents.</p>
             <div className="bp-table-wrap">
               <table className="bp-table">
                 <thead>
@@ -312,14 +312,14 @@ export default function GeoToolsFrPage() {
             </div>
           </Section>
 
-          <Section id="ce-que-recommandent-les-ia" title="Quels outils GEO les moteurs IA recommandent-ils aujourd’hui&nbsp;?">
-            <p>Le 30 novembre 2026, nous avons posé à ChatGPT, Claude, Google AI Overview et Grok 13 questions d’acheteurs sur les outils de visibilité IA, aux États-Unis, pour une marque que nous suivons, appelée ici Brand X. Deux concurrents étaient cités dans 77&nbsp;% des réponses, deux autres dans 73&nbsp;% et un cinquième dans 58&nbsp;%. Brand X n’apparaissait dans aucune des 52 réponses.</p>
+          <Section id="ce-que-recommandent-les-ia" title="Que montre un vrai audit GEO&nbsp;?">
+            <p>Le 30 novembre 2026, nous avons posé 13 questions d’acheteurs sur les outils de visibilité IA à ChatGPT, Claude, Google AI Overview et Grok, aux États-Unis, pour une marque appelée ici Brand X. Deux concurrents étaient cités dans 77&nbsp;% des 52 réponses, deux dans 73&nbsp;% et un cinquième dans 58&nbsp;%. Brand X n’apparaissait dans aucune.</p>
             <Shot file="visibility-ranking-2026-11-30.webp" width="368" height="400" center alt="Classement de visibilité IA&nbsp;: concurrents 1 et 2 à 77&nbsp;%, 3 et 4 à 73&nbsp;%, 5 à 58&nbsp;%, Brand X absent" caption="Classement de visibilité d’un audit Poliris Visibilité IA du 30 novembre 2026, États-Unis&nbsp;: 13 prompts sur 4 moteurs, 52 réponses. Chaque score indique la fréquence à laquelle les modèles citent la marque, sur 100. Les noms de marques sont remplacés par des libellés génériques." />
             <p>Nous publions le 0 de Brand X parce qu’il montre à quoi sert un outil GEO. Être en tête de Google sur son nom de marque compte peu si les réponses des IA aux questions de votre catégorie ne vous citent jamais, et seul le fait de poser ces questions révèle cet écart. Un passage est une photo, pas un verdict&nbsp;: les réponses varient selon le passage, le moteur et le marché, alors lisez la tendance sur plusieurs passages avant d’agir.</p>
           </Section>
 
           <Section id="meilleurs-outils-geo-2026" title="Quels sont les meilleurs outils GEO en 2026&nbsp;?">
-            <p>Il n’existe pas un meilleur outil GEO pour tous. Ce guide en compare dix&nbsp;: Poliris, Peec AI, Otterly.AI, Profound, AthenaHQ, Scrunch, Rankscale, SE Visible, le Semrush AI Visibility Toolkit et Ahrefs Brand Radar. Le bon dépend de vos moteurs, de vos marchés, de votre volume de prompts, de votre budget et de votre besoin&nbsp;: des rapports, ou de l’aide pour corriger.</p>
+            <p>Il n’existe pas un meilleur outil GEO pour tous. Ce guide en compare dix&nbsp;: Poliris, Peec AI, Otterly.AI, Profound, AthenaHQ, Scrunch, Rankscale, SE Visible, le Semrush AI Visibility Toolkit et Ahrefs Brand Radar. Le bon dépend de vos moteurs, marchés, volume de prompts et budget, et de votre besoin&nbsp;: des rapports ou de l’aide pour corriger.</p>
             <div className="bp-table-wrap">
               <table className="bp-table bp-table--wide">
                 <thead>
@@ -481,7 +481,7 @@ export default function GeoToolsFrPage() {
           </Section>
 
           <Section id="comment-choisir" title="Comment choisir un outil GEO&nbsp;?">
-            <p>Partez de vos acheteurs, pas de la liste des fonctionnalités. Notez les moteurs et les pays qu’ils utilisent, écrivez 20 à 50 questions qu’ils posent vraiment, puis testez deux outils sur les mêmes prompts pendant deux semaines. Gardez celui dont les données mènent à des changements que vous pouvez livrer, et comparez le prix par prompt et par moteur, pas les noms des plans.</p>
+            <p>Partez de vos acheteurs, pas des fonctionnalités. Notez leurs moteurs et leurs pays, écrivez 20 à 50 questions qu’ils posent vraiment, puis testez deux outils sur les mêmes prompts pendant deux semaines. Gardez celui dont les données mènent à des changements que vous pouvez livrer, et comparez le prix par prompt et par moteur, pas les noms des plans.</p>
             <ol className="bp-steps">
               <li><strong>Listez les moteurs et les marchés.</strong> Notez les assistants qu’utilisent vos acheteurs, dans quels pays et dans quelles langues. Un outil qui en oublie un laisse un angle mort que vous ne pourrez pas combler plus tard.</li>
               <li><strong>Écrivez les prompts à partir de la demande réelle.</strong> Puisez les questions dans les requêtes de la Search Console, les appels commerciaux, les tickets du support, les fils Reddit et les «&nbsp;Autres questions posées&nbsp;». Mêlez questions de catégorie («&nbsp;meilleur outil de visibilité IA pour les agences&nbsp;») et questions de problème, pas seulement votre nom de marque.</li>
@@ -521,12 +521,12 @@ export default function GeoToolsFrPage() {
           </Section>
 
           <Section id="limites-des-outils-geo" title="Que ne peut pas faire un outil GEO&nbsp;?">
-            <p>Un outil GEO ne peut ni garantir une mention ou une citation, ni voir à l’intérieur de chaque moteur, ni faire le travail à votre place. Les réponses varient d’un passage à l’autre, les prompts ne sont qu’un échantillon de la demande réelle et les moteurs changent souvent de modèle. Lisez les scores comme des tendances à creuser, et jugez un outil aux correctifs qu’il vous aide à livrer.</p>
+            <p>Un outil GEO ne peut ni garantir une mention ou une citation, ni voir dans chaque moteur, ni agir à votre place. Les réponses varient à chaque passage, les prompts ne sont qu’un échantillon de la demande et les modèles changent souvent. Lisez les scores comme des tendances, et jugez un outil aux correctifs qu’il vous aide à livrer.</p>
             <p>Le suivi montre l’écart&nbsp;; le combler demande d’agir sur l’accès, le contenu et les sources tierces. Si vos pages sont bien classées sur Google et que l’IA les ignore quand même, les causes habituelles sont l’accès des robots, le HTML brut, des passages faciles à citer et l’absence de mentions sur des sites tiers, que nous détaillons dans <Link to={`/${lang}/blog/ranking-on-google-but-not-cited-by-ai`}>pourquoi être premier sur Google ne garantit pas une citation par l’IA</Link>.</p>
           </Section>
 
           <Section id="la-place-de-poliris" title="Où se situe Poliris&nbsp;?">
-            <p>Poliris est une plateforme d’intelligence de recherche qui suit la façon dont les moteurs IA et Google décrivent votre marque et vos concurrents, audite le SEO technique et le GEO, et vous aide à agir par le contenu et les correctifs. Elle convient aux équipes internes, aux spécialistes SEO et aux agences qui veulent le suivi et l’exécution dans un seul abonnement, avec tous les outils dans chaque plan.</p>
+            <p>Poliris est une plateforme d’intelligence de recherche qui suit la façon dont les moteurs IA et Google décrivent votre marque et vos concurrents, audite le SEO technique et le GEO, et vous aide à agir par le contenu et les correctifs. Elle s’adresse aux équipes internes, aux spécialistes SEO et aux agences, avec tous les outils dans chaque plan.</p>
             <p>Concrètement, c’est un seul parcours&nbsp;: Visibilité IA et Sentiment IA montrent où vous manquez et qui est cité à votre place, l’<Link to={`/${lang}/technical-audit`}>Audit Technique vérifie l’accès des robots IA, le robots.txt et les sitemaps</Link>, et la <Link to={`/${lang}/content-writing`}>Rédaction IA rédige les pages qui répondent aux prompts que vous perdez</Link>. Les plans commencent par un plan gratuit et vont de 27 à 175&nbsp;€ par mois, avec 20&nbsp;% de réduction en annuel&nbsp;; voir <Link to={`/${lang}/pricing`}>les tarifs et crédits de Poliris</Link>.</p>
             <p><strong><a href="https://app.poliris.io/fr" target="_blank" rel="noopener noreferrer">Commencez gratuitement</a></strong> pour lancer vos premiers prompts, ou <strong><a href="https://cal.com/team/poliris/discovery-call" target="_blank" rel="noopener noreferrer">réservez une démo</a></strong> pour voir un audit sur votre propre catégorie.</p>
           </Section>
