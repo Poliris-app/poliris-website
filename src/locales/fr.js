@@ -1745,6 +1745,13 @@ export default {
         date: '17 déc. 2026', dateValue: '2026-12-17',
         slug: 'generative-engine-optimization-tools',
       },
+      {
+        id: 21, label: 'VISIBILITÉ IA', category: 'VISIBILITÉ',
+        title: 'Suivi de la visibilité IA : comment suivre votre marque dans l’IA',
+        desc: 'Suivi de la visibilité IA pas à pas : les questions à poser à ChatGPT, Gemini, Perplexity et Aperçus IA, les indicateurs à noter et le trafic IA dans GA4.',
+        date: '18 déc. 2026', dateValue: '2026-12-18',
+        slug: 'ai-visibility-tracking',
+      },
     ],
     cta: {
       heading: 'Découvrez comment l\'IA décrit votre marque',

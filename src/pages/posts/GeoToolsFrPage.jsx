@@ -478,6 +478,7 @@ export default function GeoToolsFrPage() {
             </div>
             <Shot file="ai-visibility-overview-2026-11-30.webp" width="1126" height="484" alt="Brand X dans Visibilité IA&nbsp;: 0/100, 2&nbsp;% des 52 réponses citent son site, 51&nbsp;% de pages de sélection" caption="Vue d’ensemble Visibilité IA du même audit. L’analyse des sources répartit les citations par type de source et type de page. Les noms de sites sont remplacés par des libellés génériques." />
             <p>C’est de la vue des sources que vient la prochaine action. Dans cet audit, les pages que Poliris classe comme Sélection, comme les listes et les comparatifs, représentaient 51&nbsp;% des types de pages cités par les modèles&nbsp;: figurer dans ces listes compte autant que votre propre site. Notre guide pour <Link to={`/${lang}/docs/citations`}>trouver les sources que l’IA cite sur votre sujet</Link> explique comment traiter cette liste.</p>
+            <p>Pour commencer avant d’acheter, voyez comment <Link to={`/${lang}/blog/ai-visibility-tracking`}>suivre la visibilité IA sans outil</Link>.</p>
           </Section>
 
           <Section id="comment-choisir" title="Comment choisir un outil GEO&nbsp;?">

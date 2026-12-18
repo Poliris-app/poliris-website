@@ -413,7 +413,7 @@ export default function RankingNotCitedPage() {
               <li><strong>Bing Webmaster Tools:</strong> AI Performance, in public preview since February 10, 2026, shows total citations, average cited pages, grounding queries and page-level citations across Copilot, Bing's AI summaries and select partners (<Ext href={SRC.bing}>Bing Webmaster Blog</Ext>).</li>
               <li><strong>Prompt tracking across engines:</strong> Poliris AI Visibility runs your prompts on ChatGPT, Gemini, Perplexity, Claude, Grok, Google AI Mode and Google AI Overview per trading zone. Prompt Explorer shows each engine's answer, and Source Intelligence shows which sites it cited. You can <Link to={`/${lang}/visibility`}>see which prompts and engines mention you</Link>.</li>
             </ul>
-            {/* TODO: link "track whether AI cites you over time" to /en/blog/track-brand-in-ai-search once published */}
+            <p>For the full method, see <Link to={`/${lang}/blog/ai-visibility-tracking`}>AI visibility tracking, step by step</Link>.</p>
           </Section>
 
           <Section id="diagnostic" title="Ranking on Google but not cited by AI: a diagnostic you can run this week">

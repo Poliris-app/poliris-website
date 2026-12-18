@@ -476,6 +476,7 @@ export default function GeoToolsPage() {
             </div>
             <Shot file="ai-visibility-overview-2026-11-30.webp" width="1126" height="484" alt="Brand X in AI Visibility: 0/100; 2% of 52 answers cite its site; Selection is 51% of cited pages" caption="AI Visibility overview for the same run. Source intelligence breaks citations down by source type and page type. Site names are replaced with generic labels." />
             <p>The source view is where the next action comes from. In this run, pages Poliris classes as Selection, such as shortlists and comparisons, were 51% of the page types the models cited, which tells you the shortlists to get onto are as important as your own site. Our guide to <Link to={`/${lang}/docs/citations`}>finding the sources AI cites for your topic</Link> shows how to work through that list.</p>
+            <p>To start before you buy, see <Link to={`/${lang}/blog/ai-visibility-tracking`}>how to track AI visibility without a tool</Link>.</p>
           </Section>
 
           <Section id="how-to-choose" title="How do you choose a GEO tool?">

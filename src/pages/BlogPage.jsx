@@ -81,6 +81,12 @@ const COVERS = {
       fr: 'Cinq loupes en bois alignées, dont une à verre bleu légèrement à l’écart',
     },
   },
+  'ai-visibility-tracking': {
+    alt: {
+      en: 'A wooden pegboard laid out like a weekly log, with one row of blue pegs',
+      fr: 'Un tableau à chevilles en bois, tel un relevé hebdomadaire, avec une rangée de chevilles bleues',
+    },
+  },
 };
 
 // The post's cover image, or for a post without one, a flat ink panel with

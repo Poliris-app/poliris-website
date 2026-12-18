@@ -59,6 +59,7 @@ export const BLOG_POST_SLUGS = [
   'ai-content-optimization-brand-visibility',
   'ranking-on-google-but-not-cited-by-ai',
   'generative-engine-optimization-tools',
+  'ai-visibility-tracking',
 ];
 
 // Posts that exist in only some languages (no translation yet). Their other
