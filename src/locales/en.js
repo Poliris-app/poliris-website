@@ -1760,6 +1760,13 @@ export default {
         date: 'Dec 17, 2026', dateValue: '2026-12-17',
         slug: 'generative-engine-optimization-tools',
       },
+      {
+        id: 21, label: 'AI VISIBILITY', category: 'VISIBILITY',
+        title: 'AI Visibility Tracking: How to Track Your Brand in AI Search',
+        desc: 'AI visibility tracking, step by step: the prompts to run in ChatGPT, Gemini, Perplexity and AI Overviews, the metrics to log, and AI traffic in GA4.',
+        date: 'Dec 18, 2026', dateValue: '2026-12-18',
+        slug: 'ai-visibility-tracking',
+      },
     ],
     cta: {
       heading: 'Know where your brand stands on Google and in AI.',
