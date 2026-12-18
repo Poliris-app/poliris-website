@@ -205,6 +205,7 @@ export default function AiBrandVisibilityFrPage() {
               </table>
             </div>
             <p>Pour Google, deux sources se complètent. Le rapport Search Console sur les fonctionnalités d’IA générative montre comment <em>vos propres pages</em> apparaissent dans AI Overviews et AI Mode, mais pas vos concurrents ni les autres assistants. Un outil comme <Link to={`/${lang}/visibility`}>Poliris AI Visibility</Link> pose vos questions à ChatGPT, Gemini, Perplexity, Claude, Grok, Google AI Mode et Google AI Overview, et calcule ces indicateurs pour vous et vos concurrents. Pour les comparer à vos positions Google classiques sur les mêmes sujets, <Link to={`/${lang}/keywords`}>suivez vos positions Google</Link> en parallèle.</p>
+            <p>Pour la méthode complète, consultez notre <Link to={`/${lang}/blog/ai-visibility-tracking`}>guide pas à pas du suivi de la visibilité IA</Link>.</p>
           </section>
 
           {/* 04 */}

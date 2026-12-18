@@ -18,6 +18,7 @@ export const RELATED = {
     docs: ['ai-reputation', 'citations', 'glossary'],
     posts: [
       'ai-brand-visibility-strategies',
+      { slug: 'ai-visibility-tracking', anchor: { en: 'AI visibility tracking: a step-by-step guide', fr: 'Suivi de la visibilité IA : le guide pas à pas' } },
       { slug: 'ranking-on-google-but-not-cited-by-ai', anchor: { en: 'Why a page that ranks isn\'t cited by AI', fr: "Pourquoi une page bien classée n'est pas citée par l'IA" } },
       { slug: 'generative-engine-optimization-tools', anchor: { en: "Generative engine optimization tools: a buyer's guide", fr: 'Outils GEO : le guide pour bien choisir' } },
       'ai-content-optimization-brand-visibility',
@@ -111,5 +112,10 @@ export const RELATED = {
     product: 'visibility',
     docs: ['citations', 'ai-reputation'],
     posts: ['poliris-comparison', 'ranking-on-google-but-not-cited-by-ai', 'ai-brand-visibility-strategies'],
+  },
+  'blog/ai-visibility-tracking': {
+    product: 'visibility',
+    docs: ['ai-reputation', 'citations'],
+    posts: ['ai-brand-visibility-strategies', 'generative-engine-optimization-tools', 'ranking-on-google-but-not-cited-by-ai'],
   },
 };

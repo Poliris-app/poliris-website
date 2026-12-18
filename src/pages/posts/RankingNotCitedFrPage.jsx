@@ -416,6 +416,7 @@ export default function RankingNotCitedFrPage() {
               <li><strong>Bing Webmaster Tools&nbsp;:</strong> AI Performance, en préversion publique depuis le 10 février 2026, indique le total des citations, le nombre moyen de pages citées, les requêtes d'ancrage (grounding queries) et les citations page par page dans Copilot, les résumés IA de Bing et certains partenaires (<Ext href={SRC.bing}>Blog Bing Webmaster</Ext>).</li>
               <li><strong>Suivi des prompts sur plusieurs moteurs&nbsp;:</strong> Visibilité IA de Poliris lance vos prompts sur ChatGPT, Gemini, Perplexity, Claude, Grok, Google AI Mode et Google AI Overview, par zone commerciale. L'Explorateur de Prompts affiche la réponse de chaque moteur, et Intelligence des sources montre les sites qu'il a cités. Vous pouvez <Link to={`/${lang}/visibility`}>voir quels prompts et quels moteurs vous mentionnent</Link>.</li>
             </ul>
+            <p>Pour la méthode complète, voir le <Link to={`/${lang}/blog/ai-visibility-tracking`}>suivi de la visibilité IA, étape par étape</Link>.</p>
           </Section>
 
           <Section id="diagnostic" title="Positionné sur Google mais pas cité par l'IA : un diagnostic à faire cette semaine">
