@@ -8,16 +8,20 @@
     "lastmod": "2026-12-17"
   },
   "https://poliris.io/en/blog": {
-    "hash": "5ec898ada6cb9db1bd5cbc0d14ce2a85e0b259e303c94376d1fab79b2aa77372",
-    "lastmod": "2026-12-17"
+    "hash": "6d01e23784ce383e8fa0ea7af1e1532df0f54dcb384e89227fe92e080d56a309",
+    "lastmod": "2026-12-18"
   },
   "https://poliris.io/en/blog/ai-brand-visibility-strategies": {
-    "hash": "72d25f5528c25a1d2c8c19bfcee57d48bd826daedd58a3b72df59e4ce1922116",
+    "hash": "94684d154edab3de50a8468d6c5364c5ba036f3eb2359c0e62b23d72e9118de6",
     "lastmod": "2026-12-17"
   },
   "https://poliris.io/en/blog/ai-content-optimization-brand-visibility": {
     "hash": "07d19d38f40ec316b3a061423316845e74c5eaaae6bca36fd0bb535aa148d16f",
     "lastmod": "2026-12-15"
+  },
+  "https://poliris.io/en/blog/ai-visibility-tracking": {
+    "hash": "630e8a63ff8c39a95205014e51ae04ac87c5dd1ae8941d881e9a21897ea95b65",
+    "lastmod": "2026-12-18"
   },
   "https://poliris.io/en/blog/beyond-keywords-ai-content-generation": {
     "hash": "5b0a45466aedab2e27f8790e3ecf1588dd6201710d90e1bf8ad2a13baa405176",
@@ -36,7 +40,7 @@
     "lastmod": "2026-12-15"
   },
   "https://poliris.io/en/blog/generative-engine-optimization-tools": {
-    "hash": "4220dac2cd5355c27cda5de16a5ff3de38a48f3bbf7d5412e143b6172b04ebc7",
+    "hash": "5247edaa0f1ee830ded7afe4c182c33266f54f96f801c7487473c9986132d289",
     "lastmod": "2026-12-17"
   },
   "https://poliris.io/en/blog/poliris-comparison": {
@@ -44,7 +48,7 @@
     "lastmod": "2026-12-17"
   },
   "https://poliris.io/en/blog/ranking-on-google-but-not-cited-by-ai": {
-    "hash": "c9a7e8aab4630abc74d051c0051311c150847347ac29d47df8e00a04c9d7652a",
+    "hash": "ea29c14632f349be33b4309f4ac0ac3b7884c15b75e0d7057618abddb5fc5b95",
     "lastmod": "2026-12-17"
   },
   "https://poliris.io/en/blog/why-seo-is-the-cornerstone-of-geo-success": {
@@ -180,7 +184,7 @@
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/en/visibility": {
-    "hash": "349e81e54168235f0e7771c52dab5749b5f5e7d12a0705ba68adf8f9b1fa999c",
+    "hash": "67f2bc7e01bef6edfc2b90a2090004fe896efa387b9898d1d13b8f3242b72948",
     "lastmod": "2026-12-16"
   },
   "https://poliris.io/fr/": {
@@ -192,16 +196,20 @@
     "lastmod": "2026-12-17"
   },
   "https://poliris.io/fr/blog": {
-    "hash": "65cbefbff03785fca7fe1ade995fcb62766539b8d47dcba3d8a812de8f12ba9e",
-    "lastmod": "2026-12-17"
+    "hash": "cf29e206622917a781f5809469159cd65958f8138cb7ba0bb31a979e6c8150d7",
+    "lastmod": "2026-12-18"
   },
   "https://poliris.io/fr/blog/ai-brand-visibility-strategies": {
-    "hash": "ba4ce286cbea44cece53976abfd7da4706f2cd2c6111abb3446e988d90703312",
+    "hash": "074a8a5e7471fdffda0069bd552baf8f330a916b9ef8a4a026ea8d026e49b898",
     "lastmod": "2026-12-17"
   },
   "https://poliris.io/fr/blog/ai-content-optimization-brand-visibility": {
     "hash": "6b6635ce198f0592a59ad7197c5edaf6a8c0fb5a58564dccbd86709b5f3d3ecb",
     "lastmod": "2026-12-15"
+  },
+  "https://poliris.io/fr/blog/ai-visibility-tracking": {
+    "hash": "97d77f1ed2dc407a474e35524bc7993645f65118ea36f373e63d9bdd06448335",
+    "lastmod": "2026-12-18"
   },
   "https://poliris.io/fr/blog/beyond-keywords-ai-content-generation": {
     "hash": "af44f18a5cb67461b4c8841a84e99e2fda35ce1ceff7610b2327369e80ab36b0",
@@ -220,7 +228,7 @@
     "lastmod": "2026-12-15"
   },
   "https://poliris.io/fr/blog/generative-engine-optimization-tools": {
-    "hash": "eec08ba73593ff3a3b40163f9285a94861017b4474b67656f5ace32eef0c08b3",
+    "hash": "788e9b6625cfd4bcd11e0270dca44e5387abf0f6a462ab4bf94d49a240cd9d95",
     "lastmod": "2026-12-17"
   },
   "https://poliris.io/fr/blog/poliris-comparison": {
@@ -228,7 +236,7 @@
     "lastmod": "2026-12-17"
   },
   "https://poliris.io/fr/blog/ranking-on-google-but-not-cited-by-ai": {
-    "hash": "12efdab258a012abdc2c0665d0d5a47a52150373cd55cb4fbca71667b83cd80e",
+    "hash": "ced1c246ebbceaeee5b468cd67dec559834d9847d74ec5608645b41b0d4dd510",
     "lastmod": "2026-12-17"
   },
   "https://poliris.io/fr/blog/why-seo-is-the-cornerstone-of-geo-success": {
@@ -364,7 +372,7 @@
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/fr/visibility": {
-    "hash": "eca34a4aa62c0dd64dd7e5f2d3d8a4a1f20103607c48a3402958f5ec306833db",
+    "hash": "0d1e854b53c40ac62769b376a910566bb139afce5e412f82bb5b5127a882e125",
     "lastmod": "2026-12-17"
   }
 }
