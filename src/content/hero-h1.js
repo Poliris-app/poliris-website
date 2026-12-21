@@ -9,12 +9,14 @@ export const HERO_H1 = {
     'content-writing': { pre: 'The AI content writer', hl: 'built for your brand' },
     'technical-audit': { pre: 'A technical SEO audit', hl: 'built for the AI era' },
     demo: 'Book a demo: see how AI describes your brand',
+    sentiment: { pre: 'AI brand sentiment:', hl: 'see how AI describes you' },
   },
   fr: {
     faqs: 'FAQ Poliris : tarifs, crédits, GEO et visibilité IA',
     'content-writing': { pre: 'La rédaction IA', hl: 'pensée pour votre marque' },
     'technical-audit': { pre: "L'audit technique SEO", hl: "conçu pour l'ère de l'IA" },
     demo: "Démo Poliris : voyez comment l'IA vous décrit",
+    sentiment: { pre: 'Sentiment de marque IA :', hl: "ce que l'IA dit de vous" },
   },
 };
 

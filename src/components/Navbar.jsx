@@ -4,8 +4,9 @@ import { useLang } from '../contexts/LangContext';
 import { trackEvent } from '../lib/analytics';
 import { hasAccountCookie } from '../lib/hasAccountCookie';
 import { APP_URL } from '../lib/appUrl';
+import { pageLangs } from '../seo';
 
-const PRODUCT_HREFS = ['/visibility', '/sentiment', '/technical-audit', '/content-writing', '/keywords'];
+const PRODUCT_HREFS = ['/visibility', '/sentiment', '/technical-audit', '/content-writing', '/keywords', '/ads'];
 const RESOURCE_HREFS = ['/blog', '/faqs', '/glossary', '/docs'];
 
 const CHEVRON_DN = (
@@ -42,6 +43,10 @@ const PRODUCT_ICONS = [
   // Keywords: a search with a rising trend (Lucide "search" + "trending-up").
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="18" height="18" key="kw">
     <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="m7.5 13 2.5-2.5 2 2 3-3"/>
+  </svg>,
+  // Ads: a megaphone (Lucide "megaphone").
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="18" height="18" key="ads">
+    <path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/>
   </svg>,
 ];
 
@@ -99,9 +104,13 @@ export default function Navbar() {
   // are <a href> links in the prerendered HTML, so crawlers reach every FR
   // page from its EN twin and back (not only through hreflang and the
   // sitemap). A plain click still switches in place without a reload.
-  const langHref = (code) => `/${code}${path === '/' ? '/' : path}`;
+  // A post not translated yet (src/seo.js POST_LANGS) has no page in the
+  // other language: its option leads to that language's blog index.
+  const hasPage = (code) => pageLangs(path.slice(1)).includes(code);
+  const langHref = (code) => (hasPage(code) ? `/${code}${path === '/' ? '/' : path}` : `/${code}/blog`);
   const onLangClick = (e, code, close) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!hasPage(code)) return; // follow the link to the blog index
     e.preventDefault();
     switchLang(code);
     close();

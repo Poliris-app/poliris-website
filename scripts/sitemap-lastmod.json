@@ -1,55 +1,75 @@
 {
   "https://poliris.io/en/": {
-    "hash": "db9ade87b1f39bc67b182bb20f43d92ee5b8969d3bd5fe4a939239e333655ad5",
-    "lastmod": "2026-12-03"
+    "hash": "560aa58416a1eac497b784efa99f8ee15ebe311a03f6b0276d3602d936daf470",
+    "lastmod": "2026-12-17"
+  },
+  "https://poliris.io/en/ads": {
+    "hash": "7562e5e01c8e542e445d53616d265431687f9e8a297e4a9dca5d4b963a3bb243",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/en/blog": {
-    "hash": "82108c74a14ab6a1c03f7f2ef18ecf3059131b2df0a0b7c5e081d27fabf54b95",
-    "lastmod": "2026-12-09"
+    "hash": "6d01e23784ce383e8fa0ea7af1e1532df0f54dcb384e89227fe92e080d56a309",
+    "lastmod": "2026-12-18"
   },
   "https://poliris.io/en/blog/ai-brand-visibility-strategies": {
-    "hash": "fc4fea3def23ec0007cfc7ea7208a93163e6752017230b159770d7d804ee0dc6",
-    "lastmod": "2026-12-09"
+    "hash": "94684d154edab3de50a8468d6c5364c5ba036f3eb2359c0e62b23d72e9118de6",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/en/blog/ai-content-optimization-brand-visibility": {
-    "hash": "1073f9b4fa0e5b70d9371f89cd5e275a29eff67a030223fffcb321b6b390b2d2",
-    "lastmod": "2026-12-09"
+    "hash": "07d19d38f40ec316b3a061423316845e74c5eaaae6bca36fd0bb535aa148d16f",
+    "lastmod": "2026-12-15"
+  },
+  "https://poliris.io/en/blog/ai-visibility-tracking": {
+    "hash": "630e8a63ff8c39a95205014e51ae04ac87c5dd1ae8941d881e9a21897ea95b65",
+    "lastmod": "2026-12-18"
   },
   "https://poliris.io/en/blog/beyond-keywords-ai-content-generation": {
-    "hash": "130e573afbe2e2a266ff8daedcf4e2cb8fbd4d3eaeec0f41ee26ca95c8554d78",
-    "lastmod": "2026-12-09"
+    "hash": "5b0a45466aedab2e27f8790e3ecf1588dd6201710d90e1bf8ad2a13baa405176",
+    "lastmod": "2026-12-15"
   },
   "https://poliris.io/en/blog/blueprint-for-high-visibility-content": {
-    "hash": "b964483acd33cc53e5ff064b29420eb7cb34ccd389cf2497e278e703a4a9baeb",
-    "lastmod": "2026-12-09"
+    "hash": "d161532335dbfd84ceae25a7b38926c5e443c30f930f414a4d0ef8dbeef7f16c",
+    "lastmod": "2026-12-15"
   },
   "https://poliris.io/en/blog/death-of-traditional-search-geo-priority": {
-    "hash": "1bcb44549960f55bae00806ca6e3b54149b3ce8929be2af50b5666ead3649c23",
-    "lastmod": "2026-12-09"
+    "hash": "1e41828212c24cbc8a76cb02e5dd1b8a608dca3bfe9bbea9141fef44b210eb06",
+    "lastmod": "2026-12-15"
   },
   "https://poliris.io/en/blog/entity-based-seo": {
-    "hash": "73b2105ed595f7f6e8226e2239ffdaf1cdd4d0efb26004990926de1ceafdf2f0",
-    "lastmod": "2026-12-09"
+    "hash": "661e1b121c4eabc16681673b7d298bd8da06222f9c677c4a5b929c13598e1c3a",
+    "lastmod": "2026-12-15"
+  },
+  "https://poliris.io/en/blog/generative-engine-optimization-tools": {
+    "hash": "5247edaa0f1ee830ded7afe4c182c33266f54f96f801c7487473c9986132d289",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/en/blog/poliris-comparison": {
-    "hash": "8e74a494caf99f95397b4a35d077e6bf77065a0491d70a16fcdd8531ef77ef4e",
-    "lastmod": "2026-12-09"
+    "hash": "b537247e956abaa0ad18177ab26ab129b8b15e7ffd7fa8cad429ab82b27199ce",
+    "lastmod": "2026-12-17"
+  },
+  "https://poliris.io/en/blog/ranking-on-google-but-not-cited-by-ai": {
+    "hash": "ea29c14632f349be33b4309f4ac0ac3b7884c15b75e0d7057618abddb5fc5b95",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/en/blog/why-seo-is-the-cornerstone-of-geo-success": {
-    "hash": "c120144fabc2a351ff0a02e6cc116fc727f78634b36794a0876aaaca431f6a18",
-    "lastmod": "2026-12-09"
+    "hash": "cd161a4a662084850df3fcd579f60e51be6f0e47a540c06f9a547921be10efdd",
+    "lastmod": "2026-12-15"
   },
   "https://poliris.io/en/content-writing": {
-    "hash": "1418a83ff918fb647c099ebf69500d8f02bfa72b0c50742e14e0104e1e174eb7",
+    "hash": "8fea9af01117d42e2f32f491b4af4ebfee340e7e018927a4575e25c4fabbb9d6",
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/en/demo": {
-    "hash": "e06d6dbc9a5bec07a6a09c4edb1b0739f61251b27a482b08750fba53194abb0c",
+    "hash": "62e7b9a58b31f5b2e8ec5f7f5e2d5e5d77d00f41055481ad06e068fe45008c02",
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/en/docs": {
-    "hash": "bd40fffc7dce2abed29b5b8a11c37aad59309119e38919e9f8d0e1ca25b00e9e",
-    "lastmod": "2026-12-09"
+    "hash": "c1b414c30c61326792d2f81fdf42d9c8ea8d4fca83ea11a41aeb78e9143e53fa",
+    "lastmod": "2026-12-17"
+  },
+  "https://poliris.io/en/docs/ads": {
+    "hash": "5c13a5be583ead9d8e75cd5df216fbea28e4dc07794934846fc4cd98812c51d3",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/en/docs/ai-reputation": {
     "hash": "9deab11b95c5d5c416a3ca75efc4a31cf83a9d732bdfbd54894bfe448d4f101c",
@@ -64,8 +84,8 @@
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/en/docs/credits": {
-    "hash": "18cfc5f9eddb6ee423baadcd67066477be6d9ce937d44fa6634f552049083bd5",
-    "lastmod": "2026-12-09"
+    "hash": "65395e6d097647a4fe43d29c182af202a4410b603c390290fe40c790b1958dc7",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/en/docs/faq": {
     "hash": "084547cc6e1be6cd8141713fbdec0bc194e4bcd6d2d247d7572b768e4d74cdde",
@@ -88,8 +108,8 @@
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/en/docs/keywords": {
-    "hash": "04bc5d39466d2d2c181f7dd46e52ab7eaa3ebf892cf981e7dced994eda5b9925",
-    "lastmod": "2026-12-09"
+    "hash": "e5396e76a5af36fc4554de95df2e1853e9141868d3fa9eb0add43509dc867336",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/en/docs/poli-ai": {
     "hash": "6a8408fc1078a0b1bb711dc468246ab1354a4467554052e78a4940dd83bab576",
@@ -112,8 +132,8 @@
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/en/docs/technical-audit": {
-    "hash": "0d7c230cdadf741a6f4ad68215ec9d2d53e199d7a3a0521fcfe3d22c127fe90b",
-    "lastmod": "2026-12-09"
+    "hash": "f9ca794e1523b116deac8ecf09882531b085407ccc6b572ca22fbd299ca08959",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/en/docs/technical-fixes": {
     "hash": "b240779a9cbb74a15cabd3e16e3a52b6a5663542936beb4c67ed5682aacc6495",
@@ -124,20 +144,20 @@
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/en/docs/whats-new": {
-    "hash": "827644426e0dfb519a34d1235696e03a89331699a0181e40500bd1420f438e22",
-    "lastmod": "2026-12-09"
+    "hash": "19d27035f8741a6d7821e042c1b596ffc370aa7e61c0bdf009cb2545b2377e3c",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/en/faqs": {
-    "hash": "c885dfc0d692ae354d70d0ab7e5b77653e52f28676f6d0e56a1247b67dbd01ce",
+    "hash": "8733d5b190402b6ff745a5d4cb7c450e3afb17b3decb3d7ef75adbbc83022a85",
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/en/glossary": {
-    "hash": "1273cb61d50967ee86444a8bac750f1ae100b275b5174f291fa8e600b75cdb51",
+    "hash": "a7c0aae4b83033ac50c33f1ea8909b7781db4f9be99c23bf395240f94ee175a0",
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/en/keywords": {
-    "hash": "5add8bfb3d7e2c7cb5d41921f2e50dea501ab18ec7cb98811133b4cd42875852",
-    "lastmod": "2026-12-08"
+    "hash": "9ea58fcb6262dc6002c0604b6843ea8835bfc71e82a7eb23c124aff87b9868ca",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/en/mentions-legales": {
     "hash": "0d6803b7dcb6edea2a30dab4e0aebff24e481cb4d590820931d6b46d3b23d63f",
@@ -152,72 +172,92 @@
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/en/sentiment": {
-    "hash": "158ecfce252941110cbdf3f0010e29b4e1c72d8e82abae12a5db547b8dc64851",
-    "lastmod": "2026-12-09"
+    "hash": "66712204ef0c73bbd1ee8a1351908e200c4afab139b4e4013e03bf934c81d640",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/en/technical-audit": {
-    "hash": "ee24b1d42a89c90c117504286b55118a8c8e2f711d98f46a394fdf39d5089bb6",
-    "lastmod": "2026-12-09"
+    "hash": "feaddc440a4e978c2a1d18fade32068f47daad3d5267cd08475bdad7b283454f",
+    "lastmod": "2026-12-16"
   },
   "https://poliris.io/en/terms": {
     "hash": "92f03adaadc943812ff1e302e7de897c869d9283a99a26dcfd49e2b917a4dbad",
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/en/visibility": {
-    "hash": "bab80f2790d58b3f87f29fde1a2734f898f1cdcecb7b62dc300a3ed2319dfe5d",
-    "lastmod": "2026-12-09"
+    "hash": "67f2bc7e01bef6edfc2b90a2090004fe896efa387b9898d1d13b8f3242b72948",
+    "lastmod": "2026-12-16"
   },
   "https://poliris.io/fr/": {
-    "hash": "c14009b465eebd5f1cbd3a1ae5aed95c3b8f49f177bd476eb439b9c26ce5f7cd",
-    "lastmod": "2026-12-08"
+    "hash": "806f0985c48b21a34792eb6e193a603e4bf4fdfd4e405a51256535425bde1cac",
+    "lastmod": "2026-12-17"
+  },
+  "https://poliris.io/fr/ads": {
+    "hash": "728265148f5cffdf1d20beeae3b90ae08bb468720ba71db410b42955652b3e60",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/fr/blog": {
-    "hash": "57d6736837283aa7d29e5a8131df11be5131dc229c8dd4966fa2d7775bd45f44",
-    "lastmod": "2026-12-09"
+    "hash": "cf29e206622917a781f5809469159cd65958f8138cb7ba0bb31a979e6c8150d7",
+    "lastmod": "2026-12-18"
   },
   "https://poliris.io/fr/blog/ai-brand-visibility-strategies": {
-    "hash": "18a596d4363f1df1b24cc67b52860c7660bfaad1442e413d463974be00af5feb",
-    "lastmod": "2026-12-09"
+    "hash": "074a8a5e7471fdffda0069bd552baf8f330a916b9ef8a4a026ea8d026e49b898",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/fr/blog/ai-content-optimization-brand-visibility": {
-    "hash": "0b50a2e61c17b3705f8b6184e656c7bc3496d148fbf79fa5ae0513f763b28bcb",
-    "lastmod": "2026-12-09"
+    "hash": "6b6635ce198f0592a59ad7197c5edaf6a8c0fb5a58564dccbd86709b5f3d3ecb",
+    "lastmod": "2026-12-15"
+  },
+  "https://poliris.io/fr/blog/ai-visibility-tracking": {
+    "hash": "97d77f1ed2dc407a474e35524bc7993645f65118ea36f373e63d9bdd06448335",
+    "lastmod": "2026-12-18"
   },
   "https://poliris.io/fr/blog/beyond-keywords-ai-content-generation": {
-    "hash": "7c932cb3f57842cc279d81a16a78be9ad6d3144172f6e388033e9bea8f4b7df9",
-    "lastmod": "2026-12-09"
+    "hash": "af44f18a5cb67461b4c8841a84e99e2fda35ce1ceff7610b2327369e80ab36b0",
+    "lastmod": "2026-12-15"
   },
   "https://poliris.io/fr/blog/blueprint-for-high-visibility-content": {
-    "hash": "1ac9f79e83e7ed697fd7119c794d9bebb6cb8ec67f1014626abd51c80f52992a",
-    "lastmod": "2026-12-09"
+    "hash": "e2daeb33b7ba98f6b5c8dfa86ce1a0272290f8a0b333e77a6328bfeaaaa25f51",
+    "lastmod": "2026-12-15"
   },
   "https://poliris.io/fr/blog/death-of-traditional-search-geo-priority": {
-    "hash": "5cb7fff28210dbf1b5ca8e9b226d0a3b976a1f7209750d5a6b7488f11e67fbfb",
-    "lastmod": "2026-12-09"
+    "hash": "f908125e63edbaa8c1b90f844c2ecfd4f602ec2efafe1885a61409f754ae04c8",
+    "lastmod": "2026-12-15"
   },
   "https://poliris.io/fr/blog/entity-based-seo": {
-    "hash": "c628442574d6863b7f92371ed09f7696f159cd4f81e857854e4a2a7f64055516",
-    "lastmod": "2026-12-09"
+    "hash": "5d8ac5a6f67e37ebcaf84ca5d4e5b8c7fa089514d2bdfe3b224d1b1d71339756",
+    "lastmod": "2026-12-15"
+  },
+  "https://poliris.io/fr/blog/generative-engine-optimization-tools": {
+    "hash": "788e9b6625cfd4bcd11e0270dca44e5387abf0f6a462ab4bf94d49a240cd9d95",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/fr/blog/poliris-comparison": {
-    "hash": "ed24e0412c33eea0de41b8e911bde3b0a00b1974a9c8f50043c9a27b6fd599dc",
-    "lastmod": "2026-12-09"
+    "hash": "8430e42d1a62d6a7567507f1d863ba3bdfc400c5ab9efa31cb9d532bb9a8d532",
+    "lastmod": "2026-12-17"
+  },
+  "https://poliris.io/fr/blog/ranking-on-google-but-not-cited-by-ai": {
+    "hash": "ced1c246ebbceaeee5b468cd67dec559834d9847d74ec5608645b41b0d4dd510",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/fr/blog/why-seo-is-the-cornerstone-of-geo-success": {
-    "hash": "f06c4bde9e855166726e5426bfc70e961f6ef2609af9d354beabdc2459456118",
-    "lastmod": "2026-12-09"
+    "hash": "715904dfc650c9d611aeef550564a3560229cb8bb08a1766df342f581fe093cb",
+    "lastmod": "2026-12-15"
   },
   "https://poliris.io/fr/content-writing": {
-    "hash": "337f2104a356cf4e814a87d0b7cdf257657c565eee67c1a0a23242e2fc9ba910",
+    "hash": "c82772f42546ee1ad6b9b2af80c0fa3dc95db371f221b690b06719c83f87f86c",
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/fr/demo": {
-    "hash": "d4a020f36f71ba1988d8bda293a5931d0b27235e06c9a377b3dd7fe8eb60ac46",
+    "hash": "7a10e0953d5bd8c7fb2aedd1a0898e6e6562d6fef90d9f6fe34c11f17cf83368",
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/fr/docs": {
-    "hash": "58e4c284e99f531114e73569e3140b895a8ea116841a4c8136f20b26da170945",
-    "lastmod": "2026-12-09"
+    "hash": "935099bae9022f0a136dd28dba7dd4997fa44a3f7bd85bcda2ceb734942c48fb",
+    "lastmod": "2026-12-17"
+  },
+  "https://poliris.io/fr/docs/ads": {
+    "hash": "2e487683bf381f7ac88969917a3d9fcb017a21ded3d5f2c8e43c111c1bf6d260",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/fr/docs/ai-reputation": {
     "hash": "2c0037b731fef5c67e2879f264bbf2145929c93737982836c750b5996558ad00",
@@ -232,8 +272,8 @@
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/fr/docs/credits": {
-    "hash": "a6edd4b4c202b8b92d655d13f1887598b8afe319a23ce79785f774c5b61553d2",
-    "lastmod": "2026-12-09"
+    "hash": "325585022d475670f7d1c6c3cc3705ea2b5309284e575125217a42ecfea63198",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/fr/docs/faq": {
     "hash": "70b71b542738bd5d21e272cf27f3c439b0c772f33b7f60440455a0c7cb1ffd69",
@@ -256,8 +296,8 @@
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/fr/docs/keywords": {
-    "hash": "ab9ce41425c39afe0dbac9cc752ea40923bdb2dd2d37fe6edefdf0233ceacf0e",
-    "lastmod": "2026-12-09"
+    "hash": "8ef7cf6a83248bcbbd0cb009137932ef30f811d0445edc1b71aa8d7d6916417b",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/fr/docs/poli-ai": {
     "hash": "2c3e5bb13be8e7f3b83cd6cb6b50e1abf5cc5352cf5aab2573ce44f1e17103f4",
@@ -280,8 +320,8 @@
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/fr/docs/technical-audit": {
-    "hash": "6d52fdcf5760459b42350e2ede29bdf6d3408382d0ca71437ff7ea974c911947",
-    "lastmod": "2026-12-09"
+    "hash": "f5b4b7af8143f07a5811f01898d285a6282b1b42c711266b08a329266a1fa6ba",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/fr/docs/technical-fixes": {
     "hash": "22728a906e5a4f91ee88bc232f20073a01ac70dbabb749d6b35a04bec4159557",
@@ -292,20 +332,20 @@
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/fr/docs/whats-new": {
-    "hash": "579512e57ebfc25feac55baeaddda5c18a5cf168cafabb951b40729d6e906f6e",
-    "lastmod": "2026-12-09"
+    "hash": "9e0e609412c8877018d0f451126d39b45c73c578069907b96bb3dfec0e0e30fc",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/fr/faqs": {
-    "hash": "1a6d70b9b62c63c55229ef60f2f863e46d72cc87e8b998e161789a6183eb43a8",
+    "hash": "ec8c670870780a70ab72a038cc3a4d0a1f9be86dc06ac8bbcd279890b45a83ed",
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/fr/glossary": {
-    "hash": "c0652830e5fa7b169f2c59e35751a2791030c077e1a0aadcf298f0bb88703850",
+    "hash": "e2c5e86a659d06abeb7def22ebfcd7eb80d8d1f9cf331d9691e78118fd6e9cdd",
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/fr/keywords": {
-    "hash": "208e49d7ca006b837668f0d641e5f564dd110031a5118a27da42fadd43f85eaa",
-    "lastmod": "2026-12-08"
+    "hash": "bb2884bacca020102f1cd43de6ff4c20d86a2832b9b16683c997a47e3d7cbd5e",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/fr/mentions-legales": {
     "hash": "e3f6f71460755c7af7d2c8bb5b5d2855190300e0569043e5e67caab13c774911",
@@ -320,19 +360,19 @@
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/fr/sentiment": {
-    "hash": "38c805f269f21c4e3a41061e268e4c22a0b8e278f39f7961f7557077795efb55",
-    "lastmod": "2026-12-09"
+    "hash": "f33f20106e07d3a216c5d84855348889b4725f82f58bc81488dcdd0b89838b2a",
+    "lastmod": "2026-12-17"
   },
   "https://poliris.io/fr/technical-audit": {
-    "hash": "781ccc36de42d3549acdeac52cd6cb1a4c8388227f2ae88ff17b7bef76c4adb0",
-    "lastmod": "2026-12-09"
+    "hash": "89229600e9ecd5666dc0a7a402aae00d640e61caaea9aae583ae49fbf605a0c1",
+    "lastmod": "2026-12-16"
   },
   "https://poliris.io/fr/terms": {
     "hash": "da27190d0d0d4fb45f6d455f6e7a9680b4747dcb04680e81903a2d24ae058c39",
     "lastmod": "2026-12-09"
   },
   "https://poliris.io/fr/visibility": {
-    "hash": "ce53fa6858ea243a7e940e961d87df4aed29a8db58aef18d794f6e4d30410bab",
-    "lastmod": "2026-12-09"
+    "hash": "0d1e854b53c40ac62769b376a910566bb139afce5e412f82bb5b5127a882e125",
+    "lastmod": "2026-12-17"
   }
 }

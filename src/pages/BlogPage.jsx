@@ -9,93 +9,24 @@ import useReveal from '../hooks/useReveal';
 import { useLang } from '../contexts/LangContext';
 import { withBlogCards } from '../content/blog-cards';
 import HubIntro from '../components/HubIntro';
+import BlogCover from '../components/BlogCover';
+import { BLOG_COVERS } from '../content/blog-covers';
 import '../blog.css';
 
-// Cover images, by post slug. Files live in public/Blogs/covers as
-// <slug>-640.webp and <slug>-1100.webp, cut from the 1280x720 sources in
-// public/Blogs (all 16:9, so 640x360 and 1100x619). `pos` is an optional
-// crop focus inside the 16:10 card frame.
-// Not in the locale files on purpose: an image is not a translation, and
-// Tolgee merges blog.posts by index.
-const COVERS = {
-  'why-seo-is-the-cornerstone-of-geo-success': {
-    alt: {
-      en: 'Three stone blocks stacked into a stepped foundation under a clear sky',
-      fr: 'Trois blocs de pierre empilés en fondation à degrés sous un ciel clair',
-    },
-  },
-  'beyond-keywords-ai-content-generation': {
-    alt: {
-      en: 'Scattered letter tiles beside a closed leather-bound book',
-      fr: 'Des lettres en bois éparpillées à côté d’un livre relié en cuir',
-    },
-  },
-  'blueprint-for-high-visibility-content': {
-    alt: {
-      en: 'Neatly layered sheets of cream and blue paper',
-      fr: 'Des feuilles de papier crème et bleues superposées avec soin',
-    },
-  },
-  'death-of-traditional-search-geo-priority': {
-    pos: '85% 50%',
-    alt: {
-      en: 'An old card catalog drawer pulled open in the dark',
-      fr: 'Un vieux tiroir de fichier bibliothécaire ouvert dans la pénombre',
-    },
-  },
-  'entity-based-seo': {
-    alt: {
-      en: 'A ball-and-stick model of linked nodes with one blue node at its center',
-      fr: 'Un modèle de nœuds reliés par des tiges, avec un nœud bleu au centre',
-    },
-  },
-  'ai-brand-visibility-strategies': {
-    pos: '70% 50%',
-    alt: {
-      en: 'Warm light spilling across the floor from an open doorway',
-      fr: 'Une lumière chaude qui se répand au sol depuis une porte ouverte',
-    },
-  },
-  'poliris-comparison': {
-    alt: {
-      en: 'Calipers, rulers, a protractor and other measuring tools laid side by side',
-      fr: 'Pieds à coulisse, règles, rapporteur et autres outils de mesure alignés',
-    },
-  },
-  'ai-content-optimization-brand-visibility': {
-    alt: {
-      en: 'A grid of dark cubes with one cube glowing white',
-      fr: 'Une grille de cubes sombres dont un seul brille en blanc',
-    },
-  },
-};
-
-// The post's cover image, or for a post without one, a flat ink panel with
-// its topic. `lead` is the large lead story at the top (loaded eagerly).
-function Cover({ post, lang, lead = false }) {
-  const c = COVERS[post.slug];
-  const base = `/Blogs/covers/${post.slug}`;
+// The post's illustrated cover (components/BlogCover.jsx), with its motif
+// and short headline from content/blog-covers.js. A post with no entry
+// there still gets one: the default drawing, its label as the headline.
+// `tint` alternates wash and ice across the grid; the lead story is deep.
+function Cover({ post, lang, tint = 'wash', lead = false }) {
+  const c = BLOG_COVERS[post.slug];
   return (
-    <div className={`blog-cover${lead ? ' blog-cover--lead' : ''}${c ? '' : ' blog-cover--plain'}`}>
-      {c ? (
-        <>
-          <img
-            src={`${base}-640.webp`}
-            srcSet={`${base}-640.webp 640w, ${base}-1100.webp 1100w`}
-            sizes={lead ? '(max-width: 880px) 100vw, 600px' : '(max-width: 560px) 100vw, (max-width: 880px) 50vw, 340px'}
-            width="640"
-            height="360"
-            alt={c.alt[lang] ?? c.alt.en}
-            loading={lead ? 'eager' : 'lazy'}
-            decoding="async"
-            style={c.pos ? { objectPosition: c.pos } : undefined}
-          />
-          <span className="blog-cover-tag">{post.label}</span>
-        </>
-      ) : (
-        <span className="blog-cover-label">{post.label}</span>
-      )}
-    </div>
+    <BlogCover
+      motif={c?.motif}
+      tint={tint}
+      eyebrow={post.label}
+      headline={c ? (c.headline[lang] ?? c.headline.en) : post.label}
+      lead={lead}
+    />
   );
 }
 
@@ -124,13 +55,12 @@ export default function BlogPage() {
   });
 
   // One post leads, large, when the full list is shown: one marked
-  // `featured` if any, else the newest post that has a cover image (a lead
-  // without a picture is a big empty panel), else the newest. The rest stay
+  // `featured` if any, else the newest. The rest stay
   // in date order below. While filtering or searching, every match is a
   // plain card.
   const showFeatured = filterIdx === 0 && !search && filtered.length > 0;
   const featured = showFeatured
-    ? filtered.find(p => p.featured) ?? filtered.find(p => COVERS[p.slug]) ?? filtered[0]
+    ? filtered.find(p => p.featured) ?? filtered[0]
     : null;
   const grid = featured ? filtered.filter(p => p !== featured) : filtered;
   const postUrl = (p) => (p.slug ? `/${lang}/blog/${p.slug}` : '#');
@@ -182,10 +112,10 @@ export default function BlogPage() {
             {/* Lead story: the newest post */}
             {featured && (
               <Link key={`lead-${filterIdx}`} to={postUrl(featured)} className="blog-featured">
-                <Cover post={featured} lang={lang} lead />
+                <Cover post={featured} lang={lang} tint="deep" lead />
                 <div className="blog-featured-body">
                   <p className="blog-kicker">
-                    <span className="blog-kicker-topic">{featured.label}</span>
+                    <span className="blog-tag">{featured.label}</span>
                     <time dateTime={featured.dateValue}>{featured.date}</time>
                   </p>
                   <h2 className="blog-featured-title">{featured.title}</h2>
@@ -201,9 +131,9 @@ export default function BlogPage() {
                 {/* Keyed on the category so a filter change replays the entrance. */}
                 {grid.map((post, i) => (
                   <Link key={post.id} to={postUrl(post)} className="blog-card" style={{ '--i': Math.min(i, 8) }}>
-                    <Cover post={post} lang={lang} />
+                    <Cover post={post} lang={lang} tint={i % 2 ? 'ice' : 'wash'} />
                     <div className="blog-card-body">
-                      <time className="blog-card-date" dateTime={post.dateValue}>{post.date}</time>
+                      <span className="blog-tag">{post.label}</span>
                       {/* h2, not h3: each card is a top-level item of the
                           list under the page's h1. As an h3 the page ran
                           h1 -> h3 with no h2 between them, which is the
@@ -211,7 +141,7 @@ export default function BlogPage() {
                           class, so this changes the outline only. */}
                       <h2 className="blog-card-title">{post.title}</h2>
                       <p className="blog-card-desc">{post.desc}</p>
-                      <span className="blog-read blog-read--card">{t('blog.readArticle')}</span>
+                      <time className="blog-card-date" dateTime={post.dateValue}>{post.date}</time>
                     </div>
                   </Link>
                 ))}

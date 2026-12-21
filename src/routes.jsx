@@ -7,6 +7,7 @@ import VisibilityPage from './pages/VisibilityPage';
 import SentimentPage from './pages/SentimentPage';
 import ContentWritingPage from './pages/ContentWritingPage';
 import TechnicalAuditPage from './pages/TechnicalAuditPage';
+import AdsPage from './pages/AdsPage';
 import BlogPage from './pages/BlogPage';
 import BlogPostPage from './pages/BlogPostPage';
 import FaqsPage from './pages/FaqsPage';
@@ -40,6 +41,7 @@ export const routes = [
       { path: 'content-writing', element: <ContentWritingPage /> },
       { path: 'technical-audit', element: <TechnicalAuditPage /> },
       { path: 'keywords', lazy: () => import('./pages/KeywordsPage').then((m) => ({ Component: m.default })) },
+      { path: 'ads', element: <AdsPage /> },
       { path: 'blog', element: <BlogPage /> },
       { path: 'blog/:slug', element: <BlogPostPage /> },
       { path: 'faqs', element: <FaqsPage /> },

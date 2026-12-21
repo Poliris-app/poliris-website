@@ -12,7 +12,7 @@ export default {
 
   seo: {
     title: 'Poliris vs Semrush, Ahrefs et outils IA : prix et fonctions',
-    description: 'Poliris face à 18 outils SEO et GEO, fonction par fonction : audit technique, mots-clés, liens, contenus et 10 moteurs IA. Prix publics d’octobre 2026.',
+    description: 'Poliris face à 19 outils SEO et GEO, fonction par fonction : audit technique, mots-clés, liens, contenus et visibilité IA. Prix publics d’octobre 2026.',
   },
 
   ui: {
@@ -54,7 +54,7 @@ export default {
       { k: 'Audit technique', v: '150+', l: 'contrôles par page, pour Google et les robots des IA' },
       { k: 'Mots-clés Google', v: '8 Md+', l: 'mots-clés, avec volume et difficulté' },
       { k: 'Liens', v: '330 000+', l: 'sites où publier un article sponsorisé, prix comparés' },
-      { k: 'Visibilité IA', v: '10', l: 'moteurs IA suivis dans toutes les offres' },
+      { k: 'Visibilité IA', v: '9+', l: 'moteurs IA suivis dans toutes les offres' },
     ],
   },
 
@@ -84,7 +84,7 @@ export default {
           { label: 'Liens à obtenir sur les sites cités par les IA', cells: ['y', ['p', 'AI PR, 149 $'], 'p', 'y', 'n', 'n', 'p', 'y', 'p'] },
           { label: 'Prix des articles sponsorisés comparés', cells: [['y', '330 000+ sites'], 'n', 'n', 'p', 'n', 'n', 'n', ['y', 'achat hors outil'], 'n'] },
           { group: 'Visibilité dans les IA' },
-          { label: 'Moteurs IA suivis', cells: ['10', { t: '4+', s: 'option 99 $' }, { t: '7', s: 'dès Lite' }, { t: '3', s: 'dès Growth' }, 'n', "jusqu'à 9", '3 au choix', '7', { t: '4', s: '+3 en option' }] },
+          { label: 'Moteurs IA suivis', cells: ['9+', { t: '4+', s: 'option 99 $' }, { t: '7', s: 'dès Lite' }, { t: '3', s: 'dès Growth' }, 'n', "jusqu'à 9", '3 au choix', '7', { t: '4', s: '+3 en option' }] },
           { label: 'Sentiment de la marque', cells: ['y', 'p', 'n', 'p', 'n', 'y', 'y', 'y', 'y'] },
           { label: 'Sources citées par les IA', cells: ['y', 'p', 'p', 'p', 'n', 'y', 'y', 'y', 'y'] },
           { group: "Contenus et plan d'action" },
@@ -128,7 +128,7 @@ export default {
         modules: [
           ['Audit technique', '150+ contrôles'],
           ['Mots-clés Google', '8 Md+ mots-clés'],
-          ['Visibilité IA', '10 moteurs'],
+          ['Visibilité IA', '9+ moteurs'],
           ['Liens et citations', '330 000+ sites'],
           ['Contenus', 'rédigés par Kate'],
           ["Plan d'action", 'semaine par semaine'],
@@ -252,14 +252,14 @@ export default {
       nav: 'Visibilité IA',
       eyebrow: 'Visibilité dans les IA',
       title: 'Visibilité IA : Poliris face à Peec AI, Profound, Qwairy, Otterly.AI et Semrush',
-      lede: "Poliris suit les dix moteurs ci-dessous dans toutes ses offres payantes, sans supplément par moteur ni par utilisateur. Il y ajoute le suivi des positions Google, l'audit du site et la mise en ligne des corrections.",
-      engines: ['ChatGPT', 'Gemini', 'Perplexity', 'Claude', 'Microsoft Copilot', 'Grok', 'Mistral', 'DeepSeek', 'Google AI Overviews', 'Google AI Mode'],
+      lede: "Poliris suit 9+ moteurs, dont ceux ci-dessous, dans toutes ses offres payantes, sans supplément par moteur ni par utilisateur. Il y ajoute le suivi des positions Google, l'audit du site et la mise en ligne des corrections.",
+      engines: ['ChatGPT', 'Gemini', 'Perplexity', 'Claude', 'Grok', 'Mistral', 'DeepSeek', 'Google AI Overviews', 'Google AI Mode'],
       tableLabel: 'Visibilité dans les IA : comparaison',
       table: {
         corner: 'Critère',
         cols: [P, 'Peec AI', 'Profound', 'Qwairy', 'Otterly.AI', 'Semrush'],
         rows: [
-          { label: 'Moteurs IA suivis', cells: ['10', '3 au choix', "jusqu'à 9", '7', { t: '4', s: '+3 en option' }, '4+'] },
+          { label: 'Moteurs IA suivis', cells: ['9+', '3 au choix', "jusqu'à 9", '7', { t: '4', s: '+3 en option' }, '4+'] },
           { label: 'Prix mensuel', cells: ['29 $', '95 $', 'Sur devis', '79 €', '29 $', { t: '99 $', s: 'module IA' }] },
           { label: 'Volume inclus', cells: [{ t: '300', s: 'réponses' }, { t: '≈ 4 500', s: 'réponses' }, 'd', { t: '2 500', s: 'crédits' }, { t: '≈ 1 800', s: 'réponses' }, { t: '25', s: 'questions' }] },
           { label: 'Positions Google dans le même outil', cells: ['y', 'n', 'n', 'n', 'n', 'y'] },
@@ -326,9 +326,9 @@ export default {
       },
       plans: [
         { name: 'Gratuit', price: '0 $', items: ['10 questions', '2 moteurs IA'] },
-        { name: 'Starter', price: '29 $', per: 'par mois', items: ['100 questions', '300 réponses IA', '10 moteurs IA'] },
-        { name: 'Growth', price: '99 $', per: 'par mois', items: ['500 questions', '1 500 réponses IA', '10 moteurs IA'], hl: true },
-        { name: 'Pro', price: '189 $', per: 'par mois', items: ['1 000 questions', '3 000 réponses IA', '10 moteurs IA'] },
+        { name: 'Starter', price: '29 $', per: 'par mois', items: ['100 questions', '300 réponses IA', '9+ moteurs IA'] },
+        { name: 'Growth', price: '99 $', per: 'par mois', items: ['500 questions', '1 500 réponses IA', '9+ moteurs IA'], hl: true },
+        { name: 'Pro', price: '189 $', per: 'par mois', items: ['1 000 questions', '3 000 réponses IA', '9+ moteurs IA'] },
       ],
       fine: "Chaque offre payante de Poliris inclut toutes les fonctionnalités, à l'exception de la marque blanche pour agences, avec un nombre illimité d'utilisateurs. Les volumes diffèrent : les suites disposent de bases de mots-clés et de liens plus vastes, et plusieurs outils de suivi IA incluent davantage de réponses par dollar.",
     },
@@ -418,9 +418,9 @@ export default {
     items: [
       { q: 'Poliris peut-il remplacer Screaming Frog ?', a: "Pour auditer et corriger un site, oui. Poliris explore l'ensemble du site, contrôle son accessibilité pour Google et pour les robots des IA, priorise les anomalies et met les corrections en ligne, ce que Screaming Frog ne fait pas. Pour explorer plusieurs millions de pages ou réaliser des extractions sur mesure, Screaming Frog reste un complément utile." },
       { q: 'Poliris peut-il remplacer Semrush ou Ahrefs ?', a: "Pour réunir mots-clés, positions, liens et visibilité dans les IA, oui. Poliris y ajoute la mise en ligne des corrections et un plan d'action qui couvre la technique, les contenus et les liens. Pour analyser un profil de liens entrants en profondeur, Semrush et Ahrefs restent des compléments utiles." },
-      { q: 'Poliris est-il un outil de suivi IA comme Peec AI ou Profound ?', a: "Oui, et il va plus loin. Poliris suit 10 moteurs IA à partir de questions tirées de vos offres, mesure le sentiment par critère d'achat et identifie les sources citées. Il agit ensuite sur ces résultats avec l'audit, les corrections, les contenus, les liens et le plan d'action." },
+      { q: 'Poliris est-il un outil de suivi IA comme Peec AI ou Profound ?', a: "Oui, et il va plus loin. Poliris suit 9+ moteurs IA à partir de questions tirées de vos offres, mesure le sentiment par critère d'achat et identifie les sources citées. Il agit ensuite sur ces résultats avec l'audit, les corrections, les contenus, les liens et le plan d'action." },
       { q: "Qu'apporte Poli AI par rapport à une IA généraliste ?", a: "Poli AI et ses six agents travaillent dans Poliris, sur un même jeu de données et selon la même méthode : audit, positions, réponses des IA, liens et contenus. Une IA généraliste, ou connectée à plusieurs outils séparés, n'accède qu'à une partie de ces données." },
-      { q: 'Quels moteurs IA Poliris suit-il ?', a: 'ChatGPT, Gemini, Perplexity, Claude, Microsoft Copilot, Grok, Mistral, DeepSeek, Google AI Overviews et Google AI Mode, dans toutes les offres payantes.' },
+      { q: 'Quels moteurs IA Poliris suit-il ?', a: 'ChatGPT, Gemini, Perplexity, Claude, Grok, Mistral, DeepSeek, Google AI Overviews et Google AI Mode, dans toutes les offres payantes.' },
       { q: 'Poliris convient-il aux agences ?', a: "Oui. La marque blanche couvre toute la plateforme, sur le domaine de l'agence, avec un nombre illimité d'utilisateurs et un espace par client. Le pack agence coûte 69 $ par mois." },
       { q: 'Existe-t-il une offre gratuite ?', a: "Oui. L'offre gratuite permet de suivre 10 questions sur deux moteurs IA." },
       { q: 'Ce comparatif favorise-t-il Poliris ?', a: "Ce comparatif est rédigé par Poliris, qui a retenu les critères qu'il juge importants, comme tout éditeur sur ses pages comparatives. Chaque donnée concurrente provient des pages publiques de l'éditeur concerné, listées dans les sources. Chaque section précise aussi les points sur lesquels d'autres outils vont plus loin. Pour toute demande de correction : contact@poliris.io." },

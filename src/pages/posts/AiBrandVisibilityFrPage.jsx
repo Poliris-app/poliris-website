@@ -11,6 +11,8 @@ import PostUpdated from '../../components/PostUpdated';
 const SECTIONS = [
   { id: 's-strategies',  label: 'Des stratégies qui fonctionnent' },
   { id: 's-what-is',     label: "Qu'est-ce que la visibilité de marque IA ?" },
+  { id: 's-measure',     label: 'Suivre sa marque dans l’IA et AI Mode' },
+  { id: 's-compare',     label: 'Se comparer aux concurrents' },
   { id: 's-how-ai',      label: "Comment l'IA renforce la visibilité" },
   { id: 's-behavior',    label: 'Comportement client & stratégie de marque' },
   { id: 's-monitoring',  label: 'Surveillance en temps réel' },
@@ -21,12 +23,20 @@ const SECTIONS = [
 
 const FAQ_ITEMS = [
   {
+    q: 'Comment suivre la présence de ma marque dans Google AI Mode ?',
+    a: <p>Posez à AI Mode les questions que vos acheteurs se posent, dans leur pays, et notez à chaque fois si votre marque est citée, à quelle place et quelles pages sont en source. Relancez les mêmes questions chaque semaine ou chaque mois. Le rapport Search Console sur l’IA générative montre vos propres pages dans AI Overviews et AI Mode&nbsp;; un outil de suivi ajoute vos concurrents et les autres assistants IA.</p>,
+  },
+  {
+    q: 'Quels signaux hors site influencent la visibilité d’une marque dans les IA génératives ?',
+    a: <p>Les mentions dans la presse et les sites spécialisés, la présence dans les comparatifs et les annuaires, les avis clients et la cohérence du nom, de la description et des liens de votre marque sur le web. Les IA citent ces pages tierces autant que votre site&nbsp;: y figurer augmente vos chances d’être recommandé.</p>,
+  },
+  {
     q: "En quoi la visibilité de marque IA diffère-t-elle de l'approche habituelle ?",
     a: <p><strong>Réponse courte :</strong> la visibilité de marque IA anticipe les décisions et vérifications spécifiques décrites ci-dessus, de sorte que le résultat est reproductible plutôt que ponctuel. La différence se voit surtout sur les étapes que les équipes sautent.</p>,
   },
   {
     q: 'En combien de temps les résultats apparaissent-ils après la mise en place ?',
-    a: <p><strong>Réponse courte :</strong> attendez-vous à un premier signal de la visibilité de marque IA dès les premiers cycles, puis à des gains cumulatifs par la suite, puisque chaque étape est mesurée plutôt que supposée. Précipiter la mise en place retarde le retour sur investissement.</p>,
+    a: <p>Votre première analyse AI Visibility vous donne un point de référence dès qu'elle est terminée. OpenAI et Perplexity indiquent que leurs robots prennent en compte une modification du robots.txt dans un délai d'environ 24&nbsp;heures. Le délai avant que les réponses évoluent dépend ensuite du moteur et du prompt. Relancez donc les mêmes prompts à intervalle fixe pour comparer ce qui est comparable.</p>,
   },
   {
     q: 'Que faut-il avoir en place avant de commencer ?',
@@ -164,9 +174,59 @@ export default function AiBrandVisibilityFrPage() {
           </section>
 
           {/* 03 */}
-          <section className="bp-section" id="s-how-ai" style={{ scrollMarginTop: '90px' }}>
+          <section className="bp-section" id="s-measure" style={{ scrollMarginTop: '90px' }}>
             <div className="bp-section-header">
               <span className="bp-num">03</span>
+              <h2>Comment suivre et mesurer la présence de votre marque dans l’IA et Google AI Mode&nbsp;?</h2>
+            </div>
+            <p><strong>Pour suivre la présence de votre marque dans l’IA, posez régulièrement les mêmes questions d’acheteurs à ChatGPT, Gemini, Perplexity et Google AI Mode, puis notez si votre marque est mentionnée, à quelle place, avec quel ton et quelles sources sont citées.</strong> Une seule réponse ne prouve rien&nbsp;: c’est la répétition des mêmes prompts, dans le même pays, qui transforme des réponses variables en mesure fiable.</p>
+            <ol className="bp-steps">
+              <li><strong>Listez 10 à 20 questions d’acheteurs.</strong> Formulez-les comme vos clients&nbsp;: «&nbsp;meilleur outil pour…&nbsp;», «&nbsp;alternative à…&nbsp;», «&nbsp;comment choisir…&nbsp;». Évitez les questions qui contiennent déjà votre nom de marque.</li>
+              <li><strong>Interrogez chaque moteur.</strong> ChatGPT, Gemini, Perplexity, Claude, Google AI Overviews et Google AI Mode ne donnent pas les mêmes réponses&nbsp;: suivez au minimum ceux que votre marché utilise.</li>
+              <li><strong>Notez cinq éléments par réponse.</strong> Mention ou non, position dans la réponse, ton (positif, neutre, négatif), sources citées, concurrents nommés.</li>
+              <li><strong>Relancez à intervalle fixe.</strong> Chaque semaine ou chaque mois, avec les mêmes prompts et le même pays, pour comparer ce qui est comparable.</li>
+            </ol>
+            <div className="bp-table-wrap">
+              <table className="bp-table">
+                <thead>
+                  <tr>
+                    <th>Indicateur</th>
+                    <th>Ce qu’il mesure</th>
+                    <th>Comment le calculer</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Taux de mention</strong></td><td>La notoriété de votre marque dans les réponses IA</td><td>Réponses qui citent la marque ÷ réponses analysées</td></tr>
+                  <tr><td><strong>Part de voix</strong></td><td>Votre exposition face aux concurrents</td><td>Vos mentions ÷ mentions de toutes les marques suivies</td></tr>
+                  <tr><td><strong>Position moyenne</strong></td><td>Votre place dans les listes recommandées</td><td>Rang moyen de la marque quand elle apparaît</td></tr>
+                  <tr><td><strong>Taux de citation</strong></td><td>La part des réponses qui renvoient vers votre site</td><td>Réponses qui citent une page de votre domaine ÷ réponses analysées</td></tr>
+                  <tr><td><strong>Sentiment</strong></td><td>Comment l’IA parle de votre marque</td><td>Part des mentions positives, neutres et négatives</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Pour Google, deux sources se complètent. Le rapport Search Console sur les fonctionnalités d’IA générative montre comment <em>vos propres pages</em> apparaissent dans AI Overviews et AI Mode, mais pas vos concurrents ni les autres assistants. Un outil comme <Link to={`/${lang}/visibility`}>Poliris AI Visibility</Link> pose vos questions à ChatGPT, Gemini, Perplexity, Claude, Grok, Google AI Mode et Google AI Overview, et calcule ces indicateurs pour vous et vos concurrents. Pour les comparer à vos positions Google classiques sur les mêmes sujets, <Link to={`/${lang}/keywords`}>suivez vos positions Google</Link> en parallèle.</p>
+            <p>Pour la méthode complète, consultez notre <Link to={`/${lang}/blog/ai-visibility-tracking`}>guide pas à pas du suivi de la visibilité IA</Link>.</p>
+          </section>
+
+          {/* 04 */}
+          <section className="bp-section" id="s-compare" style={{ scrollMarginTop: '90px' }}>
+            <div className="bp-section-header">
+              <span className="bp-num">04</span>
+              <h2>Comment comparer votre visibilité IA à celle de vos concurrents&nbsp;?</h2>
+            </div>
+            <p><strong>Comparez votre visibilité IA à celle de vos concurrents en suivant les mêmes prompts pour toutes les marques à la fois, puis en regardant qui est cité, à quelle place et grâce à quelles sources.</strong> Un score isolé ne dit pas grand-chose&nbsp;; l’écart avec les trois ou quatre marques que l’IA recommande à votre place indique où agir.</p>
+            <ul>
+              <li><strong>Qui l’IA recommande à votre place.</strong> Les marques citées sur vos questions sont vos vrais concurrents dans l’IA, même si ce ne sont pas ceux que vous suivez habituellement.</li>
+              <li><strong>Quelles sources elle cite.</strong> Comparatifs, annuaires, forums ou articles de presse&nbsp;: si un concurrent y apparaît et pas vous, ce sont ces pages qu’il faut viser.</li>
+              <li><strong>Comment elle décrit chaque marque.</strong> Le ton et les arguments repris par l’IA montrent ce qu’elle a compris de votre positionnement, et ce qu’il faut corriger sur votre site.</li>
+            </ul>
+            <p>Les signaux hors site comptent autant que votre site&nbsp;: mentions dans la presse, avis clients, présence dans les comparatifs et cohérence de votre nom sur le web. Si votre site est bien positionné sur Google mais absent des réponses, lisez <Link to={`/${lang}/blog/ranking-on-google-but-not-cited-by-ai`}>pourquoi une 1re place sur Google ne garantit pas une citation par l’IA</Link>.</p>
+          </section>
+
+          {/* 05 */}
+          <section className="bp-section" id="s-how-ai" style={{ scrollMarginTop: '90px' }}>
+            <div className="bp-section-header">
+              <span className="bp-num">05</span>
               <h2>Comment l'IA renforce la visibilité de marque dans le marketing moderne</h2>
             </div>
             <p><strong>Les outils d'IA font désormais le gros du travail qui nécessitait autrefois des équipes marketing entières.</strong> Ils analysent les canaux, segmentent les audiences et diffusent des messages personnalisés à une échelle qu'aucune opération humaine ne peut égaler.</p>
@@ -181,7 +241,7 @@ export default function AiBrandVisibilityFrPage() {
           {/* 04 */}
           <section className="bp-section" id="s-behavior" style={{ scrollMarginTop: '90px' }}>
             <div className="bp-section-header">
-              <span className="bp-num">04</span>
+              <span className="bp-num">06</span>
               <h2>Transformer le comportement des consommateurs en stratégie de marque grâce aux insights IA : ce qu'il faut savoir ?</h2>
             </div>
             <p><strong>Transformer le comportement des consommateurs en stratégie de marque actionnable, c'est là que l'IA mérite véritablement sa place dans la stack marketing.</strong> Les outils d'IA analysent les schémas de recherche, les signaux d'achat et l'engagement avec le contenu pour faire ressortir des insights de marque qu'une analyse manuelle manquerait complètement.</p>
@@ -195,18 +255,19 @@ export default function AiBrandVisibilityFrPage() {
           {/* 05 */}
           <section className="bp-section" id="s-monitoring" style={{ scrollMarginTop: '90px' }}>
             <div className="bp-section-header">
-              <span className="bp-num">05</span>
+              <span className="bp-num">07</span>
               <h2>Surveillance en temps réel de la visibilité de marque grâce aux technologies d'IA</h2>
             </div>
             <p><strong>La surveillance en temps réel des mentions de marque sur tous les canaux est ce qui distingue les marques qui réagissent aux évolutions de réputation de celles qui les découvrent trop tard.</strong> La technologie IA traite simultanément les réseaux sociaux, les sites d'avis et les fils d'actualité, en signalant les changements de sentiment en quelques minutes plutôt qu'en quelques jours.</p>
             <p>En pratique, une plateforme de surveillance de la visibilité attribue à chaque mention un score de sentiment et transmet automatiquement les alertes urgentes au bon membre de l'équipe. C'est là qu'une gestion solide de la réputation devient opérationnelle, et non plus une simple aspiration.</p>
             <p>La plupart des équipes de marketing IA sous-estiment le problème du volume. Des centaines de mentions de marque s'accumulent chaque jour. Le suivi manuel passe à côté de la tendance ; les outils d'IA la détectent.</p>
+            <p>Le suivi montre aussi où les classements Google et les réponses de l'IA divergent. Si une page est bien positionnée mais n'apparaît jamais dans les réponses de l'IA, lisez <Link to={`/${lang}/blog/ranking-on-google-but-not-cited-by-ai`}>pourquoi une 1re place sur Google ne garantit pas une citation par l'IA</Link>.</p>
           </section>
 
           {/* 06 */}
           <section className="bp-section" id="s-implement" style={{ scrollMarginTop: '90px' }}>
             <div className="bp-section-header">
-              <span className="bp-num">06</span>
+              <span className="bp-num">08</span>
               <h2>Mettre en œuvre des stratégies IA pour améliorer de façon mesurable la visibilité de marque</h2>
             </div>
             <p><strong>L'écart entre le déploiement d'outils d'IA et l'obtention de gains mesurables de visibilité de marque tient à la discipline de mise en œuvre.</strong> La plupart des équipes marketing choisissent une plateforme, l'utilisent pendant un mois, et se demandent pourquoi rien n'a changé. La meilleure approche est un déploiement structuré avec des indicateurs de réussite clairs dès le premier jour.</p>
@@ -228,7 +289,7 @@ export default function AiBrandVisibilityFrPage() {
           {/* 07 */}
           <section className="bp-section" id="s-faq" style={{ scrollMarginTop: '90px' }}>
             <div className="bp-section-header">
-              <span className="bp-num">07</span>
+              <span className="bp-num">09</span>
               <h2>Questions fréquentes</h2>
             </div>
             <div className="bp-faq">

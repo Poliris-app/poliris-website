@@ -62,7 +62,7 @@ export default function EntityBasedSeoPage() {
 
   return (
     <div className="bp-page">
-      <Seo page="blog/entity-based-seo" type="article" title="Entity-Based SEO: What It Is and How It Works | Poliris" description="Entity-based SEO optimizes for things, not strings: the people, products and places search engines and AI models recognize. What it is and how to start." />
+      <Seo page="blog/entity-based-seo" type="article" title="Entity-Based SEO: Moving From Strings to Things | Poliris" description="Entity-based SEO optimizes for things, not strings: the people, products and places search engines and AI models recognize. What it is and how to start." />
       <Navbar />
 
       <div className="bp-layout">

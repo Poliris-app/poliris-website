@@ -42,7 +42,7 @@ export const ORG_FACTS = {
 };
 
 // Pages that present the product itself.
-const SOFTWARE_PAGES = new Set(['home', 'pricing', 'visibility', 'sentiment', 'technical-audit', 'content-writing', 'keywords']);
+const SOFTWARE_PAGES = new Set(['home', 'pricing', 'visibility', 'sentiment', 'technical-audit', 'content-writing', 'keywords', 'ads']);
 
 const CRUMB_LABELS = {
   en: { home: 'Home', blog: 'Blog', docs: 'Documentation' },
@@ -232,7 +232,7 @@ function breadcrumbNode(lang, page, title) {
  * pages, BlogPosting on blog posts, TechArticle on docs chapters, plus any
  * nodes the page passes in.
  */
-export function buildPageGraph({ lang, page, title, description, type, modified, post, features, extra = [] }) {
+export function buildPageGraph({ lang, page, title, description, type, modified, post, features, image, extra = [] }) {
   const url = canonicalUrl(lang, page);
   const isHome = page === 'home';
   const isPost = type === 'article' && page.startsWith('blog/');
@@ -265,7 +265,8 @@ export function buildPageGraph({ lang, page, title, description, type, modified,
       url,
       inLanguage: lang,
       mainEntityOfPage: { '@id': `${url}#webpage` },
-      image: `${SITE_URL}/og-image.png`,
+      // The post's own share image when it has one, else the site default.
+      image: image || `${SITE_URL}/og-image.png`,
       // The byline on every post reads "Poliris Team".
       author: { '@type': 'Organization', name: 'Poliris Team', url: `${SITE_URL}/`, parentOrganization: { '@id': ORG_ID } },
       publisher: { '@id': ORG_ID },

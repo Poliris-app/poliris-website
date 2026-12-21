@@ -11,9 +11,10 @@ export const DOCS_UPDATED = {
   'introduction': '2026-12-09',
   'getting-started': '2026-12-09',
   'key-concepts': '2026-12-09',
-  'credits': '2026-12-09',
+  'credits': '2026-12-17',
   'ai-reputation': '2026-12-09',
-  'keywords': '2026-12-09',
+  'keywords': '2026-12-17',
+  'ads': '2026-12-17',
   'technical-audit': '2026-12-09',
   'test-reference': '2026-12-09',
   'roadmap': '2026-12-09',
@@ -26,7 +27,7 @@ export const DOCS_UPDATED = {
   'glossary': '2026-12-09',
   'faq': '2026-12-09',
   'support': '2026-12-09',
-  'whats-new': '2026-12-09',
+  'whats-new': '2026-12-17',
 };
 
 /** ISO date for a chapter, or null when it has none. */

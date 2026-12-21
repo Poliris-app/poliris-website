@@ -18,6 +18,12 @@ import PolirisComparisonPage from './posts/PolirisComparisonPage';
 import PolirisComparisonFrPage from './posts/PolirisComparisonFrPage';
 import AiContentOptimizationPage from './posts/AiContentOptimizationPage';
 import AiContentOptimizationFrPage from './posts/AiContentOptimizationFrPage';
+import RankingNotCitedPage from './posts/RankingNotCitedPage';
+import RankingNotCitedFrPage from './posts/RankingNotCitedFrPage';
+import GeoToolsPage from './posts/GeoToolsPage';
+import GeoToolsFrPage from './posts/GeoToolsFrPage';
+import AiVisibilityTrackingPage from './posts/AiVisibilityTrackingPage';
+import AiVisibilityTrackingFrPage from './posts/AiVisibilityTrackingFrPage';
 
 const POST_MAP = {
   en: {
@@ -29,6 +35,9 @@ const POST_MAP = {
     'ai-brand-visibility-strategies': AiBrandVisibilityPage,
     'poliris-comparison': PolirisComparisonPage,
     'ai-content-optimization-brand-visibility': AiContentOptimizationPage,
+    'ranking-on-google-but-not-cited-by-ai': RankingNotCitedPage,
+    'generative-engine-optimization-tools': GeoToolsPage,
+    'ai-visibility-tracking': AiVisibilityTrackingPage,
   },
   fr: {
     'why-seo-is-the-cornerstone-of-geo-success': SeoGeoCornerstoneFrPage,
@@ -39,6 +48,9 @@ const POST_MAP = {
     'ai-brand-visibility-strategies': AiBrandVisibilityFrPage,
     'poliris-comparison': PolirisComparisonFrPage,
     'ai-content-optimization-brand-visibility': AiContentOptimizationFrPage,
+    'ranking-on-google-but-not-cited-by-ai': RankingNotCitedFrPage,
+    'generative-engine-optimization-tools': GeoToolsFrPage,
+    'ai-visibility-tracking': AiVisibilityTrackingFrPage,
   },
 };
 

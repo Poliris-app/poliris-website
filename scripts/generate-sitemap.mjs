@@ -92,7 +92,7 @@ function contentHash(html) {
 // other engines read them as hints. Ordered: first match wins.
 const PAGE_HINTS = [
   { test: (p) => p === '', changefreq: 'weekly', priority: '1.0' },
-  { test: (p) => ['visibility', 'sentiment', 'technical-audit', 'content-writing', 'keywords', 'pricing'].includes(p), changefreq: 'weekly', priority: '0.9' },
+  { test: (p) => ['visibility', 'sentiment', 'technical-audit', 'content-writing', 'keywords', 'ads', 'pricing'].includes(p), changefreq: 'weekly', priority: '0.9' },
   { test: (p) => p === 'blog', changefreq: 'weekly', priority: '0.8' },
   { test: (p) => p.startsWith('blog/'), changefreq: 'monthly', priority: '0.7' },
   { test: (p) => p === 'docs' || p === 'faqs' || p === 'glossary', changefreq: 'monthly', priority: '0.7' },

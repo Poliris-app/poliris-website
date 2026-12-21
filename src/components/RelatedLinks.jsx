@@ -9,7 +9,7 @@ import '../related-links.css';
 
 // Product pages in navigation-menu order, so their names come from the menu
 // (nav.productsMenu) exactly as visitors see them.
-const PRODUCT_ORDER = ['visibility', 'sentiment', 'technical-audit', 'content-writing', 'keywords'];
+const PRODUCT_ORDER = ['visibility', 'sentiment', 'technical-audit', 'content-writing', 'keywords', 'ads'];
 
 const href = (lang, path) => `/${lang}/${path}`;
 
@@ -50,8 +50,9 @@ export default function RelatedLinks({ page, variant = 'inline', comparison = fa
     {
       label: t('relatedLinks.posts'),
       items: (entry.posts ?? [])
-        .filter((slug) => postTitle(slug))
-        .map((slug) => ({ to: href(lang, `blog/${slug}`), text: postTitle(slug) })),
+        .map((p) => (typeof p === 'string' ? { slug: p } : p))
+        .filter(({ slug }) => postTitle(slug))
+        .map(({ slug, anchor }) => ({ to: href(lang, `blog/${slug}`), text: (typeof anchor === 'object' ? anchor?.[lang] : anchor) || postTitle(slug) })),
     },
     {
       label: t('relatedLinks.product'),
