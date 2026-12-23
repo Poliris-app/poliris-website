@@ -385,9 +385,9 @@ export default {
           manage: 'Gérer les concurrents',
           seeAds: 'Voir les annonces',
           ads: [
-            { platform: 'Meta', domain: 'samsung.com', days: '21 j', since: '19 nov. → en cours', photo: 'ads/earbuds-black.webp', pos: 'center 80%', body: 'Galaxy Buds3 Pro : un son Hi-Fi et une réduction de bruit qui s’adapte à votre journée.' },
+            { platform: 'Meta', domain: 'samsung.com', days: '21 j', since: '19 nov. → en cours', photo: 'ads/earbuds-black.webp', photoAlt: 'Écouteurs sans fil noirs', pos: 'center 80%', body: 'Galaxy Buds3 Pro : un son Hi-Fi et une réduction de bruit qui s’adapte à votre journée.' },
             { platform: 'Google', domain: 'samsung.com', days: '28 j', since: '12 nov. → en cours', url: 'samsung.com/fr/galaxy-buds', title: 'Galaxy Buds3 Pro | Samsung France', body: 'Réservez vos Galaxy Buds3 Pro : réduction de bruit intelligente et son Hi-Fi. Livraison offerte.' },
-            { platform: 'Meta', domain: 'samsung.com', days: '49 j', since: '22 oct. → en cours', photo: 'ads/earbuds-ear.webp', video: true, body: 'Le silence quand vous le voulez. Les nouveaux Galaxy Buds, à essayer en boutique.' },
+            { platform: 'Meta', domain: 'samsung.com', days: '49 j', since: '22 oct. → en cours', photo: 'ads/earbuds-ear.webp', photoAlt: 'Un écouteur sans fil porté à l’oreille', video: true, body: 'Le silence quand vous le voulez. Les nouveaux Galaxy Buds, à essayer en boutique.' },
           ],
           // La première annonce ci-dessus, ouverte : sa diffusion et sa portée (chiffres fictifs).
           adDetail: {

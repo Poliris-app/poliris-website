@@ -387,9 +387,9 @@ export default {
           manage: 'Manage competitors',
           seeAds: 'See the ads',
           ads: [
-            { platform: 'Meta', domain: 'samsung.com', days: '21 d', since: 'Nov 19 → running', photo: 'ads/earbuds-black.webp', pos: 'center 80%', body: 'Galaxy Buds3 Pro: Hi-Fi sound and noise cancelling that adapts to your day.' },
+            { platform: 'Meta', domain: 'samsung.com', days: '21 d', since: 'Nov 19 → running', photo: 'ads/earbuds-black.webp', photoAlt: 'Black wireless earbuds', pos: 'center 80%', body: 'Galaxy Buds3 Pro: Hi-Fi sound and noise cancelling that adapts to your day.' },
             { platform: 'Google', domain: 'samsung.com', days: '28 d', since: 'Nov 12 → running', url: 'samsung.com/de/galaxy-buds', title: 'Galaxy Buds3 Pro | Samsung Germany', body: 'Order your Galaxy Buds3 Pro: intelligent noise cancelling and Hi-Fi sound. Free delivery.' },
-            { platform: 'Meta', domain: 'samsung.com', days: '49 d', since: 'Oct 22 → running', photo: 'ads/earbuds-ear.webp', video: true, body: 'Silence when you want it. The new Galaxy Buds, to try in store.' },
+            { platform: 'Meta', domain: 'samsung.com', days: '49 d', since: 'Oct 22 → running', photo: 'ads/earbuds-ear.webp', photoAlt: 'A wireless earbud worn in the ear', video: true, body: 'Silence when you want it. The new Galaxy Buds, to try in store.' },
           ],
           // The first ad above, opened: its run and its reach (made-up figures).
           adDetail: {
