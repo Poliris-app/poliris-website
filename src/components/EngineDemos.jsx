@@ -250,7 +250,7 @@ function AdTile({ ad, d, tileRef, hover }) {
           {ad.photo && (
             <img
               src={`${import.meta.env.BASE_URL}${ad.photo}`}
-              alt=""
+              alt={`${d.advertiser} ad`}
               width="640"
               height="427"
               loading="lazy"
@@ -286,7 +286,7 @@ function AdDetailSheet({ d, ad, open, bars, sinceOn, sinceRef }) {
           <div className="eap-adx-art">
             <img
               src={`${import.meta.env.BASE_URL}${ad.photo}`}
-              alt=""
+              alt={`${d.advertiser} ad`}
               width="640"
               height="427"
               loading="lazy"
