@@ -20,7 +20,8 @@ function cleanWebsiteInput(value) {
 }
 const isLikelyDomain = (value) => /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(value);
 
-/** Qwairy-style "type your website, land straight in onboarding" CTA. */
+/** "Type your website" CTA: straight to the app's signup, which keeps the
+ *  website and hands it to onboarding once the account exists. */
 function HeroWebsiteCapture({ placeholder, ctaLabel, errorText, dark }) {
   const { lang } = useLang();
   const [value, setValue] = useState('');
@@ -33,9 +34,9 @@ function HeroWebsiteCapture({ placeholder, ctaLabel, errorText, dark }) {
   const suggestions = useDomainSuggestions(value, !suggestionsSuppressed);
   const suggestionsOpen = isFocused && !suggestionsSuppressed && suggestions.length > 0;
 
-  const goToOnboarding = (website) => {
+  const goToSignup = (website) => {
     trackEvent('trial_cta_clicked', { website, source: 'hero_website_capture' });
-    window.location.href = `${APP_URL}/${lang}/onboarding?website=${encodeURIComponent(website)}`;
+    window.location.href = `${APP_URL}/${lang}/signup?website=${encodeURIComponent(website)}`;
   };
 
   const handleSubmit = (e) => {
@@ -46,7 +47,7 @@ function HeroWebsiteCapture({ placeholder, ctaLabel, errorText, dark }) {
       return;
     }
     setError(false);
-    goToOnboarding(website);
+    goToSignup(website);
   };
 
   const handleSelectSuggestion = (domain) => {
@@ -61,9 +62,9 @@ function HeroWebsiteCapture({ placeholder, ctaLabel, errorText, dark }) {
       <form
         className={`hero-website-form${dark ? ' hero-website-form--dark' : ''}${error ? ' hero-website-form--error' : ''}`}
         onSubmit={handleSubmit}
-        // Without JavaScript the form still reaches the app's onboarding,
+        // Without JavaScript the form still reaches the app's signup,
         // which reads ?website= (handleSubmit cleans the value first when JS runs).
-        action={`${APP_URL}/${lang}/onboarding`}
+        action={`${APP_URL}/${lang}/signup`}
         method="get"
         noValidate
       >

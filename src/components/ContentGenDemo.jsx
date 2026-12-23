@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLang } from '../contexts/LangContext';
 import HeroArt from './HeroArt';
+import { ENGINE_DEMO_MS } from './adsDemoData';
 
 /* Card 04 (Content Generation & Optimization) demo — a port of the
    ContentGenDemo design component ("Content Generation Card.html"): one
@@ -12,7 +13,8 @@ import HeroArt from './HeroArt';
 
 const W = 531;
 const H = 399;
-const LOOP = 14500;
+// The showcase's shared loop: the published page holds until it ends.
+const LOOP = ENGINE_DEMO_MS;
 
 /* Act 1's idea grid: three cards across the 499px content width, and the
    centre of the one the demo picks — the cursor aims at it. */
@@ -47,7 +49,7 @@ function vals(t, d) {
   const eio = (x) => { x = cl(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
   const back = (x) => { x = cl(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
   const pop = (t0, from = 0.6, dur = 320) => ({ o: eo((t - t0) / (dur * 0.7)), s: t < t0 ? from : from + (1 - from) * back((t - t0) / dur) });
-  const A = [[0, 4000], [4000, 9900], [9900, 14500]];
+  const A = [[0, 4000], [4000, 9900], [9900, LOOP]];
   const act = ([s, e]) => { const i = eo((t - s) / 420), o = cl((e - t) / 320); return { o: Math.min(i, o), y: (1 - i) * 10 - (1 - o) * 6 }; };
   const type = (str, a, b) => str.slice(0, Math.round(str.length * cl((t - a) / (b - a))));
   const blink = (on) => (on && t % 900 < 500 ? 1 : 0);
@@ -60,7 +62,7 @@ function vals(t, d) {
 
   // cursor: [time, x, y]. Act 1 now ends on the middle idea card
   // (CGD_PICK_X/Y) instead of a "Start writing" button.
-  const K = [[0, 300, 330], [2600, 300, 330], [3200, CGD_PICK_X, CGD_PICK_Y], [8100, 300, 250], [8700, 435, 368], [14500, 435, 368]];
+  const K = [[0, 300, 330], [2600, 300, 330], [3200, CGD_PICK_X, CGD_PICK_Y], [8100, 300, 250], [8700, 435, 368], [LOOP, 435, 368]];
   let k = 0; while (k < K.length - 2 && t > K[k + 1][0]) k++;
   const [ta, xa, ya] = K[k], [tb, xb, yb] = K[k + 1];
   const mv = (k === 1 || k === 3) ? eio((t - ta) / (tb - ta)) : (k === 2 ? 1 : (k === 4 ? 1 : 0));

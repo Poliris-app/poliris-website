@@ -26,6 +26,9 @@ export function colorOf(name) {
   return (RIVALS.find((r) => r.key === name) ?? RIVALS[0]).color;
 }
 
-// The home page cards' loop lengths (LandingPage ENGINE_CARD_MS).
-export const ADS_DEMO_MS = 13500;
-export const KW_DEMO_MS = 13000;
+// One length for every card of the home page showcase (LandingPage
+// ENGINE_CARD_MS): each demo's loop runs exactly this long, so every card
+// stays selected for the same time. 15s is the longest demo (Site Health).
+export const ENGINE_DEMO_MS = 15000;
+export const ADS_DEMO_MS = ENGINE_DEMO_MS;
+export const KW_DEMO_MS = ENGINE_DEMO_MS;

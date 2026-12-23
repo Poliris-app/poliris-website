@@ -8,7 +8,7 @@ import StepLottieIcon from './StepLottieIcon';
 import ContentGenDemo from './ContentGenDemo';
 import KpiStats from './KpiStats';
 import { EngineAdsDemo, EngineKeywordsDemo } from './EngineDemos';
-import { ADS_DEMO_MS, KW_DEMO_MS } from './adsDemoData';
+import { ENGINE_DEMO_MS } from './adsDemoData';
 import '../keywords.css';
 import '../ads.css';
 // import AuditModal from './AuditModal'; // hidden for now, see below
@@ -101,9 +101,9 @@ export function LandingTop() {
         }}
         showAiBand={false}
         showFilm
-        belowFilm={<KpiStats />}
       />
       <HowItWorks />
+      <KpiStats />
     </>
   );
 }
@@ -800,7 +800,7 @@ function PositionChartDemo() {
    are inline for the same reason. Note the loop is longer than it looks
    — ENGINE_CARD_MS[3] has to clear 15s or the showcase swaps this card
    out mid-animation. ── */
-const ATD_CYCLE = 15000;
+const ATD_CYCLE = ENGINE_DEMO_MS;
 const ATD_ACTS = [[0, 5300], [5300, 10200], [10200, 15000]];
 /* The step rail floats over the acts at top right, so their headers have to
    stop before it: the widest it gets is the named step plus two numbered
@@ -1561,7 +1561,8 @@ function useRmtShowcase({ rootRef, boardBtnRef, week2Ref, cardRef, progressRef, 
       while (!cancelledRef.current) {
         await run();
         if (cancelledRef.current) return;
-        await wait(1400);
+        // run() takes 11.2s: hold the board until the loop is ENGINE_DEMO_MS.
+        await wait(ENGINE_DEMO_MS - 11200);
       }
     }
     // Starts the first time the card is 30% in view; after that it only
@@ -2058,7 +2059,7 @@ function EngineCitationsCard() {
       after(12150, () => { setZoomed(false); goTo(0); });
       after(12950, () => animateScrollTo(0, 900));
       after(14150, () => setClicked(false));
-      after(15350, cycle);
+      after(ENGINE_DEMO_MS, cycle);
     }
 
     const io = new IntersectionObserver(([e]) => {
@@ -2300,11 +2301,11 @@ const ENGINE_FLIP_EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
 // Autoplay: how long each card stays selected, counted from the click /
 // switch (flip included), before the next one flips in (05 wraps back to
 // 01). The progress stroke traces the border over the same span, after
-// the flip, so it finishes exactly on the switch. Card 02 keeps its full
-// ATD_CYCLE so its fix still lands on "Live" (13.6s in), and card 04 its
-// full 14.5s brief → write → publish loop.
-// 02 Keywords and 03 Ads: their loops (EngineDemos.jsx).
-const ENGINE_CARD_MS = [7000, KW_DEMO_MS, ADS_DEMO_MS, ATD_CYCLE, 11000, 14500, 10000];
+// the flip, so it finishes exactly on the switch. Every card gets the same
+// ENGINE_DEMO_MS, and every demo's loop is that long (the chart's CSS
+// keyframes, the roadmap's closing pause, the citations' cycle), so no
+// demo is cut off or starts replaying before its card moves on.
+const ENGINE_CARD_MS = Array(7).fill(ENGINE_DEMO_MS);
 
 // Center-to-center translate + scale that maps box `to` onto box `from`
 // (transform-origin is the element's center), with a fixed perspective so

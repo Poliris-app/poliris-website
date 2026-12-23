@@ -164,8 +164,8 @@ function loadPlayerScript() {
  * (02, 13.5 → 14.4 s): sharpness 917 against 841 untilted and 156 with the
  * tilt on #win; per-patch shake 0.031px against 0.070 untilted. Layout is
  * unchanged across the film (only anti-aliasing differs). The bitmap ignores
- * the screen's pixel ratio, so K follows it: 2, and up to 3 on a retina
- * screen.
+ * the screen's pixel ratio; K is 2 everywhere (it went up to 3 on retina
+ * screens, which cost too much graphics memory, see steadyDoc).
  * A window shown small is the exception: shrunk to under about half size
  * (05's chat and PDF at 0.49, 04's Page Explorer at 0.25–0.4, the docked
  * cards) the bitmap is cut down four times and more and the letters break
@@ -194,7 +194,10 @@ function steadyDoc(doc) {
   style.id = 'hfilm-steady';
   style.textContent = STEADY_CSS;
   host.appendChild(style);
-  const k = Math.min(3, Math.max(2, 1.5 * (view.devicePixelRatio || 1)));
+  // 2, not up to 3 on retina: at 3 one app screen is a ~45 MB layer, and a
+  // Mac short on graphics memory dropped it and showed the window blank but
+  // for its logos (Dec 2026). 2 keeps the text sharp at half the memory.
+  const k = 2;
   doc.documentElement.style.setProperty('--hfilm-k', k);
   doc.documentElement.style.setProperty('--hfilm-s', (0.8 / k).toFixed(5));
   const apps = [...doc.querySelectorAll('.app')];
@@ -609,8 +612,14 @@ export default function HeroFilm() {
   useEffect(() => {
     const player = playerRef.current;
     const onPlay = () => setStarted(lang);
-    const onReady = () => { if (!lite.current) steadyCamera(player); };
-    const onPainted = () => { if (!lite.current) steadyCamera(player); setPainted(lang); };
+    // Not on phones (lite) or any touch screen: an iPad drew the app screens
+    // as one bitmap shrunk to the film's size, and their text came out as
+    // grey smudges (Dec 2026). Drawn normally it stays readable.
+    const steady = () => {
+      if (!lite.current && !window.matchMedia(TOUCH_QUERY).matches) steadyCamera(player);
+    };
+    const onReady = steady;
+    const onPainted = () => { steady(); setPainted(lang); };
     const onTime = (e) => {
       const at = e.detail?.currentTime ?? player.currentTime ?? 0;
       const active = cues.current.find((c) => at >= c.start && at < c.end);

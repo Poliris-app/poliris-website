@@ -1078,6 +1078,9 @@ button { cursor: pointer; border: none; background: none; }
   margin: 0 auto;
   padding: 100px 0 32px;
 }
+/* The landing hero ends on the film: less room under it, so How it works
+   sits closer. Only the hero holding the film (.hero--film) is affected. */
+.hero--film .hero__inner { padding-bottom: 8px; }
 .hero__h1 {
   font-family: var(--manrope);
   font-weight: 800;
@@ -1668,7 +1671,7 @@ button { cursor: pointer; border: none; background: none; }
   width: 100vw;
   /* The bottom margin leaves the lower arcs of the orbit room to show
      between the film and How it works. */
-  margin: 64px calc(50% - 50vw) 100px;
+  margin: 64px calc(50% - 50vw) 8px;
   padding: 0 var(--hfilm-gutter);
   box-sizing: border-box;
   overflow-x: clip;
@@ -2110,7 +2113,7 @@ button { cursor: pointer; border: none; background: none; }
   .hfilm__btn { opacity: .75; }
 }
 @media (max-width: 860px) {
-  .hfilm { margin-top: 44px; margin-bottom: 96px; }
+  .hfilm { margin-top: 44px; margin-bottom: 8px; }
 }
 @media (max-width: 768px), (prefers-reduced-motion: reduce) {
   /* No reveal here, so there is no enlarged state for the size cap to leave
@@ -4487,22 +4490,24 @@ button { cursor: pointer; border: none; background: none; }
 }
 
 
-/* ── KPI strip: Poliris in numbers (below the hero film) ─────
-   Made to read as the end of the film, not a new section: no card, on the
-   hero's background with the orbit rings passing behind, carrying the film's
-   blue tick (.lab in public/poliris-film/sections) in front of each label.
-   The negative top margin takes back part of the .hfilm bottom margin, which
-   was sized for the rings alone. */
+/* ── KPI strip: Poliris in numbers (after How it works) ─────
+   No card: it continues How it works on the same background, carrying the
+   film's blue tick (.lab in public/poliris-film/sections) in front of each
+   label. It sat under the hero film until Dec 2026, inside the hero, so it
+   now brings its own side padding (the hero's was 28px, 20px on phones). */
 .pl-stats {
   --pl-fg-1: #0d111a;
   --pl-fg-4: #6a768a;
   --pl-display: var(--manrope);
   --pl-body: var(--chivo);
   position: relative;
-  margin-top: -36px;
-  padding-bottom: 96px;
+  padding: 40px 28px 96px;
+  background: var(--surface1);
   text-align: center;
   font-family: var(--pl-body);
+}
+@media (max-width: 768px) {
+  .pl-stats { padding: 32px 20px 64px; }
 }
 .pl-stats * { box-sizing: border-box; }
 .pl-stats__inner { max-width: 1120px; margin: 0 auto; }
@@ -4595,7 +4600,7 @@ button { cursor: pointer; border: none; background: none; }
 }
 
 @media (max-width: 480px) {
-  .pl-stats { margin-top: 16px; padding-bottom: 56px; }
+  .pl-stats { padding-bottom: 56px; }
   .pl-stats__title { font-size: 22px; }
 }
 
@@ -7499,7 +7504,7 @@ button { cursor: pointer; border: none; background: none; }
   display: flex;
   flex-direction: column;
   height: 200%;
-  animation: pc-scroll-move 11s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  animation: pc-scroll-move 15s cubic-bezier(0.65, 0, 0.35, 1) infinite;
   animation-play-state: paused;
 }
 .pc-panel { flex: 0 0 50%; height: 50%; overflow: hidden; }
@@ -7611,7 +7616,7 @@ button { cursor: pointer; border: none; background: none; }
    Cursor moves onto the Nike dot, the dot pulses, the tooltip opens and
    holds — then the tooltip closes as the card scrolls itself down to
    the Analysis panel, holds there, scrolls back up, and repeats. All
-   four animations share one 11s timeline so they stay in lockstep.
+   four animations share one 15s timeline (the showcase's ENGINE_DEMO_MS) so they stay in lockstep.
    Paused until this card scrolls into view — see the .visible hook
    below. */
 .pc-cursor {
@@ -7624,11 +7629,11 @@ button { cursor: pointer; border: none; background: none; }
   z-index: 4;
   pointer-events: none;
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
-  animation: pc-cursor-move 11s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  animation: pc-cursor-move 15s cubic-bezier(0.65, 0, 0.35, 1) infinite;
   animation-play-state: paused;
 }
 .pc-dot--target .pc-dot__pulse {
-  animation: pc-click-pulse 11s ease-out infinite;
+  animation: pc-click-pulse 15s ease-out infinite;
   animation-play-state: paused;
 }
 .pc-tooltip {
@@ -7658,7 +7663,7 @@ button { cursor: pointer; border: none; background: none; }
   min-width: 108px;
   opacity: 0;
   pointer-events: none;
-  animation: pc-tooltip-show 11s ease-in-out infinite;
+  animation: pc-tooltip-show 15s ease-in-out infinite;
   animation-play-state: paused;
 }
 .pc-tooltip::after {
@@ -7707,16 +7712,17 @@ button { cursor: pointer; border: none; background: none; }
   animation-play-state: running;
 }
 
+/* Stops are seconds / 15s: the cursor, click and tooltip run 0-5.5s. */
 @keyframes pc-cursor-move {
-  0%, 5%    { left: 22%; top: 78%; opacity: 0; }
-  9%        { opacity: 1; }
-  18%, 44%  { left: 90%; top: 20%; opacity: 1; }
-  50%, 100% { left: 22%; top: 78%; opacity: 0; }
+  0%, 3.67%      { left: 22%; top: 78%; opacity: 0; }
+  6.6%           { opacity: 1; }
+  13.2%, 32.27%  { left: 90%; top: 20%; opacity: 1; }
+  36.67%, 100%   { left: 22%; top: 78%; opacity: 0; }
 }
 @keyframes pc-click-pulse {
-  0%, 16%   { opacity: 0; transform: scale(0.6); }
-  20%       { opacity: 0.6; transform: scale(1); }
-  28%, 100% { opacity: 0; transform: scale(1.7); }
+  0%, 11.73%     { opacity: 0; transform: scale(0.6); }
+  14.67%         { opacity: 0.6; transform: scale(1); }
+  20.53%, 100%   { opacity: 0; transform: scale(1.7); }
 }
 /* transform is repeated in full (not just the Y/scale that's actually
    animating) because an animated `transform` replaces the whole property
@@ -7724,18 +7730,19 @@ button { cursor: pointer; border: none; background: none; }
    — omitting it here would snap the tooltip back to unshifted left:90%
    (mostly off-screen) for the entire time it's visible. */
 @keyframes pc-tooltip-show {
-  0%, 20%   { opacity: 0; transform: translate(-85%, calc(-100% - 4px)) scale(0.92); }
-  26%, 44%  { opacity: 1; transform: translate(-85%, calc(-100% - 10px)) scale(1); }
-  50%, 100% { opacity: 0; transform: translate(-85%, calc(-100% - 4px)) scale(0.92); }
+  0%, 14.67%     { opacity: 0; transform: translate(-85%, calc(-100% - 4px)) scale(0.92); }
+  19.07%, 32.27% { opacity: 1; transform: translate(-85%, calc(-100% - 10px)) scale(1); }
+  36.67%, 100%   { opacity: 0; transform: translate(-85%, calc(-100% - 4px)) scale(0.92); }
 }
 /* Chart panel visible → scroll down as the tooltip closes → hold on
    Analysis → scroll back up → settle before the loop restarts. */
 /* -50% of the (two-panel) track is exactly one panel, whatever height
    .pc-scroll happens to have. */
+/* 5.1s down, held on Analysis until 13s, back up by 13.9s. */
 @keyframes pc-scroll-move {
-  0%, 46%   { transform: translateY(0); }
-  53%, 82%  { transform: translateY(-50%); }
-  90%, 100% { transform: translateY(0); }
+  0%, 33.73%     { transform: translateY(0); }
+  38.87%, 86.8%  { transform: translateY(-50%); }
+  92.67%, 100%   { transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -9399,6 +9406,10 @@ button { cursor: pointer; border: none; background: none; }
    clicks, the row lifting before the click, a loader, the next screen.
    ================================================================ */
 .eng-stage { position: relative; }
+/* In the desktop showcase window the stage fills the padded body exactly,
+   like card 01's chart: .cit-stage's fixed 360px ran 11px past it, so
+   the Ads frame sat 13px off the bottom edge against 24px everywhere else. */
+.engine-showcase .eng-stage { height: 100%; }
 .eng-stage .cit-table { position: relative; }
 .eng-name { display: inline-flex; align-items: center; gap: 5px; min-width: 0; font-size: 9.5px; color: var(--fg3); }
 .eng-name i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
@@ -9416,6 +9427,10 @@ button { cursor: pointer; border: none; background: none; }
 .eng-kw-table .cit-thead,
 .eng-kw-table .cit-row { grid-template-columns: 0.3fr 2.2fr 0.8fr 1.1fr 0.8fr 1fr; }
 .eng-kw-body { max-height: none; overflow: visible; }
+/* The filter adds and removes rows, so which row is last (no border) changes.
+   cit-row fades its border, and from "none" that fade starts at the text
+   colour: a dark line flashed under a row. These rows swap it at once. */
+.eng-kw-table .cit-row { transition: none; }
 .eng-head { display: inline-flex; align-items: center; gap: 3px; border-radius: 4px; padding: 2px 3px; margin: -2px -3px; transition: background .2s ease, color .2s ease; }
 .eng-head--on { background: rgba(0, 98, 255, .08); color: var(--pf-blue, #0062FF); }
 .eng-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--pf-blue, #0062FF); }
@@ -9522,14 +9537,19 @@ button { cursor: pointer; border: none; background: none; }
 .eap-serp p { margin: 0; font-size: 6.5px; line-height: 1.35; color: var(--fg4); }
 .eap-dim { position: absolute; inset: 0; z-index: 3; border-radius: 10px; background: rgba(15, 23, 42, .18); opacity: 0; transition: opacity .35s ease; pointer-events: none; }
 .eap-dim.on { opacity: 1; }
-.eap-sheet { position: absolute; top: 0; right: 0; bottom: 0; z-index: 4; width: 72%; display: flex; flex-direction: column; background: #fff; border-left: 1px solid var(--border); border-radius: 0 10px 10px 0; box-shadow: -10px 0 24px -12px rgba(15, 23, 42, .3); transform: translateX(105%); transition: transform .45s var(--ease-out); }
-.eap-sheet.on { transform: none; }
+.eap-sheet { position: absolute; top: 0; right: 0; bottom: 0; z-index: 4; width: 72%; display: flex; flex-direction: column; background: #fff; border-left: 1px solid var(--border); border-radius: 0 10px 10px 0; box-shadow: -10px 0 24px -12px rgba(15, 23, 42, .3); transform: translateX(105%); visibility: hidden; transition: transform .45s var(--ease-out), visibility 0s linear .45s; }
+.eap-sheet.on { transform: none; visibility: visible; transition: transform .45s var(--ease-out), visibility 0s; }
+/* Closed sheets are hidden outright (no edge or shadow at the stage's side),
+   and the loop closes them while the stage is faded out, at once: sliding
+   out as the next loop fades in showed as a line sweeping the right edge. */
+.cit-stage--fading .eap-sheet,
+.cit-stage--fading .eap-dim { transition: none; }
 .eap-sheet-top { padding: 8px 10px; border-bottom: 1px solid var(--border); }
 .eap-sheet-top small { font-size: 7px; color: var(--fg6); }
 .eap-sheet-top div { display: flex; gap: 6px; align-items: center; }
 .eap-sheet-top b { font-family: var(--manrope); font-size: 11px; color: #0d111a; }
 .eap-flag { font-size: 7.5px; border: 1px solid var(--border); border-radius: 999px; padding: 1px 6px; }
-.eap-sheet-body { flex: 1; min-height: 0; overflow: hidden; padding: 8px 10px; display: flex; flex-direction: column; gap: 7px; }
+.eap-sheet-body { flex: 1; min-height: 0; overflow: hidden; padding: 7px 10px; display: flex; flex-direction: column; gap: 5px; }
 .eap-who { display: flex; gap: 7px; align-items: center; }
 .eap-logo { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #1428a0; color: #fff; font-weight: 800; font-size: 10px; }
 .eap-who b { font-family: var(--manrope); font-size: 10px; color: #0d111a; }
@@ -9549,15 +9569,140 @@ button { cursor: pointer; border: none; background: none; }
 .eap-hist-keys small { display: block; font-size: 6.5px; color: var(--fg5); }
 .eap-hist-keys b { font-family: var(--manrope); font-size: 11px; color: #0d111a; }
 .eap-hist-plot { position: relative; }
-.eap-bars { position: absolute; inset: 0 6px 4px; display: flex; align-items: flex-end; gap: 4px; }
+/* 12 equal month slots, 2% in from each side: the line's points sit at their
+   centres (Lines band, HIST_EDGE / HIST_SLOT in EngineDemos). */
+.eap-bars { position: absolute; inset: 0 2% 4px; display: flex; align-items: flex-end; }
+.eap-bars span { flex: 1; height: 100%; display: flex; align-items: flex-end; padding: 0 2px; border-radius: 2px; transition: background .2s ease; }
 .eap-bars i { flex: 1; border-radius: 1px; background: #fcd34d; opacity: .8; }
+/* The History line draws in from the left (Lines drawn); 300 = its viewBox
+   width. It snaps back while hidden, between loops. */
+.eap-reveal { width: 0; }
+.eap-reveal.on { width: 300px; transition: width 1.2s cubic-bezier(.45, 0, .25, 1); }
+/* Hover, as the app's chart: the month's column shaded, its point, its card. */
+.eap-hist-plot.is-hover .eap-bars span.is-on { background: rgba(148, 163, 184, .22); }
+.eap-hist-dot { position: absolute; z-index: 1; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #2563eb; box-shadow: 0 0 0 1.5px #fff; opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+.eap-hist-marker { position: absolute; width: 0; height: 0; }
+.eap-hist-tip { position: absolute; top: 2px; z-index: 2; display: flex; flex-direction: column; gap: 1px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 5px; background: #fff; box-shadow: 0 1px 2px rgba(15, 23, 42, .08); font-size: 6.5px; line-height: 1.35; color: #0d111a; white-space: nowrap; opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+.eap-hist-tip b { font-size: 6.5px; font-weight: 600; margin-bottom: 1px; }
+.eap-hist-tip span { display: flex; align-items: center; gap: 3px; }
+.eap-hist-tip i { width: 5px; height: 5px; border-radius: 50%; flex: none; }
+.eap-hist-tip i.blue { background: #2563eb; }
+.eap-hist-tip i.amber { background: #f59e0b; }
+.eap-hist-tip em { font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; }
+.eap-hist-plot.is-hover .eap-hist-dot,
+.eap-hist-plot.is-hover .eap-hist-tip { opacity: 1; }
 .eap-sheet-foot { display: flex; justify-content: flex-end; gap: 5px; padding: 6px 10px; border-top: 1px solid var(--border); }
 .eap-btn { font-size: 7.5px; border: 1px solid var(--border); border-radius: 6px; padding: 3px 7px; }
 .eap-btn--primary { background: #0062ff; border-color: #0062ff; color: #fff; }
+
+/* Card 03 · Ads, last step: the first ad opened (EngineDemos AdDetailSheet).
+   Its run on the left of the ad, then the people it reached by age. */
+.eap-ad { transition: translate .25s var(--ease-out), box-shadow .25s var(--ease-out), border-color .25s ease; }
+/* `translate`, not `transform`: the tile's eap-in entrance holds transform. */
+.eap-ad--hover { translate: 0 -2px; border-color: #9cc2ff; box-shadow: 0 8px 18px -10px rgba(15, 23, 42, .35); }
+.eap-sheet-top .eap-plat { margin-left: auto; }
+.eap-adx-top { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 9px; align-items: start; }
+.eap-adx-art { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.eap-adx-art img { display: block; width: 100%; height: 58px; object-fit: cover; }
+.eap-adx-art p { margin: 4px 5px 5px; font-size: 6.5px; line-height: 1.35; color: #0d111a; }
+.eap-adx-rows { display: flex; flex-direction: column; }
+.eap-adx-row { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; padding: 4px 5px; border-bottom: 1px solid var(--border); border-radius: 5px; transition: background .3s ease; }
+.eap-adx-row:last-child { border-bottom: 0; }
+.eap-adx-row span { font-size: 7.5px; color: var(--fg5); }
+.eap-adx-row b { display: inline-flex; align-items: center; gap: 4px; font-size: 8px; font-weight: 600; color: #0d111a; text-align: right; }
+.eap-adx-row.on { background: #e9f9ef; }
+.eap-adx-live { width: 5px; height: 5px; border-radius: 50%; background: #16a34a; }
+.eap-adx-reach { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 3px; padding-top: 6px; border-top: 1px solid var(--border); }
+.eap-adx-reach-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2px; }
+.eap-adx-reach-head small { display: block; font-size: 7px; color: var(--fg5); }
+.eap-adx-reach-head b { font-family: var(--manrope); font-size: 11px; color: #0d111a; }
+.eap-adx-legend { display: inline-flex; gap: 8px; font-size: 7px; color: var(--fg5); }
+.eap-adx-legend span { display: inline-flex; align-items: center; gap: 3px; }
+.eap-adx-legend i,
+.eap-adx-bar i { display: block; border-radius: 2px; }
+.eap-adx-legend i { width: 7px; height: 7px; }
+.eap-adx-legend .w,
+.eap-adx-bar .w { background: #0062ff; }
+.eap-adx-legend .h,
+.eap-adx-bar .h { background: #9cc2ff; }
+.eap-adx-age { flex: 1; max-height: 15px; display: grid; grid-template-columns: 26px minmax(0, 1fr) 34px; gap: 6px; align-items: center; font-size: 7px; color: var(--fg5); }
+.eap-adx-age b { font-size: 7.5px; color: #0d111a; text-align: right; }
+.eap-adx-bar { display: flex; gap: 1px; height: 7px; }
+.eap-adx-bar i { height: 100%; width: 0; transition: width .7s var(--ease-out); }
+.eap-adx-foot { justify-content: flex-start; }
+.eap-adx-foot small { font-size: 7.5px; color: var(--fg5); }
+
+/* Card 02 · Keywords, last step: the starred search opened, as the app's
+   search panel (keywords panels.tsx): its four cards, then its "Searches a
+   month" chart (EngineDemos SearchesLine), in the demo's small type. */
+.eng-kw { border-radius: 4px; padding: 1px 4px; margin: -1px -4px; transition: background .2s ease; }
+.eng-kw--hover { background: rgba(0, 98, 255, .08); }
+.eng-kw--hover b { color: var(--pf-blue, #0062FF); }
+/* A side panel at about the desktop width on every screen: wider, the
+   chart (fixed proportions, as in the app) would outgrow the stage. */
+.eap-sheet.eng-tr { max-width: 360px; }
+.eng-tr .eap-sheet-body { gap: 4px; }
+.eng-tr-tracked { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; font-size: 7.5px; font-weight: 600; color: #c2410c; background: #fff4ea; border-radius: 999px; padding: 2px 7px 2px 5px; }
+.eng-tr-tracked svg { width: 9px; height: 9px; }
+.eng-tr-h { font-family: var(--manrope); font-size: 10px; font-weight: 700; color: #0d111a; }
+.eng-tr-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+.eng-tr-cards > div { display: flex; flex-direction: column; gap: 1px; min-width: 0; border: 1px solid var(--border); border-radius: 7px; padding: 4px 6px 5px; }
+.eng-tr-cards small { font-size: 7px; line-height: 1.25; color: var(--fg5); }
+.eng-tr-cards b { font-size: 9.5px; font-weight: 700; color: #0d111a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* The app's Difficulty: three bars, 1 to 3 lit, and the level in its colour. */
+.eng-kd { display: inline-flex; align-items: center; gap: 4px; font-size: 7.5px; font-weight: 600; }
+.eng-kd > span { display: inline-flex; align-items: flex-end; gap: 1.5px; height: 9px; }
+.eng-kd i { display: block; width: 2.5px; border-radius: 1px; background: var(--border); }
+.eng-kd--easy { color: #15803d; }
+.eng-kd--easy i.on { background: #16a34a; }
+.eng-kd--medium { color: #b45309; }
+.eng-kd--medium i.on { background: #f59e0b; }
+.eng-kd--hard { color: #b91c1c; }
+.eng-kd--hard i.on { background: #dc2626; }
+.eng-sl { display: flex; flex-direction: column; gap: 3px; min-height: 0; }
+.eng-sl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.eng-sl-head span { font-size: 8.5px; font-weight: 500; color: #0d111a; }
+.eng-sl-head small { font-size: 7px; color: var(--fg5); white-space: nowrap; }
+.eng-sl-plot { position: relative; }
+.eng-sl-plot svg { display: block; overflow: visible; }
+.eng-sl-muted { fill: var(--fg5); }
+.eng-sl-strong { fill: #0d111a; }
+/* The line and its area draw in from the left; the points follow. */
+.eng-sl-reveal { width: 0; }
+.eng-sl-reveal.on { width: 420px; transition: width .9s var(--ease-out); }
+.eng-sl-pt { opacity: 0; transition: opacity .25s ease; }
+.eng-sl-pt.on { opacity: 1; }
+/* Where the cursor aims (a point of the SVG, which has no offsets). */
+.eng-sl-marker { position: absolute; width: 0; height: 0; }
+.eng-sl-hint { margin: 0; min-height: 9px; font-size: 7px; color: var(--fg5); }
+.eng-sl-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 1px; }
+.eng-sl-stats > div { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--border); border-radius: 7px; padding: 3px 6px 4px; }
+.eng-sl-stats small { font-size: 7px; line-height: 1.25; color: var(--fg5); }
+.eng-sl-stats small.eng-sl-sub { color: var(--fg6); }
+/* They wrap, as the app's do ("151.6M a / month"). */
+.eng-sl-stats b { font-size: 9px; line-height: 1.25; font-weight: 700; color: #0d111a; }
+.eng-sl-stats b.eng-sl-up { color: #15803d; }
+.eng-sl-stats b.eng-sl-down { color: #b45309; }
 @media (max-width: 480px) {
   .eap-chart-body { grid-template-columns: 1fr; }
   .eap-legend { display: none; }
   .eap-ads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .eap-ads .eap-ad:nth-child(3) { display: none; }
   .eap-sheet { width: 88%; }
+  /* Two by two on phones, as the app does, so "Commercial" fits its card;
+     the Keywords stage takes the extra row's height (the French labels wrap). */
+  .eng-tr-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eng-stage:not(.eap) { height: 376px; }
+}
+
+/* ─── Hero film on touch tablets (iPad and alike) ──────────────
+   The film is a 1920px composition with room around the app window for the
+   side cards, so on a tablet everything in it, the app's text included, is
+   drawn at about half size. Give it the whole width: no zoom-in entrance
+   (the size cap divided the width by it, keeping the settled film at ~84%
+   of the screen), a slim gutter, and less height held back. Last in the
+   file so it wins over the ≤1024px / ≤768px gutters above. */
+@media (hover: none) and (pointer: coarse) and (min-width: 768px) {
+  .hfilm { --p: 1; --t: 1; --hfilm-zoom: 1; --hfilm-gutter: 12px; --hfilm-reserve: 100px; }
+  .hfilm__frame { transform: none; }
 }

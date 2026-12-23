@@ -380,6 +380,8 @@ export default {
           history: 'Historique',
           histKeys: ['Annonces actives', 'Annonces lancées depuis le début'],
           histLaunched: '214',
+          // The app's chart tooltip name for the bars (ads.overview.launchedTab).
+          histLaunchedTab: 'Annonces lancées',
           manage: 'Gérer les concurrents',
           seeAds: 'Voir les annonces',
           ads: [
@@ -387,6 +389,18 @@ export default {
             { platform: 'Google', domain: 'samsung.com', days: '28 j', since: '12 nov. → en cours', url: 'samsung.com/fr/galaxy-buds', title: 'Galaxy Buds3 Pro | Samsung France', body: 'Réservez vos Galaxy Buds3 Pro : réduction de bruit intelligente et son Hi-Fi. Livraison offerte.' },
             { platform: 'Meta', domain: 'samsung.com', days: '49 j', since: '22 oct. → en cours', photo: 'ads/earbuds-ear.webp', video: true, body: 'Le silence quand vous le voulez. Les nouveaux Galaxy Buds, à essayer en boutique.' },
           ],
+          // La première annonce ci-dessus, ouverte : sa diffusion et sa portée (chiffres fictifs).
+          adDetail: {
+            kicker: 'Annonce',
+            rows: [['Première diffusion', '19 novembre 2026'], ['Dernière diffusion', 'Toujours active'], ['Format', 'Image'], ['Plateformes', 'Facebook, Instagram']],
+            reachTitle: 'Personnes touchées',
+            reachTotal: '1 184 300',
+            reachSub: 'UE · 46 % femmes, 54 % hommes',
+            women: 'Femmes',
+            men: 'Hommes',
+            ages: [['18-24', 64, 78, '142,1 k'], ['25-34', 139, 163, '301,6 k'], ['35-44', 132, 155, '287,4 k'], ['45-54', 102, 120, '221,8 k'], ['55-64', 64, 75, '139,2 k'], ['65+', 43, 49, '92,2 k']],
+            paidBy: 'Payée par Samsung Electronics France',
+          },
         },
         kwFlow: {
           title: 'Mots-clés sur Google',
@@ -410,6 +424,23 @@ export default {
             { kw: 'casque meilleure autonomie', page: '/casques/wh-1000xm6', pos: 9, comp: 'Bose', cr: 3, vol: '9,9 k', opp: 'quick' },
             { kw: 'écouteurs étanches natation', page: null, pos: null, comp: 'JBL', cr: 3, vol: '8,1 k', opp: 'gap' },
           ],
+          // La recherche étoilée, ouverte : le panneau de l’app (ses libellés).
+          trKicker: 'Recherche · France',
+          trTracked: 'Suivie chaque semaine depuis le 10 déc.',
+          trSearch: 'La recherche',
+          trCards: ['Recherches par mois', 'Difficulté', 'CPC', 'Intention'],
+          trDifficulty: 'Moyenne',
+          trIntent: 'Commerciale',
+          slTitle: 'Recherches par mois en France',
+          slAvg: 'moy. {value}',
+          slPeak: '{value} pic',
+          slLow: '{value} creux',
+          slHint: 'Survolez un mois pour voir son chiffre.',
+          slHover: '{month} : {value} recherches · {pct} par rapport à la moyenne',
+          slStats: ['Moyenne', 'Pic', 'Creux', '3 derniers mois'],
+          slPerMonth: '{n} par mois',
+          slStable: 'stable',
+          slVs3: 'par rapport aux 3 précédents',
         },
         citations: {
           title: 'Backlinks et citations',

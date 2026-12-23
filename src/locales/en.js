@@ -382,6 +382,8 @@ export default {
           history: 'History',
           histKeys: ['Live ads', 'Ads launched since the start'],
           histLaunched: '214',
+          // The app's chart tooltip name for the bars (ads.overview.launchedTab).
+          histLaunchedTab: 'Ads launched',
           manage: 'Manage competitors',
           seeAds: 'See the ads',
           ads: [
@@ -389,6 +391,18 @@ export default {
             { platform: 'Google', domain: 'samsung.com', days: '28 d', since: 'Nov 12 → running', url: 'samsung.com/de/galaxy-buds', title: 'Galaxy Buds3 Pro | Samsung Germany', body: 'Order your Galaxy Buds3 Pro: intelligent noise cancelling and Hi-Fi sound. Free delivery.' },
             { platform: 'Meta', domain: 'samsung.com', days: '49 d', since: 'Oct 22 → running', photo: 'ads/earbuds-ear.webp', video: true, body: 'Silence when you want it. The new Galaxy Buds, to try in store.' },
           ],
+          // The first ad above, opened: its run and its reach (made-up figures).
+          adDetail: {
+            kicker: 'Ad',
+            rows: [['First shown', 'Nov 19, 2026'], ['Last shown', 'Still running'], ['Format', 'Image'], ['Platforms', 'Facebook, Instagram']],
+            reachTitle: 'People reached',
+            reachTotal: '1,184,300',
+            reachSub: 'EU · 46% women, 54% men',
+            women: 'Women',
+            men: 'Men',
+            ages: [['18-24', 64, 78, '142.1k'], ['25-34', 139, 163, '301.6k'], ['35-44', 132, 155, '287.4k'], ['45-54', 102, 120, '221.8k'], ['55-64', 64, 75, '139.2k'], ['65+', 43, 49, '92.2k']],
+            paidBy: 'Paid by Samsung Electronics GmbH',
+          },
         },
         kwFlow: {
           title: 'Keywords on Google',
@@ -412,6 +426,23 @@ export default {
             { kw: 'headphones with best battery life', page: '/headphones/wh-1000xm6', pos: 9, comp: 'Bose', cr: 3, vol: '9.9k', opp: 'quick' },
             { kw: 'waterproof earbuds for swimming', page: null, pos: null, comp: 'JBL', cr: 3, vol: '8.1k', opp: 'gap' },
           ],
+          // The starred search, opened: the app's search panel (its wording).
+          trKicker: 'Search · Germany',
+          trTracked: 'Tracked every week since Dec 10',
+          trSearch: 'The search',
+          trCards: ['Searches a month', 'Difficulty', 'CPC', 'Intent'],
+          trDifficulty: 'Medium',
+          trIntent: 'Commercial',
+          slTitle: 'Searches a month in Germany',
+          slAvg: 'avg {value}',
+          slPeak: '{value} peak',
+          slLow: '{value} low',
+          slHint: 'Hover a month for its figure.',
+          slHover: '{month}: {value} searches · {pct} vs the average',
+          slStats: ['Average', 'Peak', 'Low', 'Last 3 months'],
+          slPerMonth: '{n} a month',
+          slStable: 'stable',
+          slVs3: 'vs the 3 before',
         },
         citations: {
           title: 'Backlinks & Citations',
